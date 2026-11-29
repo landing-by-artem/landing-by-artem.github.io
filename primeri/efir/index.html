@@ -214,7 +214,7 @@ html.locked{overflow:hidden}
 <body>
 
 <div class="intro" id="intro" aria-label="Заставка">
-  <video id="introV" src="intro.mp4" poster="intro-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video id="introV" poster="intro-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
   <span class="logo">Эфир<sup>®</sup></span>
   <button class="skip" id="skip">Пропустить <i></i></button>
 </div>
@@ -466,7 +466,8 @@ function spray(){
  for(let i=0;i<n;i++){const a=.17+gauss()*.3,v=rnd(4,17),big=Math.random()<.12;
   burst.push({x:nz.x,y:nz.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rnd(.9,2.1),max:2.1,big,r:big?rnd(2,6):rnd(.8,2),c:(Math.random()*5)|0})}
 }
-function start(){if(running||reduce)return;running=true;lastT=performance.now();requestAnimationFrame(frame)}
+var introGate=false;
+function start(){if(running||reduce||!introGate)return;running=true;lastT=performance.now();requestAnimationFrame(frame)}
 function stop(){running=false}
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(mouse.in){mouse.vx=x-mouse.px;mouse.vy=y-mouse.py}mouse.px=mouse.x=x;mouse.py=mouse.y=y;mouse.in=true;idle=0});
@@ -480,14 +481,22 @@ new MutationObserver(resize).observe(document.documentElement,{attributes:true,a
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',resize);
 bottle.complete?resize():bottle.addEventListener('load',resize);
 const intro=$('#intro'),iv=$('#introV');let introDone=false;
-function endIntro(){if(introDone)return;introDone=true;intro.classList.add('gone');document.documentElement.classList.remove('locked');iv.pause();setTimeout(spray,450);setTimeout(()=>intro.remove(),1000)}
-if(reduce){intro.remove();introDone=true;setTimeout(spray,600)}else{
+function endIntro(){if(introDone)return;introDone=true;introGate=true;start();intro.classList.add('gone');document.documentElement.classList.remove('locked');iv.pause();setTimeout(spray,450);setTimeout(()=>intro.remove(),1000)}
+if(reduce){intro.remove();introDone=true;introGate=true;setTimeout(spray,600)}else{
  document.documentElement.classList.add('locked');
  iv.addEventListener('ended',endIntro);iv.addEventListener('error',endIntro);
  iv.addEventListener('timeupdate',()=>{if(iv.duration){const p=iv.currentTime/iv.duration;$('#skip').style.setProperty('--p',p);if(iv.duration-iv.currentTime<.35)endIntro()}});
  $('#skip').onclick=endIntro;addEventListener('keydown',e=>{if(e.key==='Escape')endIntro()});
- const pl=iv.play();if(pl&&pl.catch)pl.catch(endIntro);
- setTimeout(endIntro,9000)}
+ /* лёгкая версия для телефонов и экономии трафика; играем только когда видео загрузилось целиком */
+ const small=innerWidth<900||(navigator.connection&&navigator.connection.saveData);
+ iv.src=small?'intro-720.mp4':'intro.mp4';
+ let begun=false,waitT=0;
+ function begin(){if(begun||introDone)return;begun=true;clearTimeout(waitT);const pl=iv.play();if(pl&&pl.catch)pl.catch(endIntro);setTimeout(endIntro,8000)}
+ iv.addEventListener('canplaythrough',begin,{once:true});
+ if(iv.readyState>=4)begin();
+ /* если сеть медленная и видео не успело загрузиться за 3,5 с, пропускаем заставку, чтобы не показывать рывки */
+ if(!begun)waitT=setTimeout(()=>{if(!begun)endIntro()},3500);
+ iv.load()}
 
 /* ---------- nav ---------- */
 const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
