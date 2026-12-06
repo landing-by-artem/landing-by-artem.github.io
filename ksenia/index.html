@@ -1,220 +1,617 @@
-<!doctype html>
-<html lang="ru" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<!DOCTYPE html>
+<html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ксения Подгорная: ведущая свадеб и юбилеев в Тюмени</title>
-<meta name="description" content="Свадьбы, юбилеи и выездные регистрации в Тюмени. Живые речи, тёплая атмосфера и юмор, который объединяет гостей.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Ксения Подгорная: ведущая свадеб и юбилеев в Тюмени">
-<meta property="og:description" content="Живые речи, тёплая атмосфера и юмор, который объединяет гостей.">
-<meta property="og:image" content="share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f3f1ec">
-<!-- <link rel="canonical" href="https://[домен клиента]/"> -->
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ксения Подгорная — ведущая свадеб и юбилеев, Тюмень</title>
+<meta name="description" content="Ведущая свадеб, юбилеев и выездных регистраций в Тюмени. Живые речи, тёплая атмосфера и юмор, который объединяет гостей.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --p-bg: #f3f1ec; --p-surface: #e6e2d9; --p-ink: #1d2530; --p-muted: #5a6270;
-  --p-accent: #2c5877; --p-accent-ink: #ffffff; --p-action: #2c5877; --p-action-ink: #ffffff;
-  --p-inv-bg: #1d2530; --p-inv-surface: #29313b; --p-inv-ink: #f3f1ec; --p-inv-muted: #9a9d9f;
-  --p-inv-accent: #f3f1ec; --p-inv-accent-ink: #1d2530; --p-inv-action: #f3f1ec; --p-inv-action-ink: #1d2530;
-  --font-display: "Hanken Grotesk", system-ui, sans-serif;
-  --font-text: "Hanken Grotesk", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.038em;
+:root{
+  --bg:#F4EAE2; --bg-2:#EADBD0; --ink:#3B2C27; --mocha:#6B5047; --rose:#C9998B; --blush:#E8CEC3; --muted:#7A645D; --cream:#FFFAF6;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--mocha);outline-offset:4px}
+h1,h2,h3{margin:0;font-weight:600;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;text-wrap:balance}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,calc(100% - 24px));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 22px;border-radius:999px;
+  background:rgba(255,250,246,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(107,80,71,.14)}
+.nav-links{display:flex;gap:24px;font-size:15px;font-weight:500}
+.nav-links a{text-decoration:none;opacity:.8}.nav-links a:hover{opacity:1}
+.nav-name{font-weight:600;letter-spacing:-.02em;display:none;white-space:nowrap}
+.nav .short{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:0;
+  background:var(--mocha);color:var(--cream);font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{background:var(--ink);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid rgba(59,44,39,.4)}
+.btn-ghost:hover{background:rgba(59,44,39,.06);color:var(--ink)}
+
+/* ---------- HERO: warm sky, rose petals ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:flex-end;background:#E9CFC2}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(180deg,#D7AE9E 0%,#EBCFC2 55%,#F6ECE4 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(244,234,226,0) 30%,rgba(244,234,226,.55) 62%,rgba(244,234,226,.92) 84%,var(--bg) 100%)}
+.petal{position:absolute;top:-6%;z-index:2;width:30px;height:22px;pointer-events:none;animation:fall linear infinite}
+.petal svg{width:100%;height:100%;animation:sway 3.2s ease-in-out infinite alternate}
+@keyframes fall{0%{transform:translateY(-10vh)}100%{transform:translateY(115svh)}}
+@keyframes sway{from{transform:translateX(-30px) rotate(-30deg)}to{transform:translateX(30px) rotate(40deg)}}
+.hero-inner{position:relative;z-index:3;width:100%;padding-bottom:clamp(32px,6vh,72px)}
+.hero h1{font-size:clamp(56px,11.2vw,188px);line-height:.86;color:var(--ink)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:rise 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.14s}
+@keyframes rise{to{transform:none}}
+.hero-meta{margin-top:clamp(24px,4vh,40px);display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;
+  opacity:0;animation:fade 1s 1s ease forwards}
+.hero-meta p{margin:0;max-width:520px;font-size:clamp(18px,1.6vw,22px);line-height:1.5}
+@keyframes fade{to{opacity:1}}
+@media (min-width:901px){.hero-meta{padding-right:200px}}
+
+/* ---------- INTRO ---------- */
+.intro{padding-top:clamp(80px,12vw,160px);padding-bottom:clamp(64px,8vw,120px)}
+.intro p{margin:0;max-width:1180px;font-size:clamp(28px,3.6vw,54px);line-height:1.18;font-weight:500;letter-spacing:-.02em;text-wrap:pretty}
+.chip{display:inline-block;width:1.6em;height:1em;border-radius:999px;overflow:hidden;vertical-align:-.12em;margin:0 .06em;
+  transform:scale(0);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.chip img{width:100%;height:100%;object-fit:cover}
+.intro.in .chip{transform:scale(1)}
+.intro.in .chip:nth-of-type(2){transition-delay:.12s}.intro.in .chip:nth-of-type(3){transition-delay:.24s}
+.intro .dim{color:#A88E84}
+
+/* ---------- section heads ---------- */
+.sec-head{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head h2{font-size:clamp(44px,7vw,112px)}
+.sec-head p{margin:0;max-width:440px;font-size:18px;line-height:1.55;color:var(--muted)}
+
+/* ---------- FORMATS ---------- */
+.formats{padding-bottom:clamp(80px,10vw,140px)}
+.row{position:relative;display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);padding:clamp(16px,2vw,24px) 0;
+  border-top:1px solid rgba(59,44,39,.16);text-decoration:none}
+.row:last-child{border-bottom:1px solid rgba(59,44,39,.16)}
+.row .pic{flex:none;width:clamp(64px,7vw,104px);height:clamp(64px,7vw,104px);border-radius:999px;overflow:hidden;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.row .pic img{width:100%;height:100%;object-fit:cover}
+.row h3{flex:1 1 auto;font-size:clamp(38px,7.4vw,124px);transition:color .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.row .meta{flex:none;width:min(300px,30%);font-size:16px;line-height:1.5;color:var(--muted);text-align:right}
+.row:hover .pic,.row:focus-visible .pic{width:clamp(140px,18vw,280px)}
+.row:hover h3,.row:focus-visible h3{color:var(--rose);transform:translateX(8px)}
+
+/* ---------- VIDEO: how I host ---------- */
+.reel{padding-bottom:clamp(80px,10vw,140px)}
+.reel-main{position:relative;border-radius:28px;overflow:hidden;background:var(--ink);aspect-ratio:16/9}
+.reel-main video{width:100%;height:100%;object-fit:cover}
+.reel-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(10px,1.4vw,18px)}
+.vcard{position:relative;border:0;padding:0;border-radius:22px;overflow:hidden;background:var(--bg-2);aspect-ratio:4/5;text-align:left}
+.vcard img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.vcard:hover img{transform:scale(1.05)}
+.vcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(59,44,39,0) 50%,rgba(59,44,39,.72) 100%)}
+.vcard .cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;color:var(--cream);font-size:16px;font-weight:500;line-height:1.3}
+.vcard .cap small{display:block;font-size:13px;font-weight:400;opacity:.8;margin-top:2px}
+.play{position:absolute;z-index:1;left:16px;top:16px;width:52px;height:52px;border-radius:50%;background:rgba(255,250,246,.88);
+  display:grid;place-items:center;transition:transform .3s}
+.play svg{width:18px;height:18px;margin-left:3px}
+.vcard:hover .play{transform:scale(1.1)}
+.reel-main .play{left:50%;top:50%;width:84px;height:84px;transform:translate(-50%,-50%)}
+.reel-main .play svg{width:26px;height:26px}
+.reel-main button.cover{position:absolute;inset:0;border:0;padding:0;background:none}
+.reel-main button.cover img{width:100%;height:100%;object-fit:cover}
+.reel-main button.cover:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+
+/* ---------- TIMELINE ---------- */
+.evening{background:var(--mocha);color:var(--cream);padding:clamp(72px,9vw,128px) 0}
+.evening .sec-head p{color:#E9DAD1}
+.rings{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
+.ring{flex:none;scroll-snap-align:start;width:clamp(128px,12.4vw,172px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;
+  background:var(--ink);border:1px solid rgba(255,250,246,.22);
+  opacity:0;transform:scale(.6);transition:opacity .6s,transform .8s cubic-bezier(.3,1.4,.5,1)}
+.evening.in .ring{opacity:1;transform:none}
+.ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.ring b,.ring span{position:relative}
+.ring b{font-size:clamp(22px,2vw,28px);font-weight:600}
+.ring span{font-size:13px;line-height:1.25;padding:0 14px}
+.ring.hl{background:var(--blush);color:var(--ink);border-color:var(--blush)}
+.evening-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:20px;font-size:14px;color:#E9DAD1}
+
+/* ---------- REVIEWS ---------- */
+.reviews{padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(80px,10vw,140px)}
+.rev-track{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 18px;
+  margin:0 calc(-1 * var(--pad));scrollbar-width:thin}
+.rev-track .vcard{flex:none;width:clamp(220px,24vw,320px);aspect-ratio:9/16;scroll-snap-align:start}
+.rev-nav{display:flex;gap:10px}
+.rev-nav button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(59,44,39,.3);background:transparent;display:grid;place-items:center}
+.rev-nav button:hover{background:var(--bg-2)}
+.rev-nav svg{width:20px;height:20px}
+
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;min-height:min(92vh,860px)}
+.about-photo{position:relative;overflow:hidden}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.about.in .about-photo img{transform:none}
+.about-text{padding:clamp(48px,7vw,104px) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:28px;background:var(--bg-2)}
+.about-text h2{font-size:clamp(40px,5.4vw,88px)}
+.about-text p{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.6;max-width:560px}
+.ph{color:var(--rose);font-style:normal}
+
+/* ---------- PRICES ---------- */
+.passes{padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(80px,10vw,140px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.card{border-radius:28px;padding:clamp(24px,2.4vw,36px);min-height:460px;display:flex;flex-direction:column;gap:22px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-8px)}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid currentColor;opacity:.85}
+.card h3{font-size:clamp(34px,3.4vw,52px)}
+.card ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.4}
+.card li{padding:14px 0;border-top:1px solid rgba(59,44,39,.2)}
+.card .price{margin-top:auto;font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.03em}
+.c1{background:var(--blush)}
+.c2{background:var(--mocha);color:var(--cream)}.c2 li{border-color:rgba(255,250,246,.24)}
+.c3{background:var(--cream);border:1px solid rgba(59,44,39,.14)}
+
+/* ---------- FINAL ---------- */
+.final{position:relative;overflow:hidden;background:var(--blush);padding:clamp(80px,10vw,150px) 0 clamp(40px,5vw,64px)}
+.final .circles{position:absolute;right:-12%;top:50%;width:min(900px,90vw);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.final .circles span{position:absolute;inset:0;border:1px solid rgba(59,44,39,.16);border-radius:50%;animation:pulse 6s ease-in-out infinite}
+.final .circles span:nth-child(2){inset:14%;animation-delay:-2s}.final .circles span:nth-child(3){inset:28%;animation-delay:-4s}
+@keyframes pulse{50%{transform:scale(1.04);border-color:rgba(59,44,39,.3)}}
+.final h2{position:relative;font-size:clamp(48px,8vw,132px);max-width:1100px}
+.final .big-link{position:relative;display:inline-block;margin-top:clamp(28px,4vw,48px);font-size:clamp(26px,3.6vw,56px);font-weight:500;letter-spacing:-.03em;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.final .big-link:hover{text-decoration-thickness:4px}
+.contacts{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(56px,7vw,96px);font-size:15px;line-height:1.5}
+.contacts b{display:block;font-weight:600;margin-bottom:6px}
+.contacts a{text-decoration:none}.contacts a:hover{text-decoration:underline}
+
+footer{padding:clamp(32px,4vw,56px) 0 24px}
+.giant{font-size:clamp(52px,13.6vw,210px);font-weight:600;letter-spacing:-.05em;line-height:.8;text-transform:uppercase;color:var(--rose);white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;margin-top:28px;font-size:14px;color:var(--muted)}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+
+/* ---------- video viewer ---------- */
+dialog.viewer{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh;overflow:visible}
+dialog.viewer::backdrop{background:rgba(40,28,24,.82);backdrop-filter:blur(6px)}
+dialog.viewer video{max-width:min(96vw,1200px);max-height:86vh;border-radius:18px;background:#000}
+dialog.viewer .x{position:absolute;top:-56px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);font-size:24px;line-height:1}
+
+/* ---------- the couple: a guide in the corner ---------- */
+.guide{position:fixed;right:clamp(8px,2vw,24px);bottom:clamp(8px,2vw,20px);z-index:60;width:190px;height:230px;pointer-events:none;
+  opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.guide.on{opacity:1;transform:none}
+.guide canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;cursor:pointer}
+.bubble{position:absolute;right:46%;bottom:88%;pointer-events:auto;white-space:nowrap;background:var(--cream);color:var(--ink);
+  border:1px solid rgba(59,44,39,.14);border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:14px;font-weight:500;line-height:1.3;
+  box-shadow:0 10px 30px -12px rgba(59,44,39,.35);transition:opacity .35s,transform .35s}
+.bubble.hide{opacity:0;transform:translateY(6px)}
+.guide-menu{position:absolute;right:30%;bottom:92%;pointer-events:auto;background:var(--cream);border:1px solid rgba(59,44,39,.14);border-radius:20px;
+  padding:8px;min-width:220px;box-shadow:0 18px 40px -16px rgba(59,44,39,.45);display:none}
+.guide-menu.open{display:block}
+.guide-menu a{display:block;padding:11px 14px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:500}
+.guide-menu a:hover{background:var(--bg-2)}
+.guide-menu .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;font-size:20px;color:var(--muted)}
+.guide-hide{position:absolute;right:4px;top:4px;pointer-events:auto;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,250,246,.8);
+  color:var(--muted);font-size:16px;line-height:1;opacity:0;transition:opacity .3s}
+.guide:hover .guide-hide,.guide-hide:focus-visible{opacity:1}
+.guide-back{position:fixed;right:16px;bottom:16px;z-index:60;display:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(59,44,39,.18);
+  background:var(--cream);font-size:14px;font-weight:500}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav-links{display:none}.nav-name{display:block;font-size:15px}
+  .nav .long{display:none}.nav .short{display:inline}
+  .nav .btn{padding:0 18px;font-size:15px}
+  .about{grid-template-columns:1fr}.about-photo{height:70vh}
+  .cards{grid-template-columns:1fr}.card{min-height:0}
+  .contacts{grid-template-columns:1fr 1fr}
+  .row .meta{display:none}
+  .reel-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide{width:124px;height:150px}
+  .bubble{font-size:13px;padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .ln span,.hero-meta,.rv,.ring,.chip{opacity:1!important;transform:none!important}
+  .petal{display:none}
 }
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
-<style>
-  .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 4px; }
-  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(620px, var(--ly-fit)); }
-  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; }
-  @media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 5; margin-top: var(--s-7); } }
-  .about-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(620px, var(--ly-fit)); }
-  .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-  @media (max-width: 1023px) { .about-photo { height: auto; aspect-ratio: 4 / 5; margin-top: var(--s-7); } }
-  .close__media img { object-position: 50% 22%; }
-  /* a phone: the name and the menu in the bar, the main action in the action bar at the foot */
-  @media (max-width: 639px) { .nav__actions { display: none; } footer.closing { padding-bottom: 104px; } }
-  /* liquid glass on the hero's words (after liquid-glass-react: an SVG displacement as the backdrop's lens; plain frosted glass where a browser lacks it) */
-  .hero--photo:not([data-box="none"]) .hero__text.glass {
-    position: relative; isolation: isolate; overflow: hidden;
-    background: rgb(243 241 236 / .58);
-    -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
-    backdrop-filter: url(#lg-lens) blur(14px) saturate(170%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .85), inset 0 -1px 0 rgb(255 255 255 / .25), inset 0 0 0 1px rgb(255 255 255 / .45), 0 30px 60px -20px rgb(29 37 48 / .35);
-  }
-  .glass::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
-    background: radial-gradient(420px circle at var(--gx, 30%) var(--gy, 0%), rgb(255 255 255 / .55), transparent 60%); transition: background-position .2s; }
-  @media (prefers-reduced-motion: reduce) { .glass::before { background: linear-gradient(160deg, rgb(255 255 255 / .45), transparent 55%); } }
-  /* the statement band fills its screen, its words centred on it */
-  #manner > .wrap { display: flex; flex-direction: column; gap: var(--s-6); padding-top: clamp(24px, 8vh, 96px); }
-  #manner .mo-wh__text { font-size: clamp(34px, 4.6vw, 68px); max-width: 1120px; line-height: 1.12; }
-</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
-<!-- type: service
-     deal: hero photo, nav nav-mega, close close-photo, footer footer-columns (footer-visit dealt first: no address to show, dealt again), rhythm dark-band, buttons solid, mark stack, grounds none
-     palette linen-harbour (warm linen ground for the rooms she works in, harbour blue for the client's own sky-blue wish), type hanken
-     moments: picture-develops in #formats (the outdoor ceremony photograph develops beside the three formats), word-highlight in #manner (her way of hosting, the dark band) -->
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="lg-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>
-    <feGaussianBlur in="n" stdDeviation="3" result="nb"/>
-    <feDisplacementMap in="SourceGraphic" in2="nb" scale="46" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">К содержанию</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Ксения Подгорная</a>
-    <nav class="nav__links" aria-label="Основное меню">
-      <div class="nav__item">
-        <a class="nav__link" href="#formats">Форматы <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Праздники</p>
-              <a href="#formats">Свадьба<span>Банкет от встречи до торта</span></a>
-              <a href="#formats">Юбилей<span>Вечер в честь именинника</span></a>
-              <a href="#formats">Выездная регистрация<span>Церемония с личной речью</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">О ведущей</p>
-              <a href="#manner">Как я веду<span>Речи, атмосфера и юмор</span></a>
-              <a href="#about">Обо мне<span>Кто будет у микрофона</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#formats">
-              <div class="panel"><img class="frame__img" src="assets/img/boho.jpg" alt="Ксения с микрофоном на выездной регистрации у цветочной арки"></div>
-              <span class="t-card">Выездная регистрация</span>
-              <span class="t-small muted">Церемония под открытым небом</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#manner">Как я веду</a></div>
-      <div class="nav__item"><a class="nav__link" href="#about">Обо мне</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#contact">Проверить дату</a>
+<nav class="nav" aria-label="Главное меню">
+  <span class="nav-name">Ксения Подгорная</span>
+  <div class="nav-links">
+    <a href="#formats">Форматы</a>
+    <a href="#reel">Как я веду</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#prices">Стоимость</a>
+  </div>
+  <a class="btn" href="https://t.me/pro_podgornaya"><span class="long">Свободна ли ваша дата?</span><span class="short">Свободна ли дата?</span></a>
+</nav>
+
+<header class="hero" id="top" data-say="Привет! Мы покажем, что здесь есть">
+  <div class="hero-bg" aria-hidden="true"><canvas id="sky"></canvas></div>
+  <div class="petal" style="left:12%;animation-duration:15s;animation-delay:-2s"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 8C6 0 18 1 20 8 16 15 5 16 2 8Z" fill="#E2B6AA"/></svg></div>
+  <div class="petal" style="left:34%;animation-duration:19s;animation-delay:-11s;width:24px;height:18px"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 8C6 0 18 1 20 8 16 15 5 16 2 8Z" fill="#FFF6F1"/></svg></div>
+  <div class="petal" style="left:52%;animation-duration:17s;animation-delay:-6s"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 8C6 0 18 1 20 8 16 15 5 16 2 8Z" fill="#D9A497"/></svg></div>
+  <div class="petal" style="left:71%;animation-duration:21s;animation-delay:-15s;width:22px;height:16px"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 8C6 0 18 1 20 8 16 15 5 16 2 8Z" fill="#F1D3CA"/></svg></div>
+  <div class="petal" style="left:88%;animation-duration:16s;animation-delay:-9s"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 8C6 0 18 1 20 8 16 15 5 16 2 8Z" fill="#E2B6AA"/></svg></div>
+
+  <div class="hero-inner wrap">
+    <h1><span class="ln"><span>Ксения</span></span><span class="ln"><span>Подгорная</span></span></h1>
+    <div class="hero-meta">
+      <p>Ведущая свадеб, юбилеев и выездных регистраций в Тюмени. Живые речи, тёплая атмосфера и юмор, который объединяет гостей.</p>
+      <a class="btn" href="https://t.me/pro_podgornaya">Написать в Telegram</a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
-    <img class="hero__bg" src="assets/img/stage.jpg" alt="Ксения с микрофоном ведёт свадьбу на фоне белых цветов и драпировки" style="--ly-pos: 50% 35%; --ly-pos-phone: 42% 30%" fetchpriority="high" data-source="client" data-subject="ведущая на свадьбе">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text glass">
-        <h1 id="hero-h">Ведущая праздников в Тюмени</h1>
-        <p class="hero__lead">Свадьбы, юбилеи и выездные регистрации. Живые речи и юмор, который объединяет гостей.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#contact">Проверить дату<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#formats">Смотреть форматы</a></div>
-      </div>
-      <dl class="hero__facts">
-        <div><dt>Форматы</dt><dd>Свадьба, юбилей, регистрация</dd></div>
-        <div><dt>Город</dt><dd>Тюмень</dd></div>
-        <div><dt>Ведёт</dt><dd>Одна, весь вечер</dd></div>
-        <div><dt>Связь</dt><dd>Telegram</dd></div>
-      </dl>
-    </div></div>
-  </section>
+<section class="intro wrap io" aria-label="Коротко обо мне" data-say="Немного о Ксении">
+  <p>Я веду <span class="chip"><img src="img/stage.jpg" alt=""></span> свадьбы, <span class="chip"><img src="img/plaid.jpg" alt=""></span> юбилеи и <span class="chip"><img src="img/boho.jpg" alt=""></span> выездные регистрации. Сценарий пишу под вашу семью, <span class="dim">а на празднике держу зал так, что никто не сидит у стенки.</span></p>
+</section>
 
-  <section class="section" id="formats" aria-labelledby="formats-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="formats-h">Три формата праздника</h2>
-          <p>Под каждый пишу свой сценарий: с вашими историями, именами и шутками для своих.</p>
-        </div>
-        <ul class="rows">
-          <li><span class="rows__name">Свадьба<small>Банкет, где гости знакомятся и танцуют, а родители успевают сказать главное</small></span></li>
-          <li><span class="rows__name">Юбилей<small>Вечер в честь именинника, на котором весело и внукам, и старым друзьям</small></span></li>
-          <li><span class="rows__name">Выездная регистрация<small>Церемония с речью о вашей паре: на природе, в загородном клубе или в ресторане</small></span></li>
-        </ul>
-        <div class="btn-row"><a class="btn btn--primary" href="#contact">Проверить дату</a></div>
-      </div>
-      <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/boho.jpg" alt="Ксения с микрофоном и планшетом на выездной регистрации у арки из цветов" width="1179" height="1176" loading="lazy" data-source="client" data-subject="выездная регистрация"></figure>
-    </div>
-  </section>
+<section class="formats wrap" id="formats" data-say="Выбирайте свой праздник" data-act="wave">
+  <div class="sec-head rv">
+    <h2>Форматы</h2>
+    <p>Работаю одна, без лишних подрядчиков: от первой встречи до последнего танца.</p>
+  </div>
+  <div class="rv">
+    <a class="row" href="#prices">
+      <span class="pic"><img src="img/stage.jpg" alt="" style="object-position:42% 25%"></span>
+      <h3>Свадьба</h3>
+      <span class="meta">Банкет, где гости не скучают, а родители успевают сказать главное</span>
+    </a>
+    <a class="row" href="#prices">
+      <span class="pic"><img src="img/plaid.jpg" alt="" style="object-position:50% 15%"></span>
+      <h3>Юбилей</h3>
+      <span class="meta">Вечер, где весело всем: и внукам, и друзьям юбиляра</span>
+    </a>
+    <a class="row" href="#prices">
+      <span class="pic"><img src="img/boho.jpg" alt="" style="object-position:45% 25%"></span>
+      <h3>Регистрация</h3>
+      <span class="meta">Выездная церемония с речью о вашей паре: на природе или в ресторане</span>
+    </a>
+  </div>
+</section>
 
-  <section class="section statement ground-inverse" id="manner" data-moment="word-highlight" aria-label="Как я веду">
-    <div class="wrap">
-      <p class="t-label">Как я веду</p>
-      <p class="mo-wh__text">Я не читаю тосты по бумажке. Говорю живыми словами о вашей семье, держу тёплую атмосферу и шучу так, чтобы смеялись <strong>все гости за столом</strong>.</p>
-    </div>
-  </section>
+<section class="reel wrap" id="reel" data-say="Смотрите, как это было у других" data-act="point">
+  <div class="sec-head rv">
+    <h2>Как я веду</h2>
+    <p>Кусочки настоящих праздников: банкет, церемония, тосты и танцы.</p>
+  </div>
+  <div class="reel-main rv">
+    <button class="cover" type="button" data-src="video/bank4.mp4" aria-label="Смотреть видео с банкета">
+      <img src="video/bank4.jpg" alt="Банкет: гости танцуют, молодожёны режут торт" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span>
+    </button>
+  </div>
+  <div class="reel-strip rv">
+    <button class="vcard" type="button" data-src="video/bank1.mp4"><img src="video/bank1.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>2:25</small></span></button>
+    <button class="vcard" type="button" data-src="video/bank3.mp4"><img src="video/bank3.jpg" alt="" loading="lazy" style="object-position:30% 50%"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Тосты и слова родителей<small>2:16</small></span></button>
+    <button class="vcard" type="button" data-src="video/bank2.mp4"><img src="video/bank2.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Момент с праздника<small>0:24</small></span></button>
+    <button class="vcard" type="button" data-src="video/int3.mp4"><img src="video/int3.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Сюрприз на экране<small>0:46</small></span></button>
+  </div>
+</section>
 
-  <section class="section" id="about" aria-labelledby="about-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="about-h">Ксения Подгорная у микрофона</h2>
-          <p>Веду праздники одна, без смены ведущих и без подрядчиков между нами: вы обсуждаете сценарий со мной, и на празднике у микрофона тоже я.</p>
-        </div>
-        <p>В Telegram-канале показываю праздники, которые вела, и рассказываю, как готовлюсь к ним.</p>
-        <div class="btn-row"><a class="btn btn--secondary" href="https://t.me/pro_podgornaya">Открыть Telegram-канал</a></div>
-      </div>
-      <figure class="about-photo span-6 start-7"><img src="assets/img/portrait.jpg" alt="Портрет Ксении Подгорной, она улыбается с закрытыми глазами" width="1179" height="1176" loading="lazy" data-source="client" data-subject="портрет ведущей"></figure>
-    </div>
-  </section>
-</main>
-
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<section class="evening io" id="evening" data-say="Вот так проходит день" data-act="hug">
   <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Проверить дату</h2><p class="t-lead">Напишите в Telegram дату, формат праздника и сколько будет гостей.</p></div>
-        <a class="btn btn--primary" href="https://t.me/pro_podgornaya">Проверить дату<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <div class="close__media"><img src="assets/img/plaid.jpg" alt="Ксения смеётся с микрофоном в руках на празднике" loading="lazy" data-source="client" data-subject="ведущая на празднике"></div>
+    <div class="sec-head">
+      <h2>Ваш день,<br>минута в минуту</h2>
+      <p>Пример свадебного тайминга. Я держу весь сценарий, а вы просто проживаете свой день.</p>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-6 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Ксения Подгорная</a>
-          <p class="footer__lede">Ведущая свадеб, юбилеев и выездных регистраций в Тюмени.</p>
-        </div>
-        <div class="span-3 footer__col"><h3>Праздники</h3><ul><li><a href="#formats">Форматы</a></li><li><a href="#manner">Как я веду</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Связь</h3><ul><li><a href="#about">Обо мне</a></li><li><a href="https://t.me/pro_podgornaya">Telegram</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Ксения Подгорная</span>
-      </div>
+    <div class="rings" role="list">
+      <div class="ring" role="listitem" style="transition-delay:0s"><b>15:00</b><span>Встреча гостей</span></div>
+      <div class="ring" role="listitem" style="transition-delay:.08s"><img src="img/boho.jpg" alt=""><b>15:30</b><span>Церемония</span></div>
+      <div class="ring" role="listitem" style="transition-delay:.16s"><b>17:00</b><span>Вход пары в зал</span></div>
+      <div class="ring hl" role="listitem" style="transition-delay:.24s"><b>18:30</b><span>Первый танец</span></div>
+      <div class="ring" role="listitem" style="transition-delay:.32s"><img src="img/stage.jpg" alt=""><b>19:30</b><span>Слово родителям</span></div>
+      <div class="ring" role="listitem" style="transition-delay:.40s"><b>20:30</b><span>Игры для всех возрастов</span></div>
+      <div class="ring" role="listitem" style="transition-delay:.48s"><b>21:30</b><span>Торт</span></div>
+      <div class="ring" role="listitem" style="transition-delay:.56s"><img src="img/plaid.jpg" alt=""><b>22:30</b><span>Тёплый финал</span></div>
     </div>
+    <div class="evening-foot"><span>Время примерное, подстраиваю под вашу площадку</span><span>Юбилей и регистрация идут по своему сценарию</span></div>
+  </div>
+</section>
+
+<section class="reviews wrap" id="reviews" data-say="А это говорят гости" data-act="giggle">
+  <div class="sec-head rv">
+    <h2>Что говорят гости</h2>
+    <div class="rev-nav">
+      <button type="button" data-dir="-1" aria-label="Предыдущие отзывы"><svg viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="#3B2C27" stroke-width="1.8"/></svg></button>
+      <button type="button" data-dir="1" aria-label="Следующие отзывы"><svg viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6" fill="none" stroke="#3B2C27" stroke-width="1.8"/></svg></button>
+    </div>
+  </div>
+  <div class="rev-track" id="revTrack">
+    <button class="vcard" type="button" data-src="video/int2.mp4"><img src="video/int2.jpg" alt="" loading="lazy" style="object-position:40% 50%"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Молодожёны о своей свадьбе<small>0:51</small></span></button>
+    <button class="vcard" type="button" data-src="video/int5.mp4"><img src="video/int5.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Интервью с гостями<small>0:53</small></span></button>
+    <button class="vcard" type="button" data-src="video/int4.mp4"><img src="video/int4.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Гости прямо на празднике<small>1:16</small></span></button>
+    <button class="vcard" type="button" data-src="video/int1.mp4"><img src="video/int1.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">«Понравилось ли вам?»<small>1:23</small></span></button>
+  </div>
+</section>
+
+<section class="about io" id="about" data-say="Знакомьтесь, это Ксения">
+  <div class="about-photo"><img src="img/plaid.jpg" alt="Ксения Подгорная с микрофоном на празднике"></div>
+  <div class="about-text">
+    <h2>Привет,<br>я Ксения</h2>
+    <p><em class="ph">[2–3 фразы от первого лица: как пришла в профессию, сколько лет ведёт праздники, что для неё самое главное на празднике.]</em></p>
+    <p>Живые речи, тёплая атмосфера и юмор, который объединяет гостей: так я веду каждый праздник.</p>
+    <a class="btn btn-ghost" href="https://t.me/pro_podgornaya" style="align-self:flex-start">Мой Telegram-канал</a>
+  </div>
+</section>
+
+<section class="passes wrap" id="prices" data-say="Цены здесь" data-act="point">
+  <div class="sec-head rv">
+    <h2>Стоимость</h2>
+    <p>Точная цена зависит от даты, площадки и длительности. Напишите, и я посчитаю ваш вариант.</p>
+  </div>
+  <div class="cards rv">
+    <article class="card c1">
+      <span class="tag">Церемония</span>
+      <h3>Выездная регистрация</h3>
+      <ul><li>[что входит]</li><li>[что входит]</li><li>[что входит]</li></ul>
+      <div class="price">от [цена] ₽</div>
+    </article>
+    <article class="card c2">
+      <span class="tag">Праздник</span>
+      <h3>Юбилей</h3>
+      <ul><li>[что входит]</li><li>[что входит]</li><li>[что входит]</li></ul>
+      <div class="price">от [цена] ₽</div>
+    </article>
+    <article class="card c3">
+      <span class="tag">Весь день</span>
+      <h3>Свадьба</h3>
+      <ul><li>[что входит]</li><li>[что входит]</li><li>[что входит]</li></ul>
+      <div class="price">от [цена] ₽</div>
+    </article>
+  </div>
+</section>
+
+<section class="final" id="contact" data-say="Напишите Ксении, она ответит!" data-act="joy">
+  <div class="circles" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <h2>До встречи на вашем празднике</h2>
+    <a class="big-link" href="https://t.me/pro_podgornaya">t.me/pro_podgornaya</a>
+    <div class="contacts">
+      <div><b>Где работаю</b>Тюмень и область, выезд за город</div>
+      <div><b>Telegram</b><a href="https://t.me/pro_podgornaya">@pro_podgornaya</a></div>
+      <div><b>WhatsApp</b>[номер]</div>
+      <div><b>Instagram</b>[ник]</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="giant" aria-hidden="true">Подгорная</div>
+    <div class="foot"><span>© 2026 Ксения Подгорная, ведущая в Тюмени</span><a href="#top">Наверх</a></div>
   </div>
 </footer>
 
-<nav class="actionbar" aria-label="Быстрые действия">
-  <a class="btn btn--primary" href="https://t.me/pro_podgornaya">Проверить дату</a>
-</nav>
+<dialog class="viewer" id="viewer" aria-label="Видео">
+  <button class="x" type="button" aria-label="Закрыть видео">×</button>
+  <video controls playsinline></video>
+</dialog>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<div class="guide" id="guide" aria-label="Пара-навигатор">
+  <div class="bubble hide" id="bubble" role="status"></div>
+  <nav class="guide-menu" id="guideMenu" aria-label="Куда пойти">
+    <button class="x" type="button" aria-label="Закрыть меню">×</button>
+    <a href="#formats">Форматы</a>
+    <a href="#reel">Как я веду</a>
+    <a href="#evening">Как проходит день</a>
+    <a href="#reviews">Отзывы гостей</a>
+    <a href="#prices">Стоимость</a>
+    <a href="#contact">Написать Ксении</a>
+  </nav>
+  <button class="guide-hide" type="button" aria-label="Спрятать пару">×</button>
+</div>
+<button class="guide-back" id="guideBack" type="button">Показать пару</button>
+
 <script>
-// the light on the glass follows the pointer (a hover answer; touch and reduced motion keep it still)
-(function(){var g=document.querySelector('.glass');if(!g||matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches)return;
-g.addEventListener('pointermove',function(e){var r=g.getBoundingClientRect();g.style.setProperty('--gx',((e.clientX-r.left)/r.width*100)+'%');g.style.setProperty('--gy',((e.clientY-r.top)/r.height*100)+'%');});})();
+// reveal blocks as they come into view
+(function(){
+  var els=document.querySelectorAll('.rv,.io');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.18});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+// videos: the big one plays in place, the cards open a viewer
+(function(){
+  var dlg=document.getElementById('viewer'), v=dlg.querySelector('video');
+  function open(src){ v.src=src; if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); v.play().catch(function(){}); }
+  function close(){ v.pause(); v.removeAttribute('src'); v.load(); dlg.close ? dlg.close() : dlg.removeAttribute('open'); }
+  dlg.querySelector('.x').addEventListener('click', close);
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) close(); });
+  dlg.addEventListener('cancel', function(){ v.pause(); });
+  document.querySelectorAll('.vcard').forEach(function(b){ b.addEventListener('click', function(){ open(b.dataset.src); }); });
+  var cover=document.querySelector('.reel-main .cover');
+  cover.addEventListener('click', function(){
+    var vid=document.createElement('video'); vid.src=cover.dataset.src; vid.controls=true; vid.playsInline=true; vid.autoplay=true;
+    vid.poster=cover.querySelector('img').src; cover.replaceWith(vid); vid.play().catch(function(){});
+  });
+  var track=document.getElementById('revTrack');
+  document.querySelectorAll('.rev-nav button').forEach(function(b){
+    b.addEventListener('click', function(){ track.scrollBy({left:+b.dataset.dir*track.clientWidth*.8, behavior:'smooth'}); });
+  });
+})();
+
+// warm sky with drifting clouds (WebGL); the CSS gradient stays if WebGL is missing
+(function(){
+  var c=document.getElementById('sky'); if(!c) return;
+  var gl=c.getContext('webgl',{premultipliedAlpha:false,antialias:false}); if(!gl) return;
+  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var fs='precision highp float;uniform vec2 r;uniform float t;'+
+  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}'+
+  'float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<6;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}'+
+  'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*3.0;'+
+  'vec3 top=vec3(.80,.62,.56),bot=vec3(.97,.92,.88);vec3 sky=mix(bot,top,smoothstep(0.,1.,uv.y));'+
+  'float d=fbm(q+vec2(t*.018,t*.006)+fbm(q*.6-t*.01)*.9);'+
+  'float cl=smoothstep(.36,.72,d);float sh=smoothstep(.55,.95,fbm(q*1.3+vec2(t*.02,0.)));'+
+  'vec3 cloud=mix(vec3(1.,.98,.96),vec3(.90,.80,.76),sh*.6);'+
+  'vec3 col=mix(sky,cloud,cl*.85);col+=vec3(1.,.93,.85)*pow(max(0.,1.-length(uv-vec2(.78,.95))),3.)*.3;'+
+  'gl_FragColor=vec4(col,1.);}';
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches, start=performance.now(), visible=true;
+  function size(){var k=Math.min(window.devicePixelRatio||1,1.5)*.6;c.width=Math.round(c.clientWidth*k);c.height=Math.round(c.clientHeight*k);gl.viewport(0,0,c.width,c.height);}
+  function draw(now){gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,20.+(now-start)/1000);gl.drawArrays(gl.TRIANGLES,0,3);}
+  function loop(now){if(visible)draw(now);if(!still)requestAnimationFrame(loop);}
+  new IntersectionObserver(function(e){visible=e[0].isIntersecting;}).observe(c);
+  window.addEventListener('resize',size);size();requestAnimationFrame(loop);
+})();
+</script>
+
+<script type="module">
+// The couple in the corner: they say where you are, react to each section, and open a menu when tapped.
+// Loaded after the page itself, so it never slows the first screen.
+const guide = document.getElementById('guide'), bubble = document.getElementById('bubble');
+const menu = document.getElementById('guideMenu'), back = document.getElementById('guideBack');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let hidden = false;
+try { hidden = sessionStorage.getItem('guideHidden') === '1'; } catch (e) {}
+
+let api = null;   // set once the 3D couple is ready
+function say(text) {
+  if (!text) return;
+  bubble.classList.add('hide');
+  setTimeout(() => { bubble.textContent = text; bubble.classList.remove('hide'); }, 250);
+  clearTimeout(say.t); say.t = setTimeout(() => bubble.classList.add('hide'), 6000);
+}
+function setHidden(h) {
+  hidden = h; guide.style.display = h ? 'none' : ''; back.style.display = h ? 'block' : 'none';
+  try { sessionStorage.setItem('guideHidden', h ? '1' : '0'); } catch (e) {}
+}
+guide.querySelector('.guide-hide').addEventListener('click', () => setHidden(true));
+back.addEventListener('click', () => { setHidden(false); say('Мы тут!'); api && api.play('wave'); });
+menu.querySelector('.x').addEventListener('click', () => menu.classList.remove('open'));
+menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.classList.remove('open')));
+bubble.addEventListener('click', () => menu.classList.toggle('open'));
+
+// section by section
+let lastSec = null;
+const secObs = new IntersectionObserver((entries) => {
+  for (const en of entries) {
+    if (!en.isIntersecting || en.target === lastSec) continue;
+    lastSec = en.target;
+    say(en.target.dataset.say);
+    if (api && en.target.dataset.act) api.play(en.target.dataset.act);
+  }
+}, { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('[data-say]').forEach((s) => secObs.observe(s));
+
+async function start() {
+  if (hidden) { setHidden(true); return; }
+  const [THREE, { GLTFLoader }, { RoomEnvironment }, { MeshoptDecoder }] = await Promise.all([
+    import('three'), import('three/addons/loaders/GLTFLoader.js'),
+    import('three/addons/environments/RoomEnvironment.js'), import('three/addons/libs/meshopt_decoder.module.js')]);
+
+  const canvas = document.createElement('canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  guide.prepend(canvas);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  const key = new THREE.DirectionalLight(0xfff2e8, 1.8); key.position.set(-2.6, 4.2, 3.2);
+  const rim = new THREE.DirectionalLight(0xffe9e1, 0.9); rim.position.set(1.5, 3, -3);
+  scene.add(key, rim, new THREE.HemisphereLight(0xfff7f2, 0xd8c1b3, 0.9));
+  const camera = new THREE.PerspectiveCamera(26, 190 / 230, 0.1, 40);
+  camera.position.set(0.15, 1.45, 7.4); camera.lookAt(0, 0.92, 0);
+
+  function resize() {
+    const w = guide.clientWidth, h = guide.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  // the model ships as glTF JSON with the binary inside; rebuild a .glb in memory
+  const res = await fetch('3d/couple.json'); const json = await res.json();
+  const uri = json.buffers[0].uri; const raw = atob(uri.slice(uri.indexOf(',') + 1));
+  const bin = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i);
+  delete json.buffers[0].uri; json.buffers[0].byteLength = bin.length;
+  const jb = new TextEncoder().encode(JSON.stringify(json));
+  const jl = jb.length + ((4 - jb.length % 4) % 4), bl = bin.length + ((4 - bin.length % 4) % 4);
+  const glb = new ArrayBuffer(28 + jl + bl), dv = new DataView(glb), u8 = new Uint8Array(glb);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, glb.byteLength, true);
+  dv.setUint32(12, jl, true); dv.setUint32(16, 0x4E4F534A, true); u8.set(jb, 20); u8.fill(0x20, 20 + jb.length, 20 + jl);
+  dv.setUint32(20 + jl, bl, true); dv.setUint32(24 + jl, 0x004E4942, true); u8.set(bin, 28 + jl);
+  await MeshoptDecoder.ready;
+  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+  const gltf = await new Promise((ok, no) => loader.parse(glb, '', ok, no));
+
+  const model = gltf.scene;
+  model.traverse((o) => { if (o.isMesh && o.material && o.material.transparent) { o.material.depthWrite = false; o.material.side = THREE.DoubleSide; } });
+  scene.add(model);
+  const mixer = new THREE.AnimationMixer(model), clips = {};
+  for (const c of gltf.animations) clips[c.name] = mixer.clipAction(c);
+  const idle = clips.idle; idle.play(); if (clips.flutter) clips.flutter.play();
+
+  // one scene at a time: a new one waits for the current one to finish
+  let busy = false, queued = null, idleSince = performance.now();
+  function play(name) {
+    if (!clips[name] || reduced) return;
+    if (busy) { queued = name; return; }
+    busy = true;
+    const a = clips[name]; a.reset(); a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; a.setEffectiveWeight(1); a.play();
+    idle.crossFadeTo(a, 0.35, false);
+  }
+  mixer.addEventListener('finished', (e) => {
+    if (e.action === idle) return;
+    idle.reset(); idle.setEffectiveWeight(1); idle.play(); e.action.crossFadeTo(idle, 0.45, false);
+    setTimeout(() => {
+      e.action.stop(); busy = false; idleSince = performance.now();
+      if (queued) { const n = queued; queued = null; setTimeout(() => play(n), 300); }
+    }, 500);
+  });
+  api = { play };
+
+  canvas.addEventListener('click', () => { menu.classList.toggle('open'); play(Math.random() < 0.5 ? 'kiss' : 'hug'); });
+  canvas.setAttribute('role', 'button'); canvas.setAttribute('aria-label', 'Открыть меню разделов');
+
+  guide.classList.add('on');
+  say(lastSec ? lastSec.dataset.say : 'Привет! Нажмите на нас, покажем разделы');
+  play('wave');
+
+  // draw only while the page is on screen
+  const clock = new THREE.Clock();
+  if (reduced) { mixer.update(0.5); renderer.render(scene, camera); return; }
+  renderer.setAnimationLoop(() => {
+    if (document.hidden) return;
+    mixer.update(Math.min(clock.getDelta(), 0.05));
+    if (!busy && performance.now() - idleSince > 14000) { play(['kiss', 'hug', 'giggle'][Math.floor(Math.random() * 3)]); idleSince = Infinity; }
+    renderer.render(scene, camera);
+  });
+}
+function later() { (window.requestIdleCallback || setTimeout)(() => start().catch((e) => { console.warn('guide', e); guide.remove(); }), { timeout: 2500 }); }
+if (document.readyState === 'complete') later(); else addEventListener('load', later);
 </script>
 </body>
 </html>
