@@ -132,7 +132,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .about-text{padding:clamp(48px,7vw,104px) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:28px;background:var(--bg-2)}
 .about-text h2{font-size:clamp(40px,5.4vw,88px)}
 .about-text p{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.6;max-width:560px}
-.ph{color:var(--rose);font-style:normal}
+.about-text{gap:20px}
+.facts{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 40px}
+.facts li{font-size:15px;line-height:1.35;color:var(--muted);max-width:220px}
+.facts b{display:block;font-size:clamp(30px,2.8vw,42px);font-weight:600;letter-spacing:-.03em;color:var(--ink);margin-bottom:4px}
+.about-text p.happy{font-size:clamp(22px,2vw,30px);line-height:1.3;font-weight:500;letter-spacing:-.02em}
+.happy b{color:var(--rose);font-weight:600}
 
 /* ---------- PRICES ---------- */
 .passes{padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(80px,10vw,140px)}
@@ -141,9 +146,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card:hover{transform:translateY(-8px)}
 .card .tag{align-self:flex-start;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid currentColor;opacity:.85}
 .card h3{font-size:clamp(34px,3.4vw,52px)}
-.card ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.4}
-.card li{padding:14px 0;border-top:1px solid rgba(59,44,39,.2)}
-.card .price{margin-top:auto;font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.03em}
+.card ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.4}
+.card li{padding:10px 0;border-top:1px solid rgba(59,44,39,.2)}
+.card .price{margin-top:auto;font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.03em;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.card .price small{font-size:15px;font-weight:500;letter-spacing:0;opacity:.75}
+.card .price.p2{margin-top:-14px;font-size:clamp(22px,1.9vw,30px)}
+.card .note{margin:0;font-size:14px;line-height:1.45;opacity:.8}
 .c1{background:var(--blush)}
 .c2{background:var(--mocha);color:var(--cream)}.c2 li{border-color:rgba(255,250,246,.24)}
 .c3{background:var(--cream);border:1px solid rgba(59,44,39,.14)}
@@ -337,8 +345,15 @@ dialog.viewer .x{position:absolute;top:-56px;right:0;width:44px;height:44px;bord
   <div class="about-photo"><img src="img/plaid.jpg" alt="Ксения Подгорная с микрофоном на празднике"></div>
   <div class="about-text">
     <h2>Привет,<br>я Ксения</h2>
-    <p><em class="ph">[2–3 фразы от первого лица: как пришла в профессию, сколько лет ведёт праздники, что для неё самое главное на празднике.]</em></p>
-    <p>Живые речи, тёплая атмосфера и юмор, который объединяет гостей: так я веду каждый праздник.</p>
+    <p>Давайте я расскажу о том, что очень люблю делать в этой жизни.</p>
+    <p>Люблю писать речи о парах — с верными образами о семье и любви. Чтобы каждого, кто услышит речь на выездной регистрации, тронуло в самое сердце. Чтобы вспомнилось: величие любви — в служении друг другу в союзе.</p>
+    <p>Люблю шутить, говорить и петь с гостями… Всё это получается у меня как-то легко — по инерции, что ли!</p>
+    <p>Люблю делать так, чтобы каждый гость становился участником объединения родов — в слове, в действии, в чувствах, в танцах!</p>
+    <ul class="facts">
+      <li><b>13-й год</b>веду праздники</li>
+      <li><b>Останкино</b>училась в Московской теле-радио школе</li>
+    </ul>
+    <p class="happy">И если говорить о смысле всего свадебного дня — он в <b>счастье</b>. Быть <b>с частью</b> общего и великого объединения.</p>
     <a class="btn btn-ghost" href="https://t.me/pro_podgornaya" style="align-self:flex-start">Мой Telegram-канал</a>
   </div>
 </section>
@@ -346,26 +361,30 @@ dialog.viewer .x{position:absolute;top:-56px;right:0;width:44px;height:44px;bord
 <section class="passes wrap" id="prices" data-say="Цены здесь" data-act="point">
   <div class="sec-head rv">
     <h2>Стоимость</h2>
-    <p>Точная цена зависит от даты, площадки и длительности. Напишите, и я посчитаю ваш вариант.</p>
+    <p>Цена ведения праздников зависит от сезона. Напишите, и я проверю, свободна ли ваша дата.</p>
   </div>
   <div class="cards rv">
     <article class="card c1">
       <span class="tag">Церемония</span>
       <h3>Выездная регистрация</h3>
-      <ul><li>[что входит]</li><li>[что входит]</li><li>[что входит]</li></ul>
-      <div class="price">от [цена] ₽</div>
+      <ul><li>Встреча онлайн или офлайн</li><li>Поминутный тайминг</li><li>Сценарий церемонии</li><li>Речь о вас и вашей семье</li><li>Речь на согласование за 2 недели до даты</li><li>Выступление 30 минут</li><li>Приезд на площадку за полтора часа: репетиция и все нюансы</li></ul>
+      <div class="price">15 000 – 20 000 ₽</div>
     </article>
     <article class="card c2">
-      <span class="tag">Праздник</span>
-      <h3>Юбилей, выпускной, корпоратив</h3>
-      <ul><li>[что входит]</li><li>[что входит]</li><li>[что входит]</li></ul>
-      <div class="price">от [цена] ₽</div>
+      <span class="tag">От велком-зоны до последнего танца</span>
+      <h3>Свадебный ужин (банкет)</h3>
+      <ul><li>2 встречи онлайн или офлайн: самая первая и перед торжеством</li><li>Сопровождение при подготовке в мессенджерах 24/7</li><li>Сценарий вместе с вами, по вашим предпочтениям</li><li>Все игровые и свадебные программы под ваших гостей</li><li>Сбор информации о гостях</li><li>Общие чаты с гостями при подготовке</li><li>Помощь с подрядчиками: координация, фото, видео, рилс, свет, звук</li><li>Приезд на площадку за полтора часа</li><li>Проведение свадебного дня со всеми нюансами по сценарию</li></ul>
+      <div class="price">45 000 ₽<small>летом</small></div>
+      <div class="price p2">40 000 ₽<small>осенью, зимой и весной</small></div>
+      <p class="note">Диджей с аппаратурой оплачивается отдельно: от 15 000 до 30 000 ₽ за 6 часов.</p>
     </article>
     <article class="card c3">
-      <span class="tag">Весь день</span>
-      <h3>Свадьба</h3>
-      <ul><li>[что входит]</li><li>[что входит]</li><li>[что входит]</li></ul>
-      <div class="price">от [цена] ₽</div>
+      <span class="tag">Праздник</span>
+      <h3>Юбилей, корпоратив, выпускной</h3>
+      <ul><li>2 встречи онлайн или офлайн: самая первая и перед торжеством</li><li>Сопровождение при подготовке в мессенджерах 24/7</li><li>Сценарий вместе с вами, по вашим предпочтениям</li><li>Все игровые программы под ваших гостей</li><li>Сбор информации о гостях</li><li>Общие чаты с гостями при подготовке</li><li>Помощь с подрядчиками: координация, фото, видео, рилс, свет, звук</li><li>Приезд на площадку за полтора часа</li><li>Проведение праздника со всеми нюансами по сценарию</li></ul>
+      <div class="price">40 000 ₽<small>летом</small></div>
+      <div class="price p2">30 000 ₽<small>осенью, зимой и весной</small></div>
+      <p class="note">Диджей с аппаратурой оплачивается отдельно: от 15 000 до 30 000 ₽ за 6 часов.</p>
     </article>
   </div>
 </section>
