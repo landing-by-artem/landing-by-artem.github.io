@@ -100,9 +100,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .play svg{width:18px;height:18px;margin-left:3px}
 .vcard:hover .play{transform:scale(1.1)}
 .vgroup{margin-top:clamp(36px,5vw,64px)}
-.vgroup h3{font-size:clamp(28px,3.6vw,52px);margin-bottom:clamp(16px,2vw,24px)}
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:clamp(16px,2vw,24px)}
+.vgroup h3{font-size:clamp(28px,3.6vw,52px)}
+.arrows{display:flex;gap:8px;flex:none}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(59,44,39,.3);background:transparent;display:grid;place-items:center}
+.arrows button:hover{background:var(--bg-2)}
+.arrows svg{width:20px;height:20px}
+@media (max-width:900px){.arrows{display:none}}
 .vgroup h3 span{color:var(--muted)}
 .vtrack{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 14px;margin:0 calc(-1 * var(--pad));scrollbar-width:thin}
+.vtrack{align-items:flex-start}
 .vtrack .vcard{flex:none;scroll-snap-align:start}
 .vcard.tall{width:clamp(210px,22vw,290px);aspect-ratio:9/16}
 .vcard.wide{width:clamp(300px,44vw,640px);aspect-ratio:16/9}
@@ -260,7 +267,7 @@ dialog.viewer .x{position:absolute;top:-56px;right:0;width:44px;height:44px;bord
 </header>
 
 <section class="intro wrap io" aria-label="Коротко обо мне" data-say="Немного о Ксении">
-  <p>Я веду свадебные ужины <span class="chip"><img src="img/stage.jpg" alt=""></span>, выездные регистрации <span class="chip"><img src="img/boho.jpg" alt=""></span>, корпоративы, юбилеи <span class="chip"><img src="img/plaid.jpg" alt=""></span>, выпускные, торжественные открытия для бизнеса, концерты и иные мероприятия.</p>
+  <p>Я веду свадебные ужины <span class="chip"><img src="img/stage.jpg" alt=""></span>, выездные регистрации <span class="chip"><img src="img/boho.jpg" alt=""></span>, корпоративы, юбилеи <span class="chip"><img src="img/plaid.jpg" alt=""></span>, выпускные, торжественные открытия для бизнесов, концерты и иные мероприятия.</p>
   <p class="dim">Для меня главное, чтобы каждый гость почувствовал свою сопричастность к моменту, ощутил родство и объединение.</p>
 </section>
 
@@ -294,23 +301,32 @@ dialog.viewer .x{position:absolute;top:-56px;right:0;width:44px;height:44px;bord
   </div>
 
   <div class="vgroup rv" id="v-registration">
-    <h3>Выездные регистрации</h3>
+    <div class="vhead"><h3>Выездные регистрации</h3><div class="arrows"><button type="button" data-dir="-1" aria-label="Листать назад"><svg viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="#3B2C27" stroke-width="1.8"/></svg></button><button type="button" data-dir="1" aria-label="Листать вперёд"><svg viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6" fill="none" stroke="#3B2C27" stroke-width="1.8"/></svg></button></div></div>
     <div class="vtrack">
-      <button class="vcard tall" type="button" data-src="video/bank1.mp4"><img src="video/bank1.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>2:25</small></span></button>
-      <button class="vcard tall" type="button" data-src="video/bank2.mp4"><img src="video/bank2.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>0:24</small></span></button>
+      <button class="vcard tall" type="button" data-src="video/reg1.mp4"><img src="video/reg1.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>1:05</small></span></button>
+      <button class="vcard tall" type="button" data-src="video/reg2.mp4"><img src="video/reg2.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>1:00</small></span></button>
+      <button class="vcard tall" type="button" data-src="video/reg3.mp4"><img src="video/reg3.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>1:39</small></span></button>
+      <button class="vcard tall" type="button" data-src="video/reg4.mp4"><img src="video/reg4.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>0:44</small></span></button>
+      <button class="vcard tall" type="button" data-src="video/reg5.mp4"><img src="video/reg5.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>1:14</small></span></button>
+      <button class="vcard tall" type="button" data-src="video/reg6.mp4"><img src="video/reg6.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>2:44</small></span></button>
+      <button class="vcard tall" type="button" data-src="video/reg8.mp4"><img src="video/reg8.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>2:22</small></span></button>
+      <button class="vcard tall" type="button" data-src="video/reg9.mp4"><img src="video/reg9.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>1:52</small></span></button>
+      <button class="vcard wide" type="button" data-src="video/reg7.mp4"><img src="video/reg7.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Выездная регистрация<small>1:33</small></span></button>
     </div>
   </div>
 
   <div class="vgroup rv" id="v-banquet" data-say="Вот так проходит банкет">
-    <h3>Свадебный ужин <span>(банкет)</span></h3>
+    <div class="vhead"><h3>Свадебный ужин <span>(банкет)</span></h3><div class="arrows"><button type="button" data-dir="-1" aria-label="Листать назад"><svg viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="#3B2C27" stroke-width="1.8"/></svg></button><button type="button" data-dir="1" aria-label="Листать вперёд"><svg viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6" fill="none" stroke="#3B2C27" stroke-width="1.8"/></svg></button></div></div>
     <div class="vtrack">
+      <button class="vcard tall" type="button" data-src="video/bank1.mp4"><img src="video/bank1.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Банкет<small>2:25</small></span></button>
+      <button class="vcard tall" type="button" data-src="video/bank2.mp4"><img src="video/bank2.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Банкет<small>0:24</small></span></button>
       <button class="vcard wide" type="button" data-src="video/bank4.mp4"><img src="video/bank4.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Банкет<small>2:58</small></span></button>
       <button class="vcard wide" type="button" data-src="video/bank3.mp4"><img src="video/bank3.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Банкет<small>2:16</small></span></button>
     </div>
   </div>
 
   <div class="vgroup rv" id="v-guests" data-say="А это говорят гости" data-act="giggle">
-    <h3>Интервью с гостями</h3>
+    <div class="vhead"><h3>Интервью с гостями</h3><div class="arrows"><button type="button" data-dir="-1" aria-label="Листать назад"><svg viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="#3B2C27" stroke-width="1.8"/></svg></button><button type="button" data-dir="1" aria-label="Листать вперёд"><svg viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6" fill="none" stroke="#3B2C27" stroke-width="1.8"/></svg></button></div></div>
     <div class="vtrack">
       <button class="vcard tall" type="button" data-src="video/int2.mp4"><img src="video/int2.jpg" alt="" loading="lazy" style="object-position:40% 50%"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Интервью с гостями<small>0:51</small></span></button>
       <button class="vcard tall" type="button" data-src="video/int5.mp4"><img src="video/int5.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#3B2C27"/></svg></span><span class="cap">Интервью с гостями<small>0:53</small></span></button>
@@ -450,6 +466,10 @@ dialog.viewer .x{position:absolute;top:-56px;right:0;width:44px;height:44px;bord
   dlg.querySelector('.x').addEventListener('click', close);
   dlg.addEventListener('click', function(e){ if(e.target===dlg) close(); });
   dlg.addEventListener('cancel', function(){ v.pause(); });
+  document.querySelectorAll('.vgroup').forEach(function(g){
+    var t=g.querySelector('.vtrack');
+    g.querySelectorAll('.arrows button').forEach(function(b){ b.addEventListener('click', function(){ t.scrollBy({left:+b.dataset.dir*t.clientWidth*.8, behavior:'smooth'}); }); });
+  });
   document.querySelectorAll('.vcard').forEach(function(b){ b.addEventListener('click', function(){ open(b.dataset.src); }); });
 })();
 
