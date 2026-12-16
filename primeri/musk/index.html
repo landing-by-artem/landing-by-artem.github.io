@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Musk Therapy — ароматы по рецепту, Уфа</title>
+<meta name="claude:search" content="Пример сайта парфюмерного магазина Musk Therapy в Уфе. Прокрутка наливает аромат во флакон, аромат подбирают по «жалобе», есть витрина с выбором объёма, акция 1 = 2, карта посылок и заказ в Telegram. Стиль рецептурного отдела аптеки с оранжевой полосой «Наружное».">
+<meta name="description" content="Парфюмерия на разлив в Уфе. Наливаем аромат из графина вручную, от 5 до 50 мл. Бесплатная доставка по России.">
+<meta property="og:title" content="Musk Therapy — ароматы по рецепту">
+<meta property="og:description" content="Наливаем вручную, от 5 до 50 мл. Уфа и доставка по всей России.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1c1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ff6a13' d='M0 0h32v11H0z'/%3E%3Cpath d='M7 28V15h4l5 7 5-7h4v13h-4v-7l-5 6-5-6v7z'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="seq/00.webp">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#katalog">Сразу к ароматам</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero" aria-label="Musk Therapy, наверх">Musk<i>Therapy</i></a>
+  <nav aria-label="Разделы">
+    <a href="#naznachenie">Подобрать</a><a href="#katalog">Ароматы</a><a href="#dostavka">Доставка</a><a href="#kontakty">Где мы</a>
+  </nav>
+  <button class="rxbtn" type="button" data-open-rx>Рецепт <b id="rxn">0</b></button>
+</header>
+
+<main>
+<section class="hero" id="hero" aria-label="Как мы готовим аромат">
+  <div class="pin">
+    <canvas id="pour" width="540" height="960" role="img" aria-label="Мастер наливает аромат из хрустального графина во флакон"></canvas>
+    <div class="scale" aria-hidden="true"><div class="scale-in" id="ticks"></div><div class="needle" id="needle"><span id="mlv">0</span> мл</div></div>
+    <div class="hero-t">
+      <h1><span>Аромат</span> <span>по рецепту</span></h1>
+      <ol class="steps" id="steps">
+        <li class="on">Берём чистый флакон.</li>
+        <li>Наливаем из графина. Вручную, под ваш заказ.</li>
+        <li>Готово. Стойкость от 3 до 7 дней.</li>
+      </ol>
+      <div class="hero-a"><a class="btn" href="#naznachenie">Подобрать аромат</a><a class="lnk" href="#katalog">Я знаю, что ищу</a></div>
+    </div>
+    <p class="hint" aria-hidden="true">Листайте, чтобы налить</p>
+  </div>
+</section>
+
+<section class="diag" id="naznachenie">
+  <div class="diag-q">
+    <h2>На что жалуетесь?</h2>
+    <div class="sym" id="sym" role="group" aria-label="Выберите жалобу"></div>
+  </div>
+  <div class="blank" id="blank" aria-live="polite"></div>
+</section>
+
+<section class="cat" id="katalog">
+  <div class="cat-h">
+    <h2>Витрина</h2>
+    <div class="tools">
+      <label class="find"><span class="vh">Поиск по названию или ноте</span><input id="q" type="search" placeholder="Название или нота: ваниль, кожа, цитрус" autocomplete="off"></label>
+      <div class="fl" id="fl" role="group" aria-label="Фильтр"></div>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="none" id="none" hidden>Такого пока нет на витрине. <a href="https://t.me/musk_therapy_parfumshop" target="_blank" rel="noopener">Спросите Рината</a>, он подскажет похожий.</p>
+</section>
+
+<section class="promo" id="akciya">
+  <img src="img/p207.webp" alt="Меловая доска в магазине: акция 1 = 2" loading="lazy">
+  <div>
+    <h2>Один берёте, второй в подарок</h2>
+    <p>Положите в рецепт два аромата, и второй станет бесплатным. Считать ничего не нужно, сайт сделает это сам.</p>
+    <a class="btn" href="#katalog">Выбрать два аромата</a>
+  </div>
+</section>
+
+<section class="map" id="dostavka">
+  <div class="map-h">
+    <h2>Куда уже уехало</h2>
+    <p>Настоящие посылки из нашего канала за 2026 год. Доставка по России бесплатная.</p>
+  </div>
+  <div class="map-b">
+    <div class="map-s" id="mapS" tabindex="0" aria-label="Карта отправок, прокручивается вбок"><svg id="mapv" role="img" aria-label="Карта посылок из Уфы по России"></svg></div>
+    <div class="ticket" id="ticket" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="words">
+  <h2>После приёма</h2>
+  <div class="ws">
+    <blockquote>«Честно, даже не думал, что такой сильный аромат будет»<cite>Блэк Авгано, 15 мл</cite></blockquote>
+    <blockquote>«Забрала духи, приятные. И ещё отдельное спасибо за пробник»<cite>Tobacco Vanille, 15 мл</cite></blockquote>
+    <blockquote>«Здравствуйте, забрал, всё отлично, очень нравится, спасибо!»<cite>заказ с доставкой</cite></blockquote>
+  </div>
+</section>
+
+<section class="place" id="kontakty">
+  <img src="img/shelf.webp" alt="Витрина магазина с графинами и флаконами" loading="lazy">
+  <div class="place-t">
+    <h2>Приходите послушать</h2>
+    <p class="adr">Уфа, улица Менделеева, 205А<br>1 этаж</p>
+    <p>Графины стоят прямо на витрине. Выберите аромат и флакон, остальное нальём мы.</p>
+    <div class="place-a">
+      <a class="btn" href="https://yandex.ru/maps/?pt=56.026995,54.741800&z=17&l=map" target="_blank" rel="noopener">Как доехать</a>
+      <a class="lnk" href="https://t.me/musk_therapy_parfumshop" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="lnk" href="tel:+79226969803">+7 922 696-98-03</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Не является лекарством. Возможен побочный эффект: вопросы «чем ты пахнешь?»</p>
+  <p>Это пример сайта. Цены примерные.</p>
+</footer>
+
+<dialog class="card" id="card" aria-labelledby="cn"></dialog>
+<dialog class="rx" id="rx" aria-labelledby="rxh"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="map.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
