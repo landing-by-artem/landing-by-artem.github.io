@@ -195,9 +195,7 @@ p{margin:0;text-wrap:pretty}
 .firms{background:var(--paper-2);padding:88px 0}
 .firms .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
 .firms h2{font-size:clamp(34px,4vw,54px);color:var(--olive)}
-.firms ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
-.firms li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
-.firms li .ico{color:var(--olive);margin-top:3px}
+.firms-text{margin-top:18px;font-size:18px;line-height:1.55;max-width:40ch;color:var(--ink-2)}
 .firms figure{margin:0}
 .firms figure .frame{border-radius:var(--r);padding:8px;background:linear-gradient(160deg,var(--steel-1),var(--steel-2) 45%,var(--steel-3));box-shadow:var(--shadow-tray)}
 .firms figure img{border-radius:8px;aspect-ratio:4/5;object-fit:cover;width:100%}
@@ -389,18 +387,13 @@ legend{font-weight:600;font-size:14px;margin-bottom:8px}
 <section class="firms" id="firme" aria-labelledby="firmsTitle">
   <div class="wrap">
     <div>
-      <p class="eyebrow"><svg class="ico"><use href="#i-box"/></svg>Za kancelarije i radnje</p>
-      <h2 id="firmsTitle" style="margin-top:14px">Ručak za kancelariju</h2>
-      <ul>
-        <li><svg class="ico"><use href="#i-check"/></svg>Jedna porudžbina za ceo tim, u dogovoreno vreme</li>
-        <li><svg class="ico"><use href="#i-check"/></svg>Račun na firmu — po dogovoru</li>
-        <li><svg class="ico"><use href="#i-check"/></svg>Posna jela svaki dan</li>
-      </ul>
-      <a class="btn btn-cta" style="margin-top:28px" href="tel:+381692526037"><svg class="ico"><use href="#i-phone"/></svg>Dogovorimo se</a>
+      <h2 id="firmsTitle">Radite u blizini?</h2>
+      <p class="firms-text">Ako ste u kancelariji ili radnji pa nemate kad da izađete — pozovite ujutru, recite šta ko jede, i donećemo sve zajedno u vreme koje vam odgovara. Firmama možemo da izdamo i račun.</p>
+      <a class="btn btn-cta" style="margin-top:28px" href="tel:+381692526037"><svg class="ico"><use href="#i-phone"/></svg>069 252 6037</a>
     </div>
     <figure>
       <div class="frame"><img src="img/supa.jpg" alt="Krem čorba od bundeve sa peršunom u crnoj činiji" width="382" height="508" loading="lazy"></div>
-      <figcaption>Potaž od bundeve — posno, iz naše kuhinje.</figcaption>
+      <figcaption>Potaž od bundeve, posno.</figcaption>
     </figure>
   </div>
 </section>
