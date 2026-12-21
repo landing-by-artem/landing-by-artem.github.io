@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Адвокат</title>
+<meta name="description" content="Сайт адвоката: направления практики, что взять на первую встречу, как строится работа, контакты.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1d2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f1d2e'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23fff' text-anchor='middle'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+
+<div class="demo" id="demo" role="note">
+  <p><b>Демо-версия.</b> <span id="demoText">Пример сайта адвоката.</span> <a href="https://landing-by-artem.github.io/" target="_blank" rel="noopener">Кто сделал</a></p>
+  <button type="button" class="demo-notes" id="notesBtn" aria-pressed="true">Подсказки</button>
+  <button type="button" class="demo-x" id="demoX" aria-label="Скрыть плашку">×</button>
+</div>
+
+<header class="top">
+  <a class="mark" href="#top" id="mark">Адвокат</a>
+  <nav aria-label="Разделы">
+    <a href="#praktika">Практика</a><a href="#vstrecha">Первая встреча</a><a href="#rabota">Как работаю</a><a href="#voprosy">Вопросы</a><a href="#kontakty">Контакты</a>
+  </nav>
+  <a class="top-tel" id="topTel" href="#kontakty"></a>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-t">
+    <p class="kicker"><span id="kCity">Адвокат</span></p>
+    <h1 id="fio">Адвокат</h1>
+    <p class="status" id="status"></p>
+    <p class="lead" id="lead"></p>
+    <div class="cta">
+      <a class="btn" id="ctaCall" href="#kontakty"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Позвонить</span></a>
+      <a class="btn-o" href="#vstrecha">Что взять на встречу</a>
+    </div>
+  </div>
+  <figure class="portrait">
+    <div class="ph" aria-hidden="true"><span id="mono">А</span></div>
+    <figcaption class="note n-r">Здесь будет ваш портрет. Лучше в кабинете, при дневном свете</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="praktika">
+  <div class="sec-h"><span class="par">§ 1</span><h2>С чем работаю</h2></div>
+  <ol class="areas" id="areas"></ol>
+</section>
+
+<section class="sec band" id="vstrecha">
+  <div class="sec-h"><span class="par">§ 2</span><h2>Что взять на первую встречу</h2></div>
+  <p class="sec-l">Выберите свою ситуацию. Отмечайте, что уже собрали. Если чего-то нет, приходите всё равно: разберёмся вместе, что можно получить и где.</p>
+  <div class="kit">
+    <div class="kit-tabs" id="kitTabs" role="tablist" aria-label="Ситуация"></div>
+    <div class="kit-list" id="kitPanel" role="tabpanel" aria-live="polite">
+      <div class="kit-top"><h3 id="kitTitle"></h3><span class="kit-n" id="kitN"></span></div>
+      <ul id="kitDocs"></ul>
+      <div class="kit-bar" aria-hidden="true"><i id="kitBar"></i></div>
+      <button type="button" class="lnk" id="kitShare">Сохранить список себе</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rabota">
+  <div class="sec-h"><span class="par">§ 3</span><h2>Как строится работа</h2></div>
+  <ol class="steps">
+    <li><span class="sn">3.1</span><h3>Обращение</h3><p>Звоните или пишите. Коротко расскажите, что случилось, и договоримся о времени.</p></li>
+    <li><span class="sn">3.2</span><h3>Консультация</h3><p>Разбираем документы и ситуацию. Говорю, какие есть варианты, какие риски у каждого и сколько будет стоить работа.</p></li>
+    <li><span class="sn">3.3</span><h3>Соглашение</h3><p>Если решаете работать, заключаем письменное соглашение об оказании юридической помощи. В нём объём работы и стоимость.</p></li>
+    <li><span class="sn">3.4</span><h3>Работа по делу</h3><p>Держу вас в курсе каждого шага: что сделано, что дальше, какие сроки.</p></li>
+  </ol>
+</section>
+
+<section class="sec band" id="obo-mne">
+  <div class="sec-h"><span class="par">§ 4</span><h2>Об адвокате</h2></div>
+  <dl class="facts">
+    <div><dt>Статус</dt><dd id="fPalata">Адвокат</dd></div>
+    <div><dt>Регистрационный номер в реестре</dt><dd><span class="blank">00/0000</span><span class="note n-i">Ваш номер, его проверяют</span></dd></div>
+    <div><dt>Статус адвоката</dt><dd>с <span class="blank">0000</span> года<span class="note n-i">Только факты. Слов «опытный» и «лучший» не будет: это запрещает Кодекс этики</span></dd></div>
+    <div><dt>Образование</dt><dd><span class="blank">Вуз, год выпуска</span></dd></div>
+  </dl>
+</section>
+
+<section class="sec" id="voprosy">
+  <div class="sec-h"><span class="par">§ 5</span><h2>Частые вопросы</h2></div>
+  <div class="faq">
+    <details><summary>Сколько стоит консультация и работа?</summary><p>Стоимость зависит от дела. Её называю до начала работы и фиксирую в соглашении. Неожиданных доплат не будет.</p></details>
+    <details><summary>Всё, что я расскажу, останется между нами?</summary><p>Да. Всё, что вы сообщаете адвокату, составляет адвокатскую тайну. Это прямо закреплено в статье 8 закона об адвокатуре.</p></details>
+    <details><summary>Можно начать без личной встречи?</summary><p>Можно созвониться или списаться в мессенджере, прислать документы, а встретиться, когда будет нужно.</p></details>
+    <details><summary>Дело уже в суде. Не поздно?</summary><p>Подключиться можно на любой стадии. Возьмите с собой всё, что есть по делу: иск, решения, повестки.</p></details>
+  </div>
+</section>
+
+<section class="sec contacts" id="kontakty">
+  <div class="sec-h"><span class="par">§ 6</span><h2>Контакты</h2></div>
+  <div class="c-grid">
+    <div class="c-main">
+      <a class="c-tel" id="cTel" href="#"></a>
+      <div class="c-msg" id="cMsg"></div>
+      <dl class="c-dl">
+        <div><dt>Адрес</dt><dd id="cAddr"></dd></div>
+        <div><dt>Приём</dt><dd id="cHours"></dd></div>
+      </dl>
+    </div>
+    <div class="c-map"><iframe id="map" title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p id="footName"></p>
+  <p>Информация на сайте не является публичной офертой.</p>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn" id="mCall" href="#kontakty">Позвонить</a><a class="btn-o" id="mMsg" href="#kontakty">Написать</a></div>
+
+<script src="data.js?v=1"></script>
+<script src="site.js?v=1"></script>
+</body>
+</html>
