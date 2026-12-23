@@ -1,0 +1,41 @@
+# Napredak: novi portfolio Milan i Arči
+
+> Ova kopija je samo za pregled: nema strana za advokate, starih demoa stvarnih lokala ni `hlad.blend`. Glavna verzija je grana `novi-sajt`.
+
+Dnevnik rada za Klod kod Artjoma i kod Milana. Pročitaj ceo fajl, nađi prvu stavku bez kvačice i radi dalje. Kad nešto završiš: `[x]`, jedna rečenica šta je urađeno, pa commit.
+
+## Pravila
+- Grana je `novi-sajt`. **Na `main` ništa ne ide dok Artjom ili Milan ne kažu „objavi“**: `main` je živi sajt.
+- Tekst na sajtu je srpski, latinica. Sa Artjomom se razgovara na ruskom.
+- Cene: Osnovni 20.000, Pro 30.000, Maks 45.000 din. Kartica na mapama 6.000 i 10.000. Stalak L 2.500, T 3.000.
+- U portfoliju su samo izmišljene firme. Bez izmišljenih ocena, recenzija i broja pratilaca.
+- Protiv „nejroslopa“: bez jedne obojene ili kurzivne reči u naslovu, bez etiketa velikim slovima iznad naslova, bez kartica svuda, bez tamne teme sa jednom neonskom bojom ako za to nema razloga. Svaki sajt mora da ima svoju ideju, a ne samo svoju boju.
+- Stare strane se ne brišu: veze su već poslate ljudima. Stranu `/advokati/` i sajtove advokata ne diraj bez pitanja.
+
+## Gde je šta
+- `index.html`, `js/pocetna.css`, `js/pocetna.js`: početna. `js/prelaz.js`: prelaz slike rada u sajt i nazad. `js/prevodi.js`: prevodi (srpski tekst je ključ; promeniš tekst, promeni i ključ).
+- `radovi/hlad/`: kafić Hlad u tri paketa. **HTML se ne menja ručno**, pravi ga `node alati/hlad/gradi.mjs` iz `alati/hlad/*.mjs` (`podaci.mjs` meni i slike, `pro.mjs` i `maks.mjs` strane). Zajednički izgled: `radovi/hlad/zajedno/hlad.css`.
+- `alati/maketa/`: Blender model i three.js prikaz (vidi README tamo). `alati/kvadrat/`: 3D kuća.
+- `fonts/s/`: svi fontovi demo sajtova, lokalno.
+- Pregled: `python3 -m http.server` u korenu, pa `http://localhost:8000`. Dupli klik na `index.html` nije dovoljan, 3D se tada ne učita.
+
+## Urađeno
+- [x] Ideja za kafić: Hlad, ime po senci bođoša. Senka pokazuje doba dana, na svim nivoima.
+- [x] 3D maketa u Blenderu, pečeno svetlo za dan i za lampice, prikaz u three.js.
+- [x] Paket Osnovni: jedna strana. Paket Pro: 5 strana, srpski i engleski, rezervacija sa porukom za Viber. Paket Maks: video, dan u 3D, izbor stola na maketi sa pravim računanjem hlada, korpa.
+- [x] Nova početna: maketa se podiže iz plana kako se bira cena, telefon sa živim sajtovima i tabelom, 5 velikih radova umesto 17 malih, prevodi na 6 jezika.
+- [x] Kvadrat: 3D kuća koja se zida blok po blok i menja mere sa kalkulatorom.
+- [x] Naboj: naslovi u jednoj boji, bez etiketa. Svih 5 radova: lokalni fontovi, prelaz sa početne.
+- [x] Svi demoi: dugme „Svi radovi“ više ne pokriva dugmad sajta, sada je u traci na vrhu. Fontovi više ne idu sa Google-a.
+- [x] Bršljan, Kutijica, Zrno: izbačene izmišljene ocene i utisci.
+
+## Sledeće
+- [ ] Brica: hero sa pravim 3D stubom i mirnijom tipografijom; pregledati sve sekcije na telefonu.
+- [ ] Glasno: prave fotografije ili 3D duks umesto crteža; proveriti sve 4 strane.
+- [x] Nebo: prvi ekran posvetljen, soba se sada vidi, naslov ostaje čitljiv.
+- [ ] Bršljan, Bistrina, Kutijica, Zrno, Etar, Staza, Polok (lista „za svoju struku“): i dalje liče jedan na drugi. Jedan po jedan, svaki sa svojom idejom i rasporedom.
+- [ ] Skinuti slike za Hlad lokalno: `FOTO=1 node alati/hlad/gradi.mjs` (treba mreža do images.unsplash.com).
+- [ ] Proveriti na pravom Android telefonu srednje klase i na iPhone-u: početna, Maks, Kvadrat.
+- [x] Nova `img/og.jpg` sa maketom kafića.
+- [ ] Prelazak sa GitHub Pages na Cloudflare Pages i preusmerenje sa stare adrese, zbog QR koda na vizitkama.
+- [ ] Kad se slože: objava, spajanje `novi-sajt` u `main`.

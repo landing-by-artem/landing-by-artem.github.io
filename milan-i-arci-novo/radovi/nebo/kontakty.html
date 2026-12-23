@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efebe4">
+<title>Kontakt — NEBO</title>
+<meta name="description" content="Demo sajt: zakazivanje besplatnog merenja rastegljivog plafona.">
+<link rel="stylesheet" href="../../fonts/s/onest.css">
+<link rel="stylesheet" href="nebo.css?v=12">
+<script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<style>.sm{display:none}@media(max-width:520px){.lg{display:none}.sm{display:inline}}</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+html .hdr .jezik{--jz-r:999px}@media (max-width:520px){html .hdr__end{gap:6px}}@media (max-width:430px){html:not([lang="sr-Latn"]) .hdr__end .btn{display:none}}@media (max-width:374px){html .hdr__end .btn{display:none}}</style>
+<script src="../../js/jezik-rano.js" data-sajt="nebo"></script>
+<script src="../../js/prelaz.js"></script>
+</head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<header class="hdr">
+  <div class="wrap hdr__bar">
+    <a class="logo" href="index.html"><i></i>NEBO</a>
+    <nav class="nav" aria-label="Sekcije">
+      <a href="index.html">Početna</a>
+      <a href="vidy.html">Vrste i cene</a>
+      <a href="kalkulator.html">Kalkulator</a>
+      <a href="kontakty.html" aria-current="page">Kontakt</a>
+    </nav>
+    <div class="hdr__end">
+      <a class="tel" href="kontakty.html">+381 60 000 0011</a>
+      <div data-jezik class="kratko"></div><a class="btn btn-ink btn-sm" href="kontakty.html#zamer"><span class="lg">Pozovi merača</span><span class="sm">Merenje</span></a>
+      <button class="burger" type="button" aria-label="Meni" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
+
+<main>
+  <section class="phead" style="padding-bottom:clamp(28px,3vw,48px)">
+    <div class="wrap">
+      <p class="kicker">Kontakt</p>
+      <h1>Dolazimo danas</h1>
+      <p class="lead">Merač donosi uzorke platna, izmeri sobu laserom i odmah kaže tačnu cenu. Besplatno je i ne obavezuje vas ni na šta.</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="night-band rv"><canvas id="room" aria-hidden="true"></canvas></div>
+      <div class="ct">
+        <form class="form" id="zamer" data-demo novalidate>
+          <h2>Pozovi merača</h2>
+          <p class="muted" id="calcNote" style="grid-column:1/-1" hidden></p>
+          <div class="fld"><label for="f1">Ime</label><input id="f1" name="name" autocomplete="name"></div>
+          <div class="fld"><label for="f2">Telefon</label><input id="f2" name="phone" type="tel" autocomplete="tel" placeholder="+381"></div>
+          <div class="fld full"><label for="f3">Adresa</label><input id="f3" name="addr" autocomplete="street-address"></div>
+          <div class="fld"><label for="f4">Kada vam odgovara</label><select id="f4"><option>Danas</option><option>Sutra</option><option>Vikendom</option></select></div>
+          <div class="fld"><label for="f5">Vreme</label><select id="f5"><option>10:00–13:00</option><option>13:00–16:00</option><option>16:00–20:00</option></select></div>
+          <p class="err" hidden></p><p class="ok" hidden></p>
+          <button class="btn btn-ink" type="submit">Čekam merača <span class="arrow">→</span></button>
+        </form>
+        <div class="info">
+          <div><small>Telefon</small><b>+381 60 000 0011</b><p>Svaki dan od 8 do 22</p></div>
+          <div><small>Salon</small><b>Sombor, Staparski put 52</b><p>Plafoni u prirodnoj veličini, možete ih dodirnuti</p></div>
+          <div><small>Mreže</small><b>@nebo.samara</b><p>Instagram i Facebook: fotografije radova svaki dan</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ftr"><div class="wrap"><span>NEBO · rastegljivi plafoni</span><span>Demo projekat · firma je izmišljena · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+<script src="room.js?v=11"></script>
+<script src="nebo.js?v=11"></script>
+<script>
+new NeboRoom(document.getElementById('room'),{type:'stars',wall:'#e6ddd0',spots:0});
+try{var c=sessionStorage.getItem('nebo_calc');if(c){var n=document.getElementById('calcNote');n.hidden=false;n.textContent='Iz kalkulatora: '+c+'.'}}catch(e){}
+</script>
+<!-- Milan i Arči: nazad na portfolio -->
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<script>window.JZ_CENE={baza:'EUR'}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
+</html>

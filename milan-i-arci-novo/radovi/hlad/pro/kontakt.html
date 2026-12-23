@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontakt i rezervacija | Hlad</title>
+<meta name="description" content="Rezervišite sto, pozovite ili nađite put do nas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFD02B">
+<meta property="og:title" content="Kontakt i rezervacija | Hlad"><meta property="og:description" content="Rezervišite sto, pozovite ili nađite put do nas.">
+<link rel="icon" href="../zajedno/znak.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="../zajedno/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../zajedno/hlad.css">
+<style>
+
+@view-transition{navigation:auto}
+/* prelaz između strana: hlad pređe preko ekrana */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:hlad .62s cubic-bezier(.6,0,.2,1) both}
+@keyframes hlad{from{clip-path:polygon(100% 0,100% 0,140% 100%,140% 100%)}to{clip-path:polygon(-40% 0,100% 0,140% 100%,0 100%)}}
+.nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);padding:12px var(--ivica);background:var(--sunce);view-transition-name:nav}
+.nav .ime{font-size:25px;font-weight:900;font-stretch:150%;text-decoration:none;margin-right:auto;color:var(--senka)}
+.nav ul{display:flex;gap:clamp(14px,2vw,30px);list-style:none;margin:0;padding:0;font-weight:600}
+.nav ul a{text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.nav ul a:hover,.nav ul [aria-current]{background-size:100% 2px}
+.nav .jez{font-weight:600;text-decoration:none;border:2px solid;border-radius:4px;padding:4px 8px;font-size:14px}
+.nav .dugme{min-height:44px;padding:0 18px;font-size:16px}
+.nav button.otvori{display:none}
+@media(max-width:820px){
+ .nav{padding:10px var(--ivica)}
+ .nav button.otvori{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;color:inherit;margin-right:-10px}
+ .nav .dugme{display:none}
+ .nav nav{position:fixed;inset:0;background:var(--senka);color:#fff;display:grid;align-content:center;padding:0 var(--ivica);clip-path:polygon(100% 0,100% 0,140% 100%,140% 100%);transition:clip-path .45s cubic-bezier(.6,0,.2,1),visibility 0s .45s;visibility:hidden}
+ .nav nav.da{clip-path:polygon(-40% 0,100% 0,140% 100%,0 100%);visibility:visible;transition:clip-path .45s cubic-bezier(.6,0,.2,1)}
+ .nav nav ul{display:grid;gap:10px;font:800 40px/1.1 Anybody,sans-serif;font-stretch:118%}
+ .nav button.otvori{z-index:2}.nav:has(.da) button.otvori{color:#fff}
+}
+.polje{position:relative;background:var(--sunce);overflow:hidden;isolation:isolate}
+.lisce{position:absolute;z-index:-1;right:-8%;top:-14%;width:max(76vw,720px);aspect-ratio:4/3;background:var(--hlad);opacity:.62;-webkit-mask:url(../zajedno/lisce.webp) center/100% 100%;mask:url(../zajedno/lisce.webp) center/100% 100%;transform-origin:100% 0;animation:njise 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes njise{from{transform:rotate(-1.6deg) translate(0,0)}to{transform:rotate(2.2deg) translate(-1.6%,1.2%)}}
+.sekc{padding:clamp(64px,9vw,136px) var(--ivica)}
+.strana{padding:clamp(40px,6vw,92px) var(--ivica) clamp(48px,7vw,110px)}
+.strana h1{font-size:clamp(46px,9.6vw,148px);font-weight:900;font-stretch:130%;color:var(--senka)}
+.strana p{font-size:clamp(19px,1.7vw,25px);line-height:1.4;max-width:42ch;margin-top:22px;font-weight:500}
+/* slika izlazi iz hlada kad dođe na ekran */
+.js .izhlada{position:relative;overflow:hidden}
+.js .izhlada::after{content:"";position:absolute;inset:-1px;background:var(--senka);clip-path:polygon(-60% 0,160% 0,130% 100%,-90% 100%);transition:clip-path 1s cubic-bezier(.65,0,.15,1);pointer-events:none}
+.js .izhlada.da::after{clip-path:polygon(-60% 0,-60% 0,-90% 100%,-90% 100%)}
+.podnozje .red{display:grid;gap:34px}
+.podnozje table{font-size:16px;margin:0}.podnozje th,.podnozje td{border-color:#ffffff3a;padding:8px 0}.podnozje tr[aria-current]{color:var(--sunce)}
+.podnozje .veliko{font-size:clamp(44px,7vw,92px);font-weight:900;font-stretch:150%}
+.podnozje a{color:#fff}
+@media(min-width:820px){.podnozje .red{grid-template-columns:1.4fr 1fr 1fr;gap:6vw}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}.js .izhlada::after{display:none}}
+.sto{display:grid;gap:44px;background:var(--nebo)}
+form.rez{display:grid;gap:26px}
+fieldset{border:0;padding:0;margin:0}legend,.rez label{font-weight:600;font-size:17px;padding:0;margin-bottom:9px;display:block}
+.cipovi{display:flex;flex-wrap:wrap;gap:8px}
+.cipovi input{position:absolute;opacity:0;pointer-events:none}
+.cipovi label{margin:0;min-height:46px;display:grid;place-items:center;padding:0 15px;border-radius:4px;background:#fff;font-weight:500;cursor:pointer;transition:background-color .15s,color .15s}
+.cipovi input:checked+label{background:var(--senka);color:#fff}.cipovi input:focus-visible+label{outline:3px solid var(--cigla);outline-offset:2px}
+.polje-u{width:100%;min-height:54px;border:0;border-radius:4px;background:#fff;color:var(--tinta);font:500 18px Instrument,sans-serif;padding:0 16px}
+.dva{display:grid;gap:18px}@media(min-width:620px){.dva{grid-template-columns:1fr 1fr}}
+.greska{color:#a5270f;font-weight:600;font-size:16px;margin-top:8px;min-height:1.5em}
+.poruka{background:var(--tinta);color:#fff;padding:26px 24px 24px;align-self:start}
+.poruka h3{color:var(--sunce);margin-bottom:16px}
+.oblak{background:#fff;color:var(--tinta);border-radius:16px 16px 4px 16px;padding:15px 17px;font-size:17px;line-height:1.45;white-space:pre-line}
+.poruka .dugmad{display:grid;gap:10px;margin-top:18px}.poruka .dugme{background:var(--sunce);color:var(--tinta)}.poruka .dugme:hover{background:#fff}.poruka .dugme.obris{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.poruka .dugme.obris:hover{background:#fff;color:var(--tinta)}
+.poruka small{display:block;margin-top:14px;font-size:15px;opacity:.85}
+@media(min-width:960px){.sto{grid-template-columns:7fr 5fr;gap:6vw}.sto h2{grid-column:1/-1}.poruka{position:sticky;top:96px}}
+.put{display:grid;gap:34px;align-items:center}.put img{width:100%;height:auto;background:var(--sunce)}.put p{font-size:20px;margin-top:16px}.put .dugmad{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(min-width:900px){.put{grid-template-columns:5fr 6fr;gap:7vw}}</style>
+<script>document.documentElement.classList.add('js');</script></head>
+<body>
+<p class="demo"><a href="../../../index.html#paketi">Milan i Arči</a>: demo za izmišljeni kafić, paket <b>Pro</b>, 30.000 din</p>
+<header class="nav"><a class="ime veliko" href="index.html">Hlad</a>
+<nav id="nav" aria-label="Glavni meni"><ul><li><a href="index.html">Početna</a></li><li><a href="meni.html">Meni</a></li><li><a href="o-nama.html">O nama</a></li><li><a href="galerija.html">Galerija</a></li><li><a href="kontakt.html" aria-current="page">Kontakt</a></li></ul></nav>
+<a class="jez" href="en/kontakt.html" hreflang="en">EN</a><a class="dugme" href="kontakt.html#sto">Rezervišite</a>
+<button class="otvori" aria-label="Otvori meni" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.400"><path d="M3 7h18M3 13h18M3 19h12"/></svg></button></header>
+<main><section class="polje strana"><div class="lisce"></div><h1>Kontakt</h1><p>Najbrže je Viberom. Ako volite da čujete glas, telefon stoji pored aparata za kafu.</p></section>
+<section class="sekc sto" id="sto"><h2>Rezervišite sto</h2>
+<form class="rez" id="rez" novalidate>
+<fieldset><legend>Dan</legend><div class="cipovi" id="r-dani"></div></fieldset>
+<fieldset><legend>Vreme</legend><div class="cipovi" id="r-vreme"></div></fieldset>
+<fieldset><legend>Koliko vas je</legend><div class="cipovi"><input type="radio" name="osoba" id="o1" value="1"><label for="o1">1</label><input type="radio" name="osoba" id="o2" value="2" checked><label for="o2">2</label><input type="radio" name="osoba" id="o3" value="3"><label for="o3">3</label><input type="radio" name="osoba" id="o4" value="4"><label for="o4">4</label><input type="radio" name="osoba" id="o5" value="5"><label for="o5">5</label><input type="radio" name="osoba" id="o6" value="6"><label for="o6">6</label><input type="radio" name="osoba" id="o7" value="7"><label for="o7">7</label><input type="radio" name="osoba" id="o8" value="8"><label for="o8">8</label></div></fieldset>
+<fieldset><legend>Gde biste sedeli</legend><div class="cipovi"><input type="radio" name="gde" id="g0" value="u hladu" checked><label for="g0">U hladu</label><input type="radio" name="gde" id="g1" value="pod tendom"><label for="g1">Pod tendom</label><input type="radio" name="gde" id="g2" value="unutra"><label for="g2">Unutra</label><input type="radio" name="gde" id="g3" value="svejedno"><label for="g3">Svejedno</label></div></fieldset>
+<div class="dva"><div><label for="r-ime">Vaše ime</label><input class="polje-u" id="r-ime" autocomplete="name"><p class="greska" id="g-ime" role="alert"></p></div><div><label for="r-nap">Napomena, ako treba</label><input class="polje-u" id="r-nap" placeholder="kolica za bebu, rođendan…"></div></div>
+</form>
+<aside class="poruka"><h3>Ovo nam stiže</h3><div class="oblak" id="oblak" aria-live="polite"></div><div class="dugmad"><a class="dugme" id="p-viber" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4.500V16H4z"/></svg>Pošaljite na Viber</a><a class="dugme obris" id="p-mejl" href="#">Pošaljite mejlom</a></div><small>Sto je vaš kad odgovorimo, obično za nekoliko minuta. Ovo je demo: broj je izmišljen i poruka ne stiže nikome.</small></aside></section>
+<section class="sekc put"><div><h2>Put do nas</h2><p>Bođoška 7, Sombor</p><div class="dugmad"><a class="dugme" href="https://www.google.com/maps/search/?api=1&amp;query=Sombor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Otvorite mapu</a><a class="dugme obris" href="tel:+381600000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.700 5.700L16 13l5 2v4a2 2 0 0 1-2.200 2A17 17 0 0 1 3 5.200 2 2 0 0 1 5 3z"/></svg>060 000 0000</a></div></div><img src="../zajedno/plan.webp" width="1140" height="1050" loading="lazy" alt="Kafić Hlad odozgo"></section></main>
+<footer class="podnozje"><div class="red"><div><span class="veliko">Hlad</span><p style="margin-top:14px">Bođoška 7, Sombor<br><a href="tel:+381600000000">060 000 0000</a></p></div>
+<table><tr data-dani="1,2,3,4"><th scope="row">Ponedeljak – četvrtak</th><td>7–23 h</td></tr><tr data-dani="5,6"><th scope="row">Petak i subota</th><td>7–24 h</td></tr><tr data-dani="0"><th scope="row">Nedelja</th><td>8–22 h</td></tr></table><p>Sto se rezerviše Viberom, telefonom ili preko <a href="kontakt.html#sto">forme</a>.</p></div>
+<small>Kafić, adresa i telefon su izmišljeni, svaka sličnost sa stvarnim lokalom je slučajna. Fotografije: Unsplash.</small></footer>
+<script>(function(){var R=[[[1,2,3,4],7,23],[[5,6],7,24],[[0],8,22]],D=new Date(),d=D.getDay(),h=D.getHours()+D.getMinutes()/60,en=document.documentElement.lang==='en',r=R.filter(function(a){return a[0].indexOf(d)>-1})[0],o=h>=r[1]&&h<r[2],s=R.filter(function(a){return a[0].indexOf((d+1)%7)>-1})[0];
+document.querySelectorAll('[data-stanje]').forEach(function(e){e.className='stanje'+(o?'':' ne');e.lastChild.textContent=o?(en?'Open until '+r[2]:'Otvoreno do '+r[2]+' h'):(h<r[1]?(en?'Opens at '+r[1]:'Otvaramo u '+r[1]+' h'):(en?'Opens tomorrow at '+s[1]:'Otvaramo sutra u '+s[1]+' h'))});
+document.querySelectorAll('[data-dani]').forEach(function(e){if(e.dataset.dani.split(',').indexOf(''+d)>-1)e.setAttribute('aria-current','date')});
+var p=h>=5&&h<12?'jutro':h>=12&&h<18?'podne':'vece';document.documentElement.dataset.deo=p;document.querySelectorAll('[data-deo-dana="'+p+'"]').forEach(function(e){e.classList.add('sada')})})();(function(){var b=document.querySelector('.otvori'),n=document.getElementById('nav');
+b.onclick=function(){var d=n.classList.toggle('da');b.setAttribute('aria-expanded',d);document.body.style.overflow=d?'hidden':''};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('da'))b.click()});
+var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.izhlada').forEach(function(e){io.observe(e)})})();var RV=[[[1,2,3,4],7,23],[[5,6],7,24],[[0],8,22]],EN=0,DN=EN?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['nedelja','ponedeljak','utorak','sreda','četvrtak','petak','subota'];
+function dani(){var o=[],s=new Date();for(var i=0;i<8&&o.length<7;i++){var d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i);if(vremena(d).length)o.push(d)}return o}
+function imeDana(d,k){var s=new Date();s.setHours(0,0,0,0);var r=Math.round((d-s)/864e5);var n=r===0?(EN?'Today':'Danas'):r===1?(EN?'Tomorrow':'Sutra'):DN[d.getDay()];n=n.charAt(0).toUpperCase()+n.slice(1);return k?n:n+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'}
+function vremena(d){var r=RV.filter(function(a){return a[0].indexOf(d.getDay())>-1})[0],o=[],s=new Date(),g=d.toDateString()===s.toDateString()?s.getHours()+s.getMinutes()/60+.5:0;for(var h=r[1]+1;h<=r[2]-1.5;h+=.5)if(h>=g)o.push(Math.floor(h)+'.'+(h%1?'30':'00'));return o}
+(function(){var $=function(i){return document.getElementById(i)},F=$('rez'),L=dani(),q=new URLSearchParams(location.search),dan=Math.min(+q.get('dan')||0,L.length-1);
+$('r-dani').innerHTML=L.map(function(d,i){return '<input type="radio" name="dan" id="d'+i+'" value="'+i+'"'+(i===dan?' checked':'')+'><label for="d'+i+'">'+imeDana(d)+'</label>'}).join('');
+if(q.get('osoba')&&$('o'+(+q.get('osoba'))))$('o'+(+q.get('osoba'))).checked=true;
+function v(zeli){var l=vremena(L[+F.elements.dan.value]),c=l.indexOf(zeli)>-1?zeli:l.indexOf('18.00')>-1?'18.00':l[0];$('r-vreme').innerHTML=l.map(function(x,i){return '<input type="radio" name="vreme" id="v'+i+'" value="'+x+'"'+(x===c?' checked':'')+'><label for="v'+i+'">'+x+'</label>'}).join('')}
+v(q.get('vreme'));
+function poruka(){var o=+F.elements.osoba.value,g=(window.STO&&window.STO())||F.elements.gde.value,n=$('r-ime').value.trim(),z=$('r-nap').value.trim();
+return EN?'Hello! A table for '+o+', '+imeDana(L[+F.elements.dan.value]).replace('Today','today').replace('Tomorrow','tomorrow')+' at '+F.elements.vreme.value+', '+g+'.'+(z?'\nNote: '+z+'.':'')+(n?'\n'+n:''):'Zdravo! Sto za '+o+(o===1?' osobu':o<5?' osobe':' osoba')+', '+imeDana(L[+F.elements.dan.value]).toLowerCase()+' u '+F.elements.vreme.value+', '+g+'.'+(z?'\nNapomena: '+z+'.':'')+(n?'\n'+n:'')}
+window.osveziPoruku=function(){var p=poruka();$('oblak').textContent=p;$('p-viber').href='viber://forward?text='+encodeURIComponent(p);$('p-mejl').href='mailto:hlad@primer.rs?subject='+encodeURIComponent(EN?'Booking':'Rezervacija')+'&body='+encodeURIComponent(p)};
+F.addEventListener('input',function(e){if(e.target.name==='dan')v(F.elements.vreme.value);if(e.target.id==='r-ime')$('g-ime').textContent='';window.osveziPoruku()});F.onsubmit=function(e){e.preventDefault()};
+['p-viber','p-mejl'].forEach(function(i){$(i).addEventListener('click',function(e){if(!$('r-ime').value.trim()){e.preventDefault();$('g-ime').textContent=EN?'Tell us your name so we know whose table it is.':'Upišite ime, da znamo čiji je sto.';$('r-ime').focus()}})});window.osveziPoruku()})();</script>
+</body></html>

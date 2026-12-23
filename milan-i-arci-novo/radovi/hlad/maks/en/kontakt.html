@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact and booking | Hlad</title>
+<meta name="description" content="Book a table, call us or find the way.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFD02B">
+<meta property="og:title" content="Contact and booking | Hlad"><meta property="og:description" content="Book a table, call us or find the way.">
+<link rel="icon" href="../../zajedno/znak.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="../../zajedno/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../zajedno/hlad.css">
+<style>
+
+@view-transition{navigation:auto}
+/* prelaz između strana: hlad pređe preko ekrana */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:hlad .62s cubic-bezier(.6,0,.2,1) both}
+@keyframes hlad{from{clip-path:polygon(100% 0,100% 0,140% 100%,140% 100%)}to{clip-path:polygon(-40% 0,100% 0,140% 100%,0 100%)}}
+.nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);padding:12px var(--ivica);background:var(--sunce);view-transition-name:nav}
+.nav .ime{font-size:25px;font-weight:900;font-stretch:150%;text-decoration:none;margin-right:auto;color:var(--senka)}
+.nav ul{display:flex;gap:clamp(14px,2vw,30px);list-style:none;margin:0;padding:0;font-weight:600}
+.nav ul a{text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.nav ul a:hover,.nav ul [aria-current]{background-size:100% 2px}
+.nav .jez{font-weight:600;text-decoration:none;border:2px solid;border-radius:4px;padding:4px 8px;font-size:14px}
+.nav .dugme{min-height:44px;padding:0 18px;font-size:16px}
+.nav button.otvori{display:none}
+@media(max-width:820px){
+ .nav{padding:10px var(--ivica)}
+ .nav button.otvori{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;color:inherit;margin-right:-10px}
+ .nav .dugme{display:none}
+ .nav nav{position:fixed;inset:0;background:var(--senka);color:#fff;display:grid;align-content:center;padding:0 var(--ivica);clip-path:polygon(100% 0,100% 0,140% 100%,140% 100%);transition:clip-path .45s cubic-bezier(.6,0,.2,1),visibility 0s .45s;visibility:hidden}
+ .nav nav.da{clip-path:polygon(-40% 0,100% 0,140% 100%,0 100%);visibility:visible;transition:clip-path .45s cubic-bezier(.6,0,.2,1)}
+ .nav nav ul{display:grid;gap:10px;font:800 40px/1.1 Anybody,sans-serif;font-stretch:118%}
+ .nav button.otvori{z-index:2}.nav:has(.da) button.otvori{color:#fff}
+}
+.polje{position:relative;background:var(--sunce);overflow:hidden;isolation:isolate}
+.lisce{position:absolute;z-index:-1;right:-8%;top:-14%;width:max(76vw,720px);aspect-ratio:4/3;background:var(--hlad);opacity:.62;-webkit-mask:url(../../zajedno/lisce.webp) center/100% 100%;mask:url(../../zajedno/lisce.webp) center/100% 100%;transform-origin:100% 0;animation:njise 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes njise{from{transform:rotate(-1.6deg) translate(0,0)}to{transform:rotate(2.2deg) translate(-1.6%,1.2%)}}
+.sekc{padding:clamp(64px,9vw,136px) var(--ivica)}
+.strana{padding:clamp(40px,6vw,92px) var(--ivica) clamp(48px,7vw,110px)}
+.strana h1{font-size:clamp(46px,9.6vw,148px);font-weight:900;font-stretch:130%;color:var(--senka)}
+.strana p{font-size:clamp(19px,1.7vw,25px);line-height:1.4;max-width:42ch;margin-top:22px;font-weight:500}
+/* slika izlazi iz hlada kad dođe na ekran */
+.js .izhlada{position:relative;overflow:hidden}
+.js .izhlada::after{content:"";position:absolute;inset:-1px;background:var(--senka);clip-path:polygon(-60% 0,160% 0,130% 100%,-90% 100%);transition:clip-path 1s cubic-bezier(.65,0,.15,1);pointer-events:none}
+.js .izhlada.da::after{clip-path:polygon(-60% 0,-60% 0,-90% 100%,-90% 100%)}
+.podnozje .red{display:grid;gap:34px}
+.podnozje table{font-size:16px;margin:0}.podnozje th,.podnozje td{border-color:#ffffff3a;padding:8px 0}.podnozje tr[aria-current]{color:var(--sunce)}
+.podnozje .veliko{font-size:clamp(44px,7vw,92px);font-weight:900;font-stretch:150%}
+.podnozje a{color:#fff}
+@media(min-width:820px){.podnozje .red{grid-template-columns:1.4fr 1fr 1fr;gap:6vw}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}.js .izhlada::after{display:none}}
+.nav .korpa{position:relative}.nav .korpa b{min-width:24px;height:24px;border-radius:12px;background:var(--sunce);color:var(--tinta);display:inline-grid;place-items:center;font-size:14px;padding:0 6px}
+@media(max-width:820px){.nav .dugme.korpa{display:inline-flex;padding:0 13px}}
+.plus{font:600 15px Instrument,sans-serif;min-height:40px;padding:0 15px;border:0;border-radius:4px;background:var(--senka);color:#fff;cursor:pointer;transition:background-color .15s,transform .15s}
+.plus:hover{background:#111c63}.plus:active{transform:scale(.95)}.plus.ima{background:var(--list)}
+.stavke li:has(.plus){grid-template-columns:1fr auto auto;align-items:center}.stavke li:has(.plus) small{grid-row:2}.stavke li:has(.plus) .plus{grid-column:3;grid-row:1/span 2}.stavke li:has(.plus) .cena{grid-row:1/span 2;grid-column:2}
+dialog.fioka{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(460px,100vw);max-width:none;border:0;padding:0;background:#fff;color:var(--tinta)}
+dialog.fioka::backdrop{background:#0e164a99}
+dialog.fioka[open]{display:grid;grid-template-rows:auto 1fr auto;animation:ulaz .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes ulaz{from{transform:translateX(100%)}}
+.fioka header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:var(--sunce)}
+.fioka header h2{font-size:32px}.fioka .x{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+.fioka .lista{overflow:auto;padding:8px 24px;margin:0;list-style:none}
+.fioka .lista li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:15px 0;border-bottom:1.5px solid #1e2f8f30}
+.fioka .lista b{font-weight:600}.fioka .kol{display:flex;align-items:center;gap:4px}.fioka .kol button{width:40px;height:40px;border:0;border-radius:4px;background:var(--nebo);color:var(--tinta);font:600 20px/1 Instrument;cursor:pointer}.fioka .kol span{min-width:28px;text-align:center;font-weight:600}
+.fioka .prazno{padding:34px 0;font-size:19px;display:block!important;border:0!important}
+.fioka footer{padding:18px 24px 24px;background:var(--nebo)}
+.fioka footer p{display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin-bottom:14px}
+.fioka .kad{display:flex;gap:8px;margin-bottom:14px}.fioka .kad label{flex:1;text-align:center;background:#fff;border-radius:4px;padding:11px 4px;font-weight:600;font-size:15px;cursor:pointer}.fioka .kad label:has(:checked){background:var(--senka);color:#fff}.fioka .kad label:focus-within{outline:3px solid var(--cigla)}.fioka .kad input{position:absolute;opacity:0}
+.fioka footer .dugme{width:100%}.fioka footer small{display:block;margin-top:10px;font-size:14px}
+.sto{display:grid;gap:44px;background:var(--nebo)}
+form.rez{display:grid;gap:26px}
+fieldset{border:0;padding:0;margin:0}legend,.rez label{font-weight:600;font-size:17px;padding:0;margin-bottom:9px;display:block}
+.cipovi{display:flex;flex-wrap:wrap;gap:8px}
+.cipovi input{position:absolute;opacity:0;pointer-events:none}
+.cipovi label{margin:0;min-height:46px;display:grid;place-items:center;padding:0 15px;border-radius:4px;background:#fff;font-weight:500;cursor:pointer;transition:background-color .15s,color .15s}
+.cipovi input:checked+label{background:var(--senka);color:#fff}.cipovi input:focus-visible+label{outline:3px solid var(--cigla);outline-offset:2px}
+.polje-u{width:100%;min-height:54px;border:0;border-radius:4px;background:#fff;color:var(--tinta);font:500 18px Instrument,sans-serif;padding:0 16px}
+.dva{display:grid;gap:18px}@media(min-width:620px){.dva{grid-template-columns:1fr 1fr}}
+.greska{color:#a5270f;font-weight:600;font-size:16px;margin-top:8px;min-height:1.5em}
+.poruka{background:var(--tinta);color:#fff;padding:26px 24px 24px;align-self:start}
+.poruka h3{color:var(--sunce);margin-bottom:16px}
+.oblak{background:#fff;color:var(--tinta);border-radius:16px 16px 4px 16px;padding:15px 17px;font-size:17px;line-height:1.45;white-space:pre-line}
+.poruka .dugmad{display:grid;gap:10px;margin-top:18px}.poruka .dugme{background:var(--sunce);color:var(--tinta)}.poruka .dugme:hover{background:#fff}.poruka .dugme.obris{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.poruka .dugme.obris:hover{background:#fff;color:var(--tinta)}
+.poruka small{display:block;margin-top:14px;font-size:15px;opacity:.85}
+@media(min-width:960px){.sto{grid-template-columns:7fr 5fr;gap:6vw}.sto h2{grid-column:1/-1}.poruka{position:sticky;top:96px}}
+.put{display:grid;gap:34px;align-items:center}.put img{width:100%;height:auto;background:var(--sunce)}.put p{font-size:20px;margin-top:16px}.put .dugmad{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(min-width:900px){.put{grid-template-columns:5fr 6fr;gap:7vw}}
+.m3{position:relative;grid-column:1/-1;height:min(74svh,680px);background:#B4C4F8;margin:0 calc(var(--ivica)*-1);overflow:hidden;touch-action:pan-y;cursor:grab;transition:background-color .5s}
+.sto{background:#fff}.sto .cipovi label,.sto .polje-u{background:var(--nebo)}.sto .cipovi input:checked+label{background:var(--senka)}
+.m3 canvas{width:100%;height:100%;display:block}
+.m3 #stolovi button{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;background:var(--sunce);color:var(--tinta);font:700 17px/1 Instrument;cursor:pointer;display:grid;place-items:center;transition:background-color .3s,color .3s,box-shadow .2s;will-change:transform}
+.m3 #stolovi button.h{background:var(--senka);color:#fff}
+.m3 #stolovi button[aria-pressed=true]{box-shadow:0 0 0 5px var(--cigla)}
+.m-sat{position:absolute;left:var(--ivica);top:22px;margin:0;pointer-events:none;color:var(--boja,var(--tinta));transition:color .4s;max-width:min(420px,70vw)}
+.m-sat b{display:block;font-size:clamp(52px,8vw,120px);font-weight:900;font-stretch:112%;line-height:.86}.m-sat span{font-weight:600;font-size:18px;display:block;margin-top:10px}
+.bezv .m3{display:none}</style>
+<script>document.documentElement.classList.add('js');</script></head>
+<body>
+<p class="demo"><a href="../../../../index.html#paketi">Milan i Arči</a>: demo for an invented café, package <b>Maks</b>, 45.000 RSD</p>
+<header class="nav"><a class="ime veliko" href="index.html">Hlad</a>
+<nav id="nav" aria-label="Main menu"><ul><li><a href="index.html">Home</a></li><li><a href="meni.html">Menu</a></li><li><a href="o-nama.html">About</a></li><li><a href="galerija.html">Gallery</a></li><li><a href="kontakt.html" aria-current="page">Contact</a></li></ul></nav>
+<a class="jez" href="../kontakt.html" hreflang="sr">SR</a><button class="dugme korpa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.500 12h-13zM8.500 8a3.500 3.500 0 0 1 7 0"/></svg><span class="kt">Order</span><b data-broj>0</b></button>
+<button class="otvori" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.400"><path d="M3 7h18M3 13h18M3 19h12"/></svg></button></header>
+<main><section class="polje strana"><div class="lisce"></div><h1>Contact</h1><p>Viber is the fastest way. If you prefer a voice, the phone sits next to the coffee machine.</p></section>
+<section class="sekc sto" id="sto"><h2>Book a table</h2><div class="m3" id="m3"><canvas id="platno" aria-hidden="true"></canvas><div id="stolovi" role="group" aria-label="Tables"></div><p class="m-sat"><b class="veliko" id="m-sat"></b><span id="m-info" aria-live="polite"></span></p></div>
+<form class="rez" id="rez" novalidate>
+<fieldset><legend>Day</legend><div class="cipovi" id="r-dani"></div></fieldset>
+<fieldset><legend>Time</legend><div class="cipovi" id="r-vreme"></div></fieldset>
+<fieldset><legend>How many of you</legend><div class="cipovi"><input type="radio" name="osoba" id="o1" value="1"><label for="o1">1</label><input type="radio" name="osoba" id="o2" value="2" checked><label for="o2">2</label><input type="radio" name="osoba" id="o3" value="3"><label for="o3">3</label><input type="radio" name="osoba" id="o4" value="4"><label for="o4">4</label><input type="radio" name="osoba" id="o5" value="5"><label for="o5">5</label><input type="radio" name="osoba" id="o6" value="6"><label for="o6">6</label><input type="radio" name="osoba" id="o7" value="7"><label for="o7">7</label><input type="radio" name="osoba" id="o8" value="8"><label for="o8">8</label></div></fieldset>
+<fieldset hidden><legend>Where would you sit</legend><div class="cipovi"><input type="radio" name="gde" id="g0" value="in the shade" checked><label for="g0">In the shade</label><input type="radio" name="gde" id="g1" value="under the awning"><label for="g1">Under the awning</label><input type="radio" name="gde" id="g2" value="inside"><label for="g2">Inside</label><input type="radio" name="gde" id="g3" value="anywhere"><label for="g3">Anywhere</label></div></fieldset>
+<div class="dva"><div><label for="r-ime">Your name</label><input class="polje-u" id="r-ime" autocomplete="name"><p class="greska" id="g-ime" role="alert"></p></div><div><label for="r-nap">Note, if needed</label><input class="polje-u" id="r-nap" placeholder="pram, birthday…"></div></div>
+</form>
+<aside class="poruka"><h3>This is what we get</h3><div class="oblak" id="oblak" aria-live="polite"></div><div class="dugmad"><a class="dugme" id="p-viber" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4.500V16H4z"/></svg>Send on Viber</a><a class="dugme obris" id="p-mejl" href="#">Send by email</a></div><small>The table is yours once we reply, usually within minutes. This is a demo: the number is invented and nobody receives the message.</small></aside></section>
+<section class="sekc put"><div><h2>Getting here</h2><p>Bođoška 7, Sombor</p><div class="dugmad"><a class="dugme" href="https://www.google.com/maps/search/?api=1&amp;query=Sombor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Open the map</a><a class="dugme obris" href="tel:+381600000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.700 5.700L16 13l5 2v4a2 2 0 0 1-2.200 2A17 17 0 0 1 3 5.200 2 2 0 0 1 5 3z"/></svg>060 000 0000</a></div></div><img src="../../zajedno/plan.webp" width="1140" height="1050" loading="lazy" alt="Hlad from above"></section></main>
+<footer class="podnozje"><div class="red"><div><span class="veliko">Hlad</span><p style="margin-top:14px">Bođoška 7, Sombor<br><a href="tel:+381600000000">060 000 0000</a></p></div>
+<table><tr data-dani="1,2,3,4"><th scope="row">Monday – Thursday</th><td>7–23 </td></tr><tr data-dani="5,6"><th scope="row">Friday and Saturday</th><td>7–24 </td></tr><tr data-dani="0"><th scope="row">Sunday</th><td>8–22 </td></tr></table><p>Book by Viber, by phone or with <a href="kontakt.html#sto">the form</a>.</p></div>
+<small>The café, address and phone number are invented; any likeness to a real place is a coincidence. Photos: Unsplash.</small></footer>
+<dialog class="fioka" id="fioka" aria-labelledby="f-n"><header><h2 id="f-n">Your order</h2><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="28" fill="none" stroke="currentColor" stroke-width="2.400"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header><ul class="lista"></ul><footer><p><span>Total</span><span id="f-u"></span></p><div class="kad" role="radiogroup" aria-label="When you pick it up"><label><input type="radio" name="kad" value="15" checked>in 15 min</label><label><input type="radio" name="kad" value="30">in 30 min</label><label><input type="radio" name="kad" value="45">in 45 min</label></div><a class="dugme" id="f-p" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4.500V16H4z"/></svg>Order on Viber</a><small>You pay on pick-up. This is a demo, the order reaches nobody.</small></footer></dialog>
+<script>(function(){var EN=1,C={"domaca":["Serbian coffee",140],"espreso":["Espresso",160],"kapucino":["Cappuccino",220],"jaja":["Eggs on toast",390],"kroasan":["Butter croissant",240],"pomorandza":["Fresh orange juice",320],"limunada":["House lemonade",260],"ledena":["Iced coffee",290],"tost":["Ham and cheese toast",380],"palacinke":["Apricot pancakes",340],"pita":["Sour cherry pie",280],"spric":["Orange spritz",560],"spricer":["White wine spritzer",220],"pivo":["Draught beer",280],"negroni":["House red cocktail",620],"dunja":["Quince brandy",260],"daska":["Cheese and kulen board",980]},K={},f=document.getElementById('fioka'),L=f.querySelector('.lista'),val=EN?' RSD':' din';
+try{K=JSON.parse(localStorage.getItem('hlad-korpa'))||{}}catch(e){}
+Object.keys(K).forEach(function(k){if(!C[k]||!(K[k]>0))delete K[k]});
+function d(n){return String(n).replace(/\B(?=(\d{3})+$)/g,'.')+val}
+function crtaj(){var u=0,n=0,k=Object.keys(K);L.innerHTML=k.length?'':'<li class="prazno">'+(EN?'Nothing here yet. Add something from the menu.':'Još ništa. Dodajte nešto iz menija.')+' <a href="meni.html">'+(EN?'Open the menu':'Otvorite meni')+'</a></li>';
+k.forEach(function(i){var c=C[i];u+=c[1]*K[i];n+=K[i];L.insertAdjacentHTML('beforeend','<li><b>'+c[0]+'</b><span>'+d(c[1]*K[i])+'</span><div class="kol"><button data-k="'+i+'" data-v="-1" aria-label="'+(EN?'Less':'Manje')+'">−</button><span>'+K[i]+'</span><button data-k="'+i+'" data-v="1" aria-label="'+(EN?'More':'Više')+'">+</button></div></li>')});
+document.getElementById('f-u').textContent=d(u);document.querySelectorAll('[data-broj]').forEach(function(b){b.textContent=n});var p=document.getElementById('f-p');p.style.opacity=n?1:.45;p.setAttribute('aria-disabled',!n);
+document.querySelectorAll('[data-dodaj]').forEach(function(b){var x=K[b.dataset.dodaj]||0;b.classList.toggle('ima',!!x);b.textContent=x?(EN?'In order: ':'U korpi: ')+x:(EN?'Add':'Dodaj')});
+var m=f.querySelector('[name=kad]:checked').value;p.href='viber://forward?text='+encodeURIComponent((EN?'Hello! For pick-up in ':'Zdravo! Preuzimam za ')+m+' min:\n'+k.map(function(i){return K[i]+' × '+C[i][0]}).join('\n')+'\n'+(EN?'Total ':'Ukupno ')+d(u));
+try{localStorage.setItem('hlad-korpa',JSON.stringify(K))}catch(e){}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-dodaj]');if(b){K[b.dataset.dodaj]=(K[b.dataset.dodaj]||0)+1;crtaj();var o=document.querySelector('.korpa');if(o.animate)o.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:260});return}
+b=e.target.closest('.kol button');if(b){K[b.dataset.k]+=+b.dataset.v;if(K[b.dataset.k]<1)delete K[b.dataset.k];crtaj();return}
+if(e.target.closest('.korpa')){f.showModal();return}if(e.target===f||e.target.closest('.fioka .x'))f.close();if(e.target.closest('#f-p[aria-disabled=true]'))e.preventDefault()});
+f.addEventListener('change',crtaj);crtaj()})()</script><script>(function(){var R=[[[1,2,3,4],7,23],[[5,6],7,24],[[0],8,22]],D=new Date(),d=D.getDay(),h=D.getHours()+D.getMinutes()/60,en=document.documentElement.lang==='en',r=R.filter(function(a){return a[0].indexOf(d)>-1})[0],o=h>=r[1]&&h<r[2],s=R.filter(function(a){return a[0].indexOf((d+1)%7)>-1})[0];
+document.querySelectorAll('[data-stanje]').forEach(function(e){e.className='stanje'+(o?'':' ne');e.lastChild.textContent=o?(en?'Open until '+r[2]:'Otvoreno do '+r[2]+' h'):(h<r[1]?(en?'Opens at '+r[1]:'Otvaramo u '+r[1]+' h'):(en?'Opens tomorrow at '+s[1]:'Otvaramo sutra u '+s[1]+' h'))});
+document.querySelectorAll('[data-dani]').forEach(function(e){if(e.dataset.dani.split(',').indexOf(''+d)>-1)e.setAttribute('aria-current','date')});
+var p=h>=5&&h<12?'jutro':h>=12&&h<18?'podne':'vece';document.documentElement.dataset.deo=p;document.querySelectorAll('[data-deo-dana="'+p+'"]').forEach(function(e){e.classList.add('sada')})})();(function(){var b=document.querySelector('.otvori'),n=document.getElementById('nav');
+b.onclick=function(){var d=n.classList.toggle('da');b.setAttribute('aria-expanded',d);document.body.style.overflow=d?'hidden':''};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('da'))b.click()});
+var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.izhlada').forEach(function(e){io.observe(e)})})();var RV=[[[1,2,3,4],7,23],[[5,6],7,24],[[0],8,22]],EN=1,DN=EN?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['nedelja','ponedeljak','utorak','sreda','četvrtak','petak','subota'];
+function dani(){var o=[],s=new Date();for(var i=0;i<8&&o.length<7;i++){var d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i);if(vremena(d).length)o.push(d)}return o}
+function imeDana(d,k){var s=new Date();s.setHours(0,0,0,0);var r=Math.round((d-s)/864e5);var n=r===0?(EN?'Today':'Danas'):r===1?(EN?'Tomorrow':'Sutra'):DN[d.getDay()];n=n.charAt(0).toUpperCase()+n.slice(1);return k?n:n+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'}
+function vremena(d){var r=RV.filter(function(a){return a[0].indexOf(d.getDay())>-1})[0],o=[],s=new Date(),g=d.toDateString()===s.toDateString()?s.getHours()+s.getMinutes()/60+.5:0;for(var h=r[1]+1;h<=r[2]-1.5;h+=.5)if(h>=g)o.push(Math.floor(h)+'.'+(h%1?'30':'00'));return o}
+(function(){var $=function(i){return document.getElementById(i)},F=$('rez'),L=dani(),q=new URLSearchParams(location.search),dan=Math.min(+q.get('dan')||0,L.length-1);
+$('r-dani').innerHTML=L.map(function(d,i){return '<input type="radio" name="dan" id="d'+i+'" value="'+i+'"'+(i===dan?' checked':'')+'><label for="d'+i+'">'+imeDana(d)+'</label>'}).join('');
+if(q.get('osoba')&&$('o'+(+q.get('osoba'))))$('o'+(+q.get('osoba'))).checked=true;
+function v(zeli){var l=vremena(L[+F.elements.dan.value]),c=l.indexOf(zeli)>-1?zeli:l.indexOf('18.00')>-1?'18.00':l[0];$('r-vreme').innerHTML=l.map(function(x,i){return '<input type="radio" name="vreme" id="v'+i+'" value="'+x+'"'+(x===c?' checked':'')+'><label for="v'+i+'">'+x+'</label>'}).join('')}
+v(q.get('vreme'));
+function poruka(){var o=+F.elements.osoba.value,g=(window.STO&&window.STO())||F.elements.gde.value,n=$('r-ime').value.trim(),z=$('r-nap').value.trim();
+return EN?'Hello! A table for '+o+', '+imeDana(L[+F.elements.dan.value]).replace('Today','today').replace('Tomorrow','tomorrow')+' at '+F.elements.vreme.value+', '+g+'.'+(z?'\nNote: '+z+'.':'')+(n?'\n'+n:''):'Zdravo! Sto za '+o+(o===1?' osobu':o<5?' osobe':' osoba')+', '+imeDana(L[+F.elements.dan.value]).toLowerCase()+' u '+F.elements.vreme.value+', '+g+'.'+(z?'\nNapomena: '+z+'.':'')+(n?'\n'+n:'')}
+window.osveziPoruku=function(){var p=poruka();$('oblak').textContent=p;$('p-viber').href='viber://forward?text='+encodeURIComponent(p);$('p-mejl').href='mailto:hlad@primer.rs?subject='+encodeURIComponent(EN?'Booking':'Rezervacija')+'&body='+encodeURIComponent(p)};
+F.addEventListener('input',function(e){if(e.target.name==='dan')v(F.elements.vreme.value);if(e.target.id==='r-ime')$('g-ime').textContent='';window.osveziPoruku()});F.onsubmit=function(e){e.preventDefault()};
+['p-viber','p-mejl'].forEach(function(i){$(i).addEventListener('click',function(e){if(!$('r-ime').value.trim()){e.preventDefault();$('g-ime').textContent=EN?'Tell us your name so we know whose table it is.':'Upišite ime, da znamo čiji je sto.';$('r-ime').focus()}})});window.osveziPoruku()})();
+(function(){var ST=[[-4.6,-5,2,"uz stablo","by the trunk"],[-1.9,-4.4,2,"ispred stabla","in front of the tree"],[1.7,-3.6,3,"u sredini bašte","mid-terrace"],[4.6,-4.6,2,"uz fenjer","by the lamp post"],[-1.6,-1,3,"pored žardinjere","by the planter"],[1.6,-0.2,2,"ispred vrata","by the door"],[4.2,-1.3,3,"pod tendom","by the awning"]],EN=1,F=document.getElementById('rez'),m=document.getElementById('m3'),box=document.getElementById('stolovi'),A=null,iz=2,h=18,cilj=18,B,vidi=false,az=14,zaz=14,raf=0;
+box.innerHTML=ST.map(function(s,i){return '<button type="button" aria-pressed="'+(i===iz)+'">'+(i+1)+'</button>'}).join('');B=[].slice.call(box.children);
+function vreme(){var v=F.elements.vreme.value.split('.');return +v[0]+(+v[1])/60}
+function hl(i,x){return x>=20.2||A&&A.uHladu(ST[i][0],.9,-ST[i][1],x)}
+function opis(i){return (EN?'table ':'sto ')+(i+1)+' '+ST[i][EN?4:3]}
+window.STO=function(){return opis(iz)};
+function info(){var x=vreme(),i=document.getElementById('m-info'),od=null,s;document.getElementById('m-sat').textContent=F.elements.vreme.value;if(!A)return;B.forEach(function(b,k){b.classList.toggle('h',hl(k,x));b.setAttribute('aria-label',opis(k)+', '+ST[k][2]+(EN?' seats, ':' mesta, ')+(hl(k,x)?(EN?'in the shade':'u hladu'):(EN?'in the sun':'na suncu')))});
+if(x>=20.2)s=EN?'the sun has set, the lights are on':'sunce je zašlo, gore lampice';else if(hl(iz,x)){for(var q=x;q<20.2&&hl(iz,q);q+=.25);s=EN?'in the shade '+(q>=20?'until sunset':'until '+fm(q)):'u hladu '+(q>=20?'do zalaska':'do '+fm(q))}else{for(var q2=x;q2<20.2&&!hl(iz,q2);q2+=.25);s=EN?'in the sun, '+(q2>=20?'until sunset':'shade from '+fm(q2)):'na suncu, '+(q2>=20?'do zalaska':'hlad stiže u '+fm(q2))}
+i.textContent=opis(iz).replace(/^./,function(c){return c.toUpperCase()})+': '+s}
+function fm(q){return Math.floor(q)+'.'+(q%1?String(Math.round(q%1*60)):'00')}
+function bira(i){iz=i;B.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});info();window.osveziPoruku()}
+B.forEach(function(b,i){b.onclick=function(){bira(i)}});
+F.addEventListener('input',function(){cilj=vreme();info()});
+var x0=null;m.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;x0=e.clientX;m.setPointerCapture(e.pointerId)});m.addEventListener('pointermove',function(e){if(x0===null)return;zaz=Math.max(-50,Math.min(62,zaz-(e.clientX-x0)*.25));x0=e.clientX});m.addEventListener('pointerup',function(){x0=null});m.addEventListener('pointercancel',function(){x0=null});
+function petlja(ms){raf=0;h+=(cilj-h)*.09;if(Math.abs(cilj-h)<.01)h=cilj;az+=(zaz-az)*.12;var u=innerWidth>=900;A.kamera({az:az,el:u?33:52,d:u?37:33,tx:0,ty:1.6,tz:1.4,fov:26,pomX:u?.08:0,pomY:u?.03:.08});A.sat(h);m.style.backgroundColor=Maketa.pozadina(h);m.style.setProperty('--boja',h>19.7?'#fff':'#16226B');A.crtaj(ms/1000);ST.forEach(function(s,i){var p=A.mesto(s[0],1.15,-s[1]);B[i].style.transform='translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px)'});if(vidi)raf=requestAnimationFrame(petlja)}
+function bez(){document.documentElement.classList.add('bezv');delete window.STO;var f=F.querySelector('fieldset[hidden]');if(f)f.hidden=false;window.osveziPoruku()}
+var s=document.createElement('script');s.src='../../zajedno/maketa.js';s.onload=function(){Maketa.napravi(document.getElementById('platno'),{baza:'../../zajedno/3d/',sat:18}).then(function(a){A=a;cilj=vreme();info();new IntersectionObserver(function(l){vidi=l[0].isIntersecting;if(vidi&&!raf)raf=requestAnimationFrame(petlja)}).observe(m)}).catch(bez)};s.onerror=bez;document.body.appendChild(s);info();window.osveziPoruku()})();</script>
+</body></html>

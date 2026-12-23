@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Glasno">
+<title>GLASNO — odeća koja se čuje</title>
+<meta name="description" content="Demo sajt: online prodavnica ulične odeće GLASNO. Katalog, izbor veličine, korpa.">
+<link rel="stylesheet" href="../../fonts/s/rubik-mono-one.css"><link rel="stylesheet" href="../../fonts/s/rubik.css">
+<link rel="stylesheet" href="gromko.css">
+<script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (max-width:1100px){html .menu{order:3;width:100%;min-width:0;margin:0 0 10px;overflow-x:auto;flex-wrap:nowrap}html .menu a{white-space:nowrap}html .nav>.jezik{margin-left:auto}html .nav>.cart-link{margin-left:0}}@media (max-width:430px){html .nav{gap:6px 8px}html .nav .logo{font-size:20px}html .cart-link{padding:7px 11px;font-size:14px;gap:6px}}@media (max-width:480px){html[lang^="sk"] .hero h1{font-size:min(44px,10vw)}}</style>
+<script src="../../js/jezik-rano.js" data-sajt="gromko"></script>
+<script src="../../js/prelaz.js"></script>
+</head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<div class="topbar">Besplatna dostava od 7.000 din · Probaš pre plaćanja</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">GLASNO</a>
+    <nav class="menu" aria-label="Sekcije">
+      <a href="index.html" aria-current="page">Početna</a>
+      <a href="katalog.html">Ceo katalog</a>
+      <a href="katalog.html?cat=top">Gornji deo</a>
+      <a href="katalog.html?cat=bottom">Donji deo</a>
+      <a href="katalog.html?cat=acc">Dodaci</a>
+    </nav>
+    <div data-jezik class="kratko"></div><a class="cart-link" href="korzina.html">Korpa <b data-cart-count>0</b></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="sticker">Drop br. 7 · jesen</span>
+        <h1 style="margin-top:20px">Odeća <span class="bl">koja se</span> <span class="hl">čuje</span></h1>
+        <p class="lead">Jarki streetwear iz Novog Sada. Šijemo u malim serijama, zato našu stvar nećeš videti na svakom drugom.</p>
+        <div class="cta-row">
+          <a class="btn" href="katalog.html">Pogledaj drop</a>
+          <a class="btn btn-white" href="tovar.html?id=hoodie">Hit: duks „GLASNIJE“</a>
+        </div>
+      </div>
+      <div class="collage" id="collage"></div>
+    </div>
+  </section>
+
+  <div class="marquee lime" aria-hidden="true"><div class="track"><span>Dostava po Srbiji od 1 dana</span><span>Probaš pre plaćanja</span><span>Povrat 14 dana</span><span>Veličina po visini</span><span>Dostava po Srbiji od 1 dana</span><span>Probaš pre plaćanja</span><span>Povrat 14 dana</span><span>Veličina po visini</span></div></div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div><span class="sticker">Novi drop</span><h2 style="margin-top:14px">Prvo se rasprodaje</h2></div><a class="btn btn-white" href="katalog.html">Ceo katalog →</a></div><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
+      <div class="grid" id="drop"></div>
+    </div>
+  </section>
+
+  <div class="checker" aria-hidden="true"></div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div><span class="sticker">Kategorije</span><h2 style="margin-top:14px">Složi autfit</h2></div></div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="band">
+        <div><h2>Ne znaš <span class="hl">svoju veličinu?</span></h2><p>Unesi visinu i težinu na stranici proizvoda i predložićemo veličinu prema krou. Ne odgovara? Menjamo besplatno.</p></div>
+        <div><a class="btn" href="tovar.html?id=tee">Nađi veličinu</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>GLASNO</span><span>GLASNIJE</span><span>GLASNO</span><span>GLASNIJE</span><span>GLASNO</span><span>GLASNIJE</span><span>GLASNO</span><span>GLASNIJE</span><span>GLASNO</span><span>GLASNIJE</span></div></div>
+<footer style="margin-top:0"><div class="wrap"><span>GLASNO · ulična odeća</span><span>Demo projekat · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+<script src="gromko.js"></script>
+<script>
+(function(){
+  var col=document.getElementById('collage');
+  [['hoodie',0],['tee',1],['cap',0]].forEach(function(x){var p=G.find(x[0]);var d=document.createElement('div');d.className='pc';d.innerHTML=G.svg(p,p.colors[x[1]][1]);col.appendChild(d)});
+  var star=document.createElement('div');star.className='badge-star';star.innerHTML='Šiveno<br>u Novom Sadu';col.appendChild(star);
+  var drop=document.getElementById('drop');G.P.slice().sort(function(a,b){return b.pop-a.pop}).slice(0,4).forEach(function(p){drop.appendChild(G.card(p))});
+  var cats=document.getElementById('cats');[['top','hoodie'],['bottom','cargo'],['acc','cap']].forEach(function(c){var p=G.find(c[1]);var n=G.P.filter(function(x){return x.cat===c[0]}).length;var a=document.createElement('a');a.className='cat';a.href='katalog.html?cat='+c[0];a.innerHTML='<h3>'+G.CATS[c[0]]+'</h3><span class="go">'+n+' '+(n===1?'komad':n<5?'komada':'komada')+' →</span>'+G.svg(p,p.colors[c[0]==='top'?2:c[0]==='acc'?2:1][1]);cats.appendChild(a)});
+})();
+</script>
+<!-- Milan i Arči: nazad na portfolio -->
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<script>window.JZ_CENE={}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
+</html>

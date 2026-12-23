@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Polok">
+<title>Kontakt — POLOK</title>
+<meta name="description" content="Demo sajt: adresa, radno vreme i pravila banje, zahtev za proslavu.">
+<link rel="stylesheet" href="../../fonts/s/ruslan-display.css"><link rel="stylesheet" href="../../fonts/s/rubik.css">
+<link rel="stylesheet" href="polok.css">
+<script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+html header .jezik{--jz-r:999px}@media (max-width:920px){html .menu{order:3;width:100%;margin:0 0 10px;flex-wrap:nowrap;overflow-x:auto}html .menu a{white-space:nowrap;background:var(--pine-2)}html .nav>.jezik{margin-left:auto}html .nav>.btn{margin-left:0}}@media (max-width:430px){html .nav{gap:8px}html:not([lang="sr-Latn"]) .nav>.btn{display:none}}@media (max-width:374px){html .nav>.btn{display:none}}@media (max-width:920px){html .nav{padding-top:10px}}</style>
+<script src="../../js/jezik-rano.js" data-sajt="polok"></script>
+</head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">Polok</a>
+    <nav class="menu" aria-label="Sekcije">
+      <a href="index.html">Početna</a>
+      <a href="pary.html">Pare i masaže</a>
+      <a href="restoran.html">Restoran</a>
+      <a href="kontakty.html" aria-current="page">Kontakt</a>
+    </nav>
+    <div data-jezik class="kratko"></div><a class="btn btn-h btn-sm" href="pary.html#book">Zakaži paru</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap ph">
+      <div><p class="label" style="color:var(--honey)">Kontakt</p><h1 style="margin-top:14px">Kako da nas nađete</h1><p>Dvorište iza drvene kapije, parking za 30 automobila. Radimo svaki dan, a vikendom do poslednje noćne pare.</p></div>
+      <div class="art" data-ill="banya"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap c-grid">
+      <div style="display:grid;gap:14px">
+        <div class="c-card"><span class="label">Adresa</span><span class="big">Banjska 7, Sombor</span><span class="muted">10 minuta peške od centra</span></div>
+        <div class="c-card"><span class="label">Radno vreme</span><span class="big">Pon–Čet 10:00–22:00<br>Pet–Ned 10:00–01:00</span><span class="muted">Restoran radi od 12:00</span></div>
+        <div class="c-card"><span class="label">Telefon</span><span class="big">+381 60 000 3344</span><span class="muted">Instagram i Facebook: @polok.banja</span></div>
+      </div>
+      <div style="display:grid;gap:14px">
+        <div class="c-card"><span class="label">Šta da ponesete</span>
+          <ul class="rules" style="margin-top:8px">
+            <li>Kupaći ili kupaće gaće: pare su zajedničke za muškarce i žene</li>
+            <li>Čaršave, peškire, papuče i kape dajemo besplatno</li>
+            <li>Metlice možete kupiti na licu mesta ili doneti svoje</li>
+            <li>Deca do 14 godina ulaze sa roditeljima na dnevne pare</li>
+          </ul>
+        </div>
+        <form class="c-card form light" id="form" novalidate>
+          <span class="label">Zahtev za proslavu ili pitanje</span>
+          <p id="calcNote" style="font-weight:600" hidden></p>
+          <label for="fName">Ime<input id="fName" autocomplete="name" placeholder="Sergej"></label>
+          <label for="fPhone">Telefon<input id="fPhone" type="tel" autocomplete="tel" placeholder="+381 64 000 0000"></label>
+          <label for="fType">Povod<select id="fType"><option>Proslava</option><option>Rođendan</option><option>Proslava firme</option><option>Poklon vaučer</option><option>Drugo pitanje</option></select></label>
+          <p class="err" id="fErr" hidden></p>
+          <button class="btn btn-e" type="submit">Pošalji</button>
+          <div class="ok" id="fOk" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>POLOK · ruska banja i restoran · +381 60 000 3344</span><span>Demo projekat · firma je izmišljena · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+<script src="polok.js"></script>
+<script>
+(function(){var P=window.POLOK;
+  try{var n=sessionStorage.getItem('polok_banket');if(n){var el=document.getElementById('calcNote');el.textContent=n;el.hidden=false}}catch(e){}
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var n=P.check('fName','fPhone','fErr'),ok=document.getElementById('fOk');ok.hidden=!n;if(n)ok.textContent=n+', hvala! Administrator vas zove u roku od 30 minuta. (Demo: zahtev nije nigde poslat.)'});
+})();
+</script>
+<!-- Milan i Arči: nazad na portfolio -->
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<script>window.JZ_CENE={}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
+</html>

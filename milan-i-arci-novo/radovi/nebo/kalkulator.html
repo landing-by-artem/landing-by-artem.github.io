@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efebe4">
+<title>Kalkulator — NEBO</title>
+<meta name="description" content="Demo sajt: kalkulator cene rastegljivog plafona sa živim 3D prikazom.">
+<link rel="stylesheet" href="../../fonts/s/onest.css">
+<link rel="stylesheet" href="nebo.css?v=12">
+<script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<style>.sm{display:none}@media(max-width:520px){.lg{display:none}.sm{display:inline}}</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+html .hdr .jezik{--jz-r:999px}@media (max-width:520px){html .hdr__end{gap:6px}}@media (max-width:430px){html:not([lang="sr-Latn"]) .hdr__end .btn{display:none}}@media (max-width:374px){html .hdr__end .btn{display:none}}</style>
+<script src="../../js/jezik-rano.js" data-sajt="nebo"></script>
+<script src="../../js/prelaz.js"></script>
+</head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<header class="hdr">
+  <div class="wrap hdr__bar">
+    <a class="logo" href="index.html"><i></i>NEBO</a>
+    <nav class="nav" aria-label="Sekcije">
+      <a href="index.html">Početna</a>
+      <a href="vidy.html">Vrste i cene</a>
+      <a href="kalkulator.html" aria-current="page">Kalkulator</a>
+      <a href="kontakty.html">Kontakt</a>
+    </nav>
+    <div class="hdr__end">
+      <a class="tel" href="kontakty.html">+381 60 000 0011</a>
+      <div data-jezik class="kratko"></div><a class="btn btn-ink btn-sm" href="kontakty.html#zamer"><span class="lg">Pozovi merača</span><span class="sm">Merenje</span></a>
+      <button class="burger" type="button" aria-label="Meni" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
+
+<main>
+  <section class="phead" style="padding-bottom:clamp(28px,3vw,48px)">
+    <div class="wrap">
+      <p class="kicker">Kalkulator</p>
+      <h1>Koliko košta vaše nebo?</h1>
+      <p class="lead">Izaberite platno i površinu, dodajte svetlo. Soba odmah pokazuje kako će to izgledati.</p><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap calc">
+      <div class="calc__form">
+        <div class="grp"><div class="lbl"><span>Vrsta platna</span></div><div class="chips" id="types"></div></div>
+        <div class="grp"><div class="lbl"><label for="area">Površina sobe</label><output id="areaOut">18 m²</output></div><input id="area" type="range" min="4" max="80" value="18"></div>
+        <div class="grp"><div class="lbl"><span>Boja zidova</span></div><div class="chips" id="walls"></div></div>
+        <div class="grp"><div class="lbl"><span>Svetlo i detalji</span></div>
+          <div class="extras">
+            <div class="extra"><div>Spot svetiljke<small>12 € po kom.</small></div><div class="stepper"><button type="button" data-k="spots" data-d="-1" aria-label="Manje">−</button><output id="spots">4</output><button type="button" data-k="spots" data-d="1" aria-label="Više">+</button></div></div>
+            <div class="extra"><div>Luster<small>20 € po lusteru</small></div><div class="stepper"><button type="button" data-k="lamps" data-d="-1" aria-label="Manje">−</button><output id="lamps">1</output><button type="button" data-k="lamps" data-d="1" aria-label="Više">+</button></div></div>
+            <div class="extra"><div>Svetlosne linije<small>40 € po dužnom metru</small></div><div class="stepper"><button type="button" data-k="lines" data-d="-1" aria-label="Manje">−</button><output id="lines">0</output><button type="button" data-k="lines" data-d="1" aria-label="Više">+</button></div></div>
+            <div class="extra"><div>Cevi i obilaženja<small>8 € po kom.</small></div><div class="stepper"><button type="button" data-k="pipes" data-d="-1" aria-label="Manje">−</button><output id="pipes">1</output><button type="button" data-k="pipes" data-d="1" aria-label="Više">+</button></div></div>
+          </div>
+        </div>
+      </div>
+      <aside class="calc__side">
+        <div class="calc__view"><canvas id="room" aria-hidden="true"></canvas></div>
+        <div class="sum">
+          <div class="sum__total"><span class="muted">Ukupno sa montažom</span><b id="total">0 €</b></div>
+          <dl><dt id="lType">Platno</dt><dd id="lCanvas">0 €</dd><dt>Svetlo i detalji</dt><dd id="lExtra">0 €</dd><dt>Montaža</dt><dd id="lTime">1 dan</dd></dl>
+          <a class="btn btn-ink" href="kontakty.html#zamer">Fiksiraj cenu na merenju <span class="arrow">→</span></a>
+          <p class="note">Tačna cena se fiksira u ugovoru posle besplatnog merenja. Minimalna porudžbina 150 €.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="ftr"><div class="wrap"><span>NEBO · rastegljivi plafoni</span><span>Demo projekat · firma je izmišljena · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+<script src="room.js?v=11"></script>
+<script src="nebo.js?v=11"></script>
+<script>
+(function(){
+  var T=window.NEBO_TYPES,keys=['matte','satin','gloss','color','stars','twolevel','lines','soaring','clouds'],COL={color:'#9b2c4a',twolevel:'#4f8fd9'};
+  var WALLS=[['Bež','#E6DDD0'],['Sivi','#C9CBCF'],['Žalfija','#B9C6B4'],['Terakota','#D9A88C'],['Grafit','#6E7078']];
+  var q=new URLSearchParams(location.search).get('type');
+  var st={type:keys.indexOf(q)>-1?q:'gloss',area:18,wall:0,spots:4,lamps:1,lines:0,pipes:1};
+  if(st.type==='lines')st.lines=6;
+  var room=new NeboRoom(document.getElementById('room'),{type:st.type,wall:WALLS[0][1],color:COL[st.type]||'#9b2c4a',spots:4,lines:3});
+  var rub=function(n){return Math.round(n).toLocaleString('de-DE')+' €'};
+  function chips(id,items,cur,cb,sw){var box=document.getElementById(id);box.innerHTML='';items.forEach(function(it,i){var b=document.createElement('button');b.type='button';b.className='chip';
+    b.innerHTML=(sw?'<span class="sw" style="background:'+sw[i]+'"></span>':'')+it[1];b.setAttribute('aria-pressed',it[0]===cur);b.onclick=function(){cb(it[0])};box.appendChild(b)})}
+  function render(){
+    chips('types',keys.map(function(k){return[k,T[k].name]}),st.type,function(k){st.type=k;render()});
+    chips('walls',WALLS.map(function(w,i){return[i,w[0]]}),st.wall,function(i){st.wall=i;render()},WALLS.map(function(w){return w[1]}));
+    ['spots','lamps','lines','pipes'].forEach(function(k){document.getElementById(k).textContent=st[k]});
+    var canvas=T[st.type].price*st.area,extra=st.spots*12+st.lamps*20+st.lines*40+st.pipes*8,total=Math.max(150,canvas+extra);
+    document.getElementById('areaOut').textContent=st.area+' m²';
+    document.getElementById('lType').textContent=T[st.type].name+', '+st.area+' m²';
+    document.getElementById('lCanvas').textContent=rub(canvas);
+    document.getElementById('lExtra').textContent=rub(extra);
+    document.getElementById('lTime').textContent=st.area>40||st.type==='twolevel'?'2 dana':'1 dan';
+    document.getElementById('total').textContent=rub(total);
+    room.set({type:st.type,wall:WALLS[st.wall][1],color:COL[st.type]||'#9b2c4a',spots:Math.min(st.spots,12),lines:Math.max(1,Math.min(5,Math.round(st.lines/3)||3))});
+    try{sessionStorage.setItem('nebo_calc',T[st.type].name+', '+st.area+' m², ~'+rub(total))}catch(e){}
+  }
+  document.getElementById('area').addEventListener('input',function(e){st.area=+e.target.value;render()});
+  [].forEach.call(document.querySelectorAll('.stepper button'),function(b){b.onclick=function(){var k=b.dataset.k;st[k]=Math.max(0,Math.min(40,st[k]+(+b.dataset.d)));render()}});
+  render();
+})();
+</script>
+<!-- Milan i Arči: nazad na portfolio -->
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<script>window.JZ_CENE={baza:'EUR'}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
+</html>

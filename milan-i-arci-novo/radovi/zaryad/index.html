@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>NABOJ — zajednica za ljude sa ciljem</title>
+<meta name="description" content="Demo sajt zajednice: tajmer do starta, živa skala energije, paketi i prijava.">
+<link rel="stylesheet" href="../../fonts/s/unbounded.css"><link rel="stylesheet" href="../../fonts/s/inter-tight.css"><link rel="stylesheet" href="../../fonts/s/jetbrains-mono.css">
+<script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
+<style>
+:root{--bg:#0a0a0a;--s1:#121212;--s2:#1a1a1a;--ink:#f1f0ea;--muted:#8e8d86;--line:rgba(241,240,234,.12);--volt:#d4ff3a;--volt-ink:#0a0a0a;
+  --fd:"Unbounded","Arial Black",system-ui,sans-serif;--ft:"Inter Tight",system-ui,-apple-system,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;
+  --wrap:1360px;--pad:clamp(20px,4vw,48px);--r:20px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--ft);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-family:var(--fd);font-weight:800;letter-spacing:-.02em;line-height:1}
+h2{font-size:clamp(34px,5.2vw,76px);text-transform:uppercase}
+h3{font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.label{font-family:var(--fm);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;gap:10px;align-items:center}
+.label::before{content:"";width:8px;height:8px;background:var(--volt);border-radius:2px}
+.v{color:var(--volt)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .3s}
+.btn:active{transform:scale(.97)}
+.btn-v{background:var(--volt);color:var(--volt-ink)}
+.btn-v:hover{box-shadow:0 0 0 6px rgba(212,255,58,.18)}
+.btn-o{border-color:var(--line);color:var(--ink)}
+.btn-o:hover{border-color:var(--ink)}
+.btn-sm{height:44px;padding:0 20px;font-size:15px}
+.arrow{transition:transform .2s}.btn:hover .arrow{transform:translateX(4px)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+.hdr.solid{background:rgba(10,10,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hdr__bar{display:flex;align-items:center;gap:32px;height:72px}
+.logo{font-family:var(--fd);font-weight:900;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo svg{width:18px;height:22px}
+.nav{display:flex;gap:28px}
+.nav a{font-size:15px;color:var(--muted);transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.hdr .btn{margin-left:auto}
+@media (max-width:900px){.nav{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:110px 0 clamp(28px,5vh,56px)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0,rgba(10,10,10,0) 18%,rgba(10,10,10,0) 40%,rgba(10,10,10,.88) 100%);pointer-events:none}
+.hero.nogl{background:#0a0a0a url(img/field.jpg) center/cover}
+.hero>.wrap{position:relative;width:100%;z-index:1}
+.cd{display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);background:rgba(10,10,10,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:8px 8px 8px 18px;margin-bottom:clamp(20px,4vh,40px)}
+.cd .label{color:var(--ink)}
+.cd__t{display:flex;gap:4px;font-family:var(--fm);font-size:15px}
+.cd__t span{background:var(--s2);border-radius:999px;padding:6px 10px;min-width:54px;text-align:center}
+.cd__t small{color:var(--muted);font-size:11px;margin-left:3px}
+.mega{font-family:var(--fd);font-weight:900;font-size:clamp(70px,18vw,300px);line-height:.8;letter-spacing:-.045em;margin:0 0 clamp(20px,3vh,36px) -.04em;padding-bottom:.16em;text-transform:uppercase;white-space:nowrap}
+.mega span{display:inline-block;transform:translateY(105%);opacity:0;animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.mega span:nth-child(2){animation-delay:.05s}.mega span:nth-child(3){animation-delay:.1s}.mega span:nth-child(4){animation-delay:.15s}.mega span:nth-child(5){animation-delay:.2s}
+@keyframes up{to{transform:none;opacity:1}}
+.hero__row{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.hero__row h1{grid-column:1/span 5;font-size:clamp(22px,2.2vw,32px);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-transform:none}
+.hero__row .lead{grid-column:6/span 4;color:#c9c8c0}
+.hero__row .act{grid-column:10/span 3;display:flex;flex-direction:column;gap:10px}
+.hero__row .act .btn{width:100%}
+.facts{display:flex;gap:0;margin-top:clamp(28px,5vh,56px);border-top:1px solid var(--line)}
+.facts div{flex:1;padding:18px 0 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts b{font-family:var(--fd);font-weight:800;font-size:clamp(24px,2.6vw,38px);display:block;line-height:1}
+.facts span{color:var(--muted);font-size:14px}
+@media (max-width:760px){.hero::after{background:linear-gradient(180deg,rgba(10,10,10,.55) 0,rgba(10,10,10,.3) 18%,rgba(10,10,10,.8) 42%,rgba(10,10,10,.92) 100%)}}
+@media (max-width:980px){
+  .hero__row{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  .hero__row .act{flex-direction:row}
+  .facts div+div{padding-left:14px}
+}
+@media (max-width:520px){.hero__row .act{flex-direction:column}.cd__t span{min-width:44px;padding:6px 7px}.cd{gap:10px}}
+
+/* marquee */
+.tape{background:var(--volt);color:var(--volt-ink);overflow:hidden;padding:18px 0;white-space:nowrap}
+.tape__in{display:inline-flex;gap:40px;animation:tape 26s linear infinite;font-family:var(--fd);font-weight:800;font-size:clamp(22px,3vw,40px);text-transform:uppercase}
+.tape__in span::after{content:"✕";margin-left:40px;font-size:.6em;vertical-align:.2em}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+.sec{padding:clamp(88px,12vw,170px) 0}
+.sec-head{margin-bottom:clamp(40px,5vw,72px);display:flex;flex-direction:column;gap:22px}
+.sec-head p.muted{max-width:34em}
+
+/* manifesto */
+.mani{font-family:var(--fd);font-weight:600;font-size:clamp(28px,4.4vw,64px);line-height:1.12;letter-spacing:-.02em;max-width:22em}
+.mani .w{color:rgba(241,240,234,.16);transition:color .4s}
+.mani .w.on{color:var(--ink)}
+.mani .w.v.on{color:var(--volt)}
+
+/* inside: rows */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:90px 1.1fr 1fr;gap:24px;padding:34px 0;border-bottom:1px solid var(--line);align-items:baseline;position:relative}
+.row::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--volt);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.row:hover::before{transform:scaleX(1)}
+.row .n{font-family:var(--fm);color:var(--muted);font-size:14px}
+.row h3{font-family:var(--fd);font-size:clamp(22px,2.6vw,38px);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05}
+.row p{color:var(--muted);max-width:28em}
+.row:hover .n{color:var(--volt)}
+@media (max-width:760px){.row{grid-template-columns:44px 1fr;padding:26px 0}.row p{grid-column:2}}
+.free{margin-top:clamp(40px,5vw,64px);background:var(--volt);color:var(--volt-ink);border-radius:var(--r);padding:clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.free h3{font-family:var(--fd);font-size:clamp(26px,3.2vw,44px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
+.free p{margin-top:8px;max-width:30em;opacity:.8}
+.free .btn{background:var(--volt-ink);color:var(--volt)}
+
+/* charge */
+.charge{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.charge__orb{grid-column:1/span 6;position:relative;aspect-ratio:1;max-height:640px}
+.charge__orb canvas{position:absolute;inset:0;width:100%;height:100%}
+.charge__orb.nogl{background:radial-gradient(circle at 50% 50%,#e9ff9a 0,#b8e62a 18%,rgba(140,190,20,.35) 30%,transparent 46%)}
+.pct{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center}
+.pct b{font-family:var(--fd);font-weight:900;font-size:clamp(56px,8vw,112px);line-height:1;color:#fff;text-shadow:0 0 40px rgba(0,0,0,.7),0 2px 8px rgba(0,0,0,.5);display:block;margin-bottom:10px}
+.pct span{font-family:var(--fm);font-size:13px;color:var(--ink);text-transform:uppercase;letter-spacing:.08em;background:rgba(10,10,10,.6);padding:4px 10px;border-radius:999px}
+.charge__ui{grid-column:7/span 6}
+.habits{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.habit{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);transition:background .2s}
+.habit:hover{background:rgba(241,240,234,.03)}
+.habit:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+.habit .box{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:15px;transition:background .2s,border-color .2s}
+.habit[aria-pressed=true] .box{background:var(--volt);border-color:var(--volt);color:var(--volt-ink)}
+.habit small{font-family:var(--fm);color:var(--muted);font-size:13px}
+.habit[aria-pressed=true] small{color:var(--volt)}
+.msg{margin-top:20px;color:var(--muted);min-height:3em}
+@media (max-width:900px){.charge__orb,.charge__ui{grid-column:1/-1}.charge__orb{max-width:520px;width:100%;margin:0 auto}}
+
+/* path */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;counter-reset:w}
+.path li{list-style:none;padding:0 24px 0 0;position:relative}
+.path ol{margin:0;padding:0}
+.wk{display:block;font-family:var(--fm);font-size:13px;color:var(--muted);margin-bottom:22px;text-transform:uppercase}
+.path .dot{display:block;height:2px;background:var(--line);margin-bottom:28px;position:relative}
+.path .dot::after{content:"";position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);transition:all .5s}
+.path .dot i{position:absolute;inset:0;background:var(--volt);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.path li.in .dot i{transform:scaleX(1)}
+.path li.in .dot::after{background:var(--volt);border-color:var(--volt);box-shadow:0 0 18px rgba(212,255,58,.6)}
+.path h3{font-family:var(--fd);font-size:clamp(22px,2.2vw,30px);font-weight:800;text-transform:uppercase;margin-bottom:12px}
+.path p{color:var(--muted);font-size:16px}
+@media (max-width:860px){.path{grid-template-columns:1fr 1fr;row-gap:48px}}
+@media (max-width:520px){.path{grid-template-columns:1fr}}
+
+/* plans */
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:36px}
+.toggle button{border:0;background:none;height:42px;padding:0 20px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:500}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toggle small{margin-left:6px;color:var(--volt);font-family:var(--fm)}
+.toggle button[aria-pressed=true] small{color:#4a6b00}
+.plans{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:16px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;background:var(--s1)}
+.plan h3{font-family:var(--fd);font-size:28px;font-weight:800;text-transform:uppercase}
+.plan .muted{margin-top:6px}
+.price{font-family:var(--fd);font-weight:800;font-size:clamp(32px,3.2vw,46px);letter-spacing:-.03em;margin:28px 0 24px;line-height:1}
+.price small{font-family:var(--ft);font-weight:400;font-size:15px;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;margin:0 0 32px;padding:0;display:flex;flex-direction:column;gap:12px;flex:1}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:2px;background:var(--volt)}
+.plan .btn{width:100%}
+.plan.hot{background:var(--volt);color:var(--volt-ink);border-color:var(--volt);position:relative}
+.plan.hot .muted,.plan.hot .price small{color:rgba(10,10,10,.6)}
+.plan.hot li::before{background:var(--volt-ink)}
+.plan.hot .btn{background:var(--volt-ink);color:var(--volt)}
+.plan .tag{position:absolute;top:-13px;left:32px;background:var(--bg);color:var(--volt);font-family:var(--fm);font-size:12px;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid var(--volt)}
+@media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan{min-width:0}}
+@media (max-width:360px){.plan{padding:24px 20px}.price{font-size:30px}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.faq .sec-head{grid-column:1/span 4;min-width:0}
+.faq .sec-head h2{font-size:clamp(30px,3.2vw,50px)}
+.faq__list{grid-column:6/span 7;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:26px 44px 26px 0;font-size:clamp(18px,1.6vw,22px);font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--fd);font-size:24px;color:var(--volt);transition:transform .3s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{color:var(--muted);padding:0 0 26px;max-width:36em}
+@media (max-width:860px){.faq .sec-head,.faq__list{grid-column:1/-1}}
+
+/* join */
+.join{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.join .sec-head{grid-column:1/span 6;min-width:0}
+.join h2{font-size:clamp(26px,3.6vw,56px)}
+form{grid-column:8/span 5;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,36px)}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fld input,.fld select{width:100%;min-width:0}.fld.full{grid-column:1/-1}
+.fld label{font-size:14px;color:var(--muted)}
+.fld input,.fld select{height:56px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font-size:16px;outline:none;transition:border-color .2s}
+.fld input:focus,.fld select:focus{border-color:var(--volt)}
+form .btn{grid-column:1/-1;margin-top:6px}
+.err{grid-column:1/-1;color:#ff8a6b}.ok{grid-column:1/-1;background:rgba(212,255,58,.1);border:1px solid rgba(212,255,58,.4);border-radius:14px;padding:14px 16px}
+@media (max-width:860px){.join .sec-head,form{grid-column:1/-1}form{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--ink);border-bottom:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.mega span{animation:none;transform:none;opacity:1}.tape__in{animation:none}}
+</style>
+<link rel="stylesheet" href="../../js/meni.css">
+<style>/* izbor jezika u zaglavlju */
+html .hdr .jezik{--jz-r:999px;margin-left:auto}html .hdr .btn{margin-left:0}@media (max-width:430px){html .hdr__bar{gap:8px}}@media (max-width:340px){html .hdr .btn{display:none}}html .plans>*{min-width:0}@media (max-width:1060px){html .plan{padding:26px 20px}html .price{font-size:32px}}</style>
+<script src="../../js/jezik-rano.js" data-sajt="zaryad"></script>
+<script src="../../js/prelaz.js"></script>
+</head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<header class="hdr">
+  <div class="wrap hdr__bar">
+    <a class="logo" href="#top"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M11 0 0 13h7l-2 9L18 8h-7l0-8z" fill="#d4ff3a"/></svg>NABOJ</a>
+    <nav class="nav" aria-label="Sekcije">
+      <a href="#inside">Šta je unutra</a><a href="#charge">Tvoja energija</a><a href="#path">Put</a><a href="#plans">Paketi</a><a href="#faq">Pitanja</a>
+    </nav>
+    <div data-jezik class="kratko"></div><a class="btn btn-v btn-sm" href="#join">Uđi</a>
+  </div>
+</header>
+<script>/* zaglavlje stoji ispod trake sa napomenom, ma koliko redova ona imala */(function(){var t=document.body.firstElementChild,h=document.querySelector('header'),f=getComputedStyle(h).position==='fixed';function p(){h.style.top=(f?Math.max(0,t.offsetHeight-scrollY):t.offsetHeight)+'px'}p();addEventListener('scroll',p,{passive:true});addEventListener('resize',p);if(window.ResizeObserver)new ResizeObserver(p).observe(t)})()</script>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="cd"><span class="label">Grupa br. 4 · start za</span>
+        <div class="cd__t" aria-live="off"><span><b id="cd">0</b><small>d</small></span><span><b id="ch">00</b><small>h</small></span><span><b id="cm">00</b><small>m</small></span><span><b id="cs">00</b><small>s</small></span></div>
+      </div>
+      <p class="mega" aria-hidden="true"><span>N</span><span>A</span><span>B</span><span>O</span><span>J</span></p>
+      <div class="hero__row">
+        <h1>Zajednica ljudi koji dovode ciljeve do&nbsp;kraja</h1>
+        <p class="lead">Motivacija nestane za nedelju dana. Društvo ostaje. Svake nedelje pozivi, praćenje ciljeva i ljudi pored kojih te je sramota da odustaneš.</p>
+        <div class="act"><a class="btn btn-v" href="#join">Uđi u zajednicu <span class="arrow">→</span></a><a class="btn btn-o" href="#inside">Šta je unutra</a></div>
+      </div>
+      <div class="facts">
+        <div><b>12</b><span>poziva po kvartalu</span></div>
+        <div><b>30 dana</b><span>izazov za naviku</span></div>
+        <div><b>24/7</b><span>čet članova</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tape" aria-hidden="true"><div class="tape__in">
+    <span>Ciljevi</span><span>Navike</span><span>Novac</span><span>Sport</span><span>Fokus</span><span>Umrežavanje</span><span>Čitanje</span><span>Karijera</span>
+    <span>Ciljevi</span><span>Navike</span><span>Novac</span><span>Sport</span><span>Fokus</span><span>Umrežavanje</span><span>Čitanje</span><span>Karijera</span>
+  </div></div>
+
+  <section class="sec" aria-label="Manifest">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:32px">Manifest</p>
+      <p class="mani" id="mani" data-ne-prevodi>Znaš šta treba da radiš. Problem nije u znanju. Problem je što se sam <em class="v" style="font-style:normal">brzo isprazniš</em>. Okupljamo ljude koji pune energijom jedni druge.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="inside" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>Sve da ne&nbsp;skreneš sa&nbsp;orbite</h2></div>
+      <div class="rows">
+        <div class="row rv"><span class="n">01</span><h3>Treker ciljeva</h3><p>Postaviš cilj za mesec i označavaš korake svaki dan. Kurator vidi ako nestaneš i javi se prvi.</p></div>
+        <div class="row rv"><span class="n">02</span><h3>Pozivi svake nedelje</h3><p>Analiza ciljeva u mini-grupama od 6 ljudi.</p></div>
+        <div class="row rv"><span class="n">03</span><h3>Izazovi od 30 dana</h3><p>Rano ustajanje, sport, čitanje, finansije. Sa nagradama za niz.</p></div>
+        <div class="row rv"><span class="n">04</span><h3>Prenosi sa praktičarima</h3><p>Preduzetnici i sportisti pričaju kako drže ritam.</p></div>
+        <div class="row rv"><span class="n">05</span><h3>Zatvoreni čet</h3><p>Umrežavanje, razmena iskustva i podrška u bilo koje vreme.</p></div>
+      </div>
+      <div class="free rv">
+        <div><h3>Prva nedelja besplatno</h3><p>Uđi, upoznaj grupu i odluči da li je to za tebe.</p></div>
+        <a class="btn" href="#join">Uzmi nedelju <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="charge" style="padding-top:0">
+    <div class="wrap charge">
+      <div class="charge__orb">
+        <canvas id="orb" aria-hidden="true"></canvas>
+        <div class="pct"><div><b id="pct">0%</b><span>tvoja energija danas</span></div></div>
+      </div>
+      <div class="charge__ui">
+        <div class="sec-head" style="margin-bottom:28px"><h2>Koliko energije imaš?</h2><p class="muted">Označi šta si već uradio danas. U zajednici je ovo svakodnevni ritual u trekeru.</p></div>
+        <div class="habits" id="habits"></div>
+        <p class="msg" id="msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="path" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>Četiri nedelje za&nbsp;zalet</h2></div>
+      <ol class="path">
+        <li><span class="wk">Nedelja 1</span><span class="dot"><i></i></span><h3>Start</h3><p>Upoznavanje sa grupom, jedan glavni cilj i analiza šta te je ranije kočilo.</p></li>
+        <li><span class="wk">Nedelja 2</span><span class="dot"><i></i></span><h3>Sistem</h3><p>Delimo cilj na dnevne korake i podešavamo treker.</p></li>
+        <li><span class="wk">Nedelja 3</span><span class="dot"><i></i></span><h3>Ubrzanje</h3><p>Prvi izazov i izveštaji u grupi. Ovde obično dođe želja da odustaneš.</p></li>
+        <li><span class="wk">Nedelja 4</span><span class="dot"><i></i></span><h3>Orbita</h3><p>Sumiramo, beležimo rezultat i postavljamo cilj za sledeći mesec.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="plans" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>Izaberi svoju snagu</h2></div>
+      <div class="toggle" role="group" aria-label="Period plaćanja"><button type="button" data-p="m" aria-pressed="true">Mesečno</button><button type="button" data-p="y" aria-pressed="false">Godišnje<small>−20%</small></button></div><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
+      <div class="plans">
+        <div class="plan rv"><h3>Orbita</h3><p class="muted">Da držiš ritam</p><div class="price" data-m="1990">1.990 din<small> / mes.</small></div><ul><li>Zatvoreni čet</li><li>Treker ciljeva</li><li>Snimci prenosa</li></ul><a class="btn btn-o" href="#join" data-plan="Orbita">Izaberi</a></div>
+        <div class="plan hot rv"><span class="tag">Najčešći izbor</span><h3>Gravitacija</h3><p class="muted">Da stigneš do rezultata</p><div class="price" data-m="4990">4.990 din<small> / mes.</small></div><ul><li>Sve iz „Orbite“</li><li>Mini-grupa i pozivi svake nedelje</li><li>Izazovi sa nagradama</li><li>Uživo prenosi sa praktičarima</li></ul><a class="btn" href="#join" data-plan="Gravitacija">Izaberi <span class="arrow">→</span></a></div>
+        <div class="plan rv"><h3>Supernova</h3><p class="muted">Da porasteš višestruko</p><div class="price" data-m="14990">14.990 din<small> / mes.</small></div><ul><li>Sve iz „Gravitacije“</li><li>Lični mentor</li><li>Analiza ciljeva 1 na 1 dva puta mesečno</li><li>Mastermajnd sa osnivačima</li></ul><a class="btn btn-o" href="#join" data-plan="Supernova">Izaberi</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top:0">
+    <div class="wrap faq">
+      <div class="sec-head"><h2>Pre starta</h2></div>
+      <div class="faq__list">
+        <details><summary>A ako nemam vremena?</summary><p>Dnevna oznaka u trekeru traje 2 minuta, poziv jednom nedeljno traje sat vremena. Većina članova su baš veoma zauzeti ljudi.</p></details>
+        <details><summary>Da li mi treba konkretan cilj za ulazak?</summary><p>Ne. Prve nedelje kurator ti pomaže da postaviš jedan glavni cilj za mesec.</p></details>
+        <details><summary>Mogu li da otkažem pretplatu?</summary><p>Da, bilo kada u svom profilu. Prva nedelja je besplatna, novac se skida tek posle nje.</p></details>
+        <details><summary>Da li je ovo kurs?</summary><p>Ne, ovo je zajednica. Nema 100 lekcija koje niko ne odgleda do kraja. Ima ljudi, ritma i odgovornosti prema grupi.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="join" style="padding-top:0">
+    <div class="wrap join">
+      <div class="sec-head"><h2>Uključi se u NABOJ</h2><p class="muted">Ostavi prijavu i kurator će ti pisati na Viber, dodati te u grupu i otključati besplatnu nedelju.</p></div>
+      <form id="form" novalidate>
+        <div class="fld"><label for="fName">Ime</label><input id="fName" autocomplete="given-name"></div>
+        <div class="fld"><label for="fTg">Viber</label><input id="fTg" placeholder="+381 6x xxx xxxx"></div>
+        <div class="fld full"><label for="fGoal">Glavni cilj za naredni mesec</label><select id="fGoal"><option>Sport i zdravlje</option><option>Novac i prihodi</option><option>Svoj projekat</option><option>Navike i ritam</option><option>Učenje i veštine</option></select></div>
+        <div class="fld full"><label for="fPlan">Paket</label><select id="fPlan"><option>Gravitacija</option><option>Orbita</option><option>Supernova</option></select></div>
+        <p class="err" id="fErr" hidden></p><p class="ok" id="fOk" hidden></p>
+        <button class="btn btn-v" type="submit">Dobij pristup <span class="arrow">→</span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>NABOJ · zajednica za ljude sa ciljem</span><span>Demo projekat · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+
+<script src="charge.js?v=13"></script>
+<script>
+(function(){
+  /* fields */
+  var field=new ZCharge(document.getElementById('field'),{mode:'field'});
+  var orb=new ZCharge(document.getElementById('orb'),{mode:'orb',charge:.4});
+  var hdr=document.querySelector('.hdr'),hero=document.querySelector('.hero');
+  function sc(){var h=hero.offsetHeight;hdr.classList.toggle('solid',scrollY>40);field.set({scroll:Math.min(1,scrollY/h)});mani()}
+  addEventListener('scroll',sc,{passive:true});
+
+  /* manifesto words */
+  var m=document.getElementById('mani'),words=[];
+  /* rečenica se deli na reči posle prevoda, za svaki jezik iznova */
+  var delovi=[].map.call(m.childNodes,function(n){return [n.textContent,n.nodeType===1]});
+  function reci(){m.textContent='';words=[];delovi.forEach(function(d){var t=window.prevedi?prevedi(d[0]):d[0],b=m;if(d[1]){b=document.createElement('em');b.className='v';b.style.fontStyle='normal';m.appendChild(b)}
+    t.split(/(\s+)/).forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){b.appendChild(document.createTextNode(x));return}var s=document.createElement('span');s.className='w'+(d[1]?' v':'');s.textContent=x;words.push(s);b.appendChild(s)})})}
+  reci();document.addEventListener('jezik',function(){reci();mani()});
+  function mani(){var r=m.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(r.height+innerHeight*.35);p=Math.max(0,Math.min(1,p));var k=Math.round(p*words.length);words.forEach(function(w,i){w.classList.toggle('on',i<k)})}
+  sc();
+  /* fit the big word to the row width */
+  var mg=document.querySelector('.mega');function fit(){mg.style.fontSize='';var cs=parseFloat(getComputedStyle(mg).fontSize),w=mg.clientWidth,rg=document.createRange();rg.selectNodeContents(mg);var tw=rg.getBoundingClientRect().width;if(tw)mg.style.fontSize=Math.min(cs*w/tw*.97,cs*1.6)+'px'}
+  fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+  [].forEach.call(document.querySelectorAll('.rv,.path li'),function(el){io.observe(el)});
+
+  /* countdown: next Monday 19:00 local */
+  var t=new Date();t.setHours(19,0,0,0);var add=(8-t.getDay())%7;if(add===0&&new Date()>=t)add=7;t.setDate(t.getDate()+add);
+  var pad=function(n){return String(n).padStart(2,'0')};
+  function tick(){var d=Math.max(0,t-new Date()),s=Math.floor(d/1000);document.getElementById('cd').textContent=Math.floor(s/86400);document.getElementById('ch').textContent=pad(Math.floor(s%86400/3600));document.getElementById('cm').textContent=pad(Math.floor(s%3600/60));document.getElementById('cs').textContent=pad(s%60)}
+  tick();setInterval(tick,1000);
+
+  /* charge */
+  var H2=[['Ustao bez alarma u 7:00',15],['Trening ili 8.000 koraka',20],['Sat rada na glavnom cilju',25],['Zapisao troškove za dan',10],['20 strana knjige',15],['Bez društvenih mreža do ručka',15]];
+  var on=[0,2],box=document.getElementById('habits');
+  function render(){box.innerHTML='';var sum=0;H2.forEach(function(h,i){var a=on.indexOf(i)>-1;if(a)sum+=h[1];var b=document.createElement('button');b.type='button';b.className='habit';b.setAttribute('aria-pressed',a);
+      b.innerHTML='<span class="box">'+(a?'✓':'')+'</span><span></span><small>+'+h[1]+'%</small>';b.children[1].textContent=h[0];b.onclick=function(){var k=on.indexOf(i);k>-1?on.splice(k,1):on.push(i);render();var f=box.children[i];f&&f.focus()};box.appendChild(b)});
+    sum=Math.min(100,sum);document.getElementById('pct').textContent=sum+'%';orb.set({charge:sum/100});
+    document.getElementById('msg').textContent=sum>=100?'Puna baterija. U zajednici se za ovakav niz dobija bedž „Supernova“.':sum>=60?'Dobar dan. Još par oznaka i biće 100%.':sum>0?'Energije ima, ali brzo se troši. Grupa pomaže da ne staneš.':'Označi prvi zadatak i energija kreće naviše.'}
+  render();
+
+  /* pricing toggle */
+  var fmt=function(n){return n.toLocaleString('sr-RS')+' din'};
+  [].forEach.call(document.querySelectorAll('.toggle button'),function(b){b.onclick=function(){var y=b.dataset.p==='y';[].forEach.call(document.querySelectorAll('.toggle button'),function(x){x.setAttribute('aria-pressed',x===b)});
+    [].forEach.call(document.querySelectorAll('.price'),function(p){var m=+p.dataset.m;p.innerHTML='';p.appendChild(document.createTextNode(fmt(y?Math.round(m*.8/10)*10:m)));var s=document.createElement('small');s.textContent=y?' / mes. uz godišnje plaćanje':' / mes.';p.appendChild(s)})}});
+  [].forEach.call(document.querySelectorAll('[data-plan]'),function(a){a.addEventListener('click',function(){document.getElementById('fPlan').value=a.dataset.plan})});
+
+  /* form */
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('fName').value.trim(),tg=document.getElementById('fTg').value.trim(),err=document.getElementById('fErr'),ok=document.getElementById('fOk');
+    var m=!n?'Kako se zoveš?':tg.replace('@','').length<3?'Unesi broj za Viber da bi ti kurator mogao pisati.':'';err.hidden=!m;err.textContent=m;ok.hidden=!!m;
+    if(!m)ok.textContent=n+', prijava je primljena! Paket „'+document.getElementById('fPlan').value+'“, cilj: '+document.getElementById('fGoal').value.toLowerCase()+'. (Demo: prijava nije nigde poslata.)'});
+})();
+</script>
+<!-- Milan i Arči: nazad na portfolio -->
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+<script>window.JZ_CENE={}</script>
+<script src="prevodi.js"></script>
+<script src="../../js/jezik.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O nama | Hlad</title>
+<meta name="description" content="Kako je kafić dobio ime po senci jednog drveta.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFD02B">
+<meta property="og:title" content="O nama | Hlad"><meta property="og:description" content="Kako je kafić dobio ime po senci jednog drveta.">
+<link rel="icon" href="../zajedno/znak.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="../zajedno/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../zajedno/hlad.css">
+<style>
+
+@view-transition{navigation:auto}
+/* prelaz između strana: hlad pređe preko ekrana */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:hlad .62s cubic-bezier(.6,0,.2,1) both}
+@keyframes hlad{from{clip-path:polygon(100% 0,100% 0,140% 100%,140% 100%)}to{clip-path:polygon(-40% 0,100% 0,140% 100%,0 100%)}}
+.nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);padding:12px var(--ivica);background:var(--sunce);view-transition-name:nav}
+.nav .ime{font-size:25px;font-weight:900;font-stretch:150%;text-decoration:none;margin-right:auto;color:var(--senka)}
+.nav ul{display:flex;gap:clamp(14px,2vw,30px);list-style:none;margin:0;padding:0;font-weight:600}
+.nav ul a{text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.nav ul a:hover,.nav ul [aria-current]{background-size:100% 2px}
+.nav .jez{font-weight:600;text-decoration:none;border:2px solid;border-radius:4px;padding:4px 8px;font-size:14px}
+.nav .dugme{min-height:44px;padding:0 18px;font-size:16px}
+.nav button.otvori{display:none}
+@media(max-width:820px){
+ .nav{padding:10px var(--ivica)}
+ .nav button.otvori{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;color:inherit;margin-right:-10px}
+ .nav .dugme{display:none}
+ .nav nav{position:fixed;inset:0;background:var(--senka);color:#fff;display:grid;align-content:center;padding:0 var(--ivica);clip-path:polygon(100% 0,100% 0,140% 100%,140% 100%);transition:clip-path .45s cubic-bezier(.6,0,.2,1),visibility 0s .45s;visibility:hidden}
+ .nav nav.da{clip-path:polygon(-40% 0,100% 0,140% 100%,0 100%);visibility:visible;transition:clip-path .45s cubic-bezier(.6,0,.2,1)}
+ .nav nav ul{display:grid;gap:10px;font:800 40px/1.1 Anybody,sans-serif;font-stretch:118%}
+ .nav button.otvori{z-index:2}.nav:has(.da) button.otvori{color:#fff}
+}
+.polje{position:relative;background:var(--sunce);overflow:hidden;isolation:isolate}
+.lisce{position:absolute;z-index:-1;right:-8%;top:-14%;width:max(76vw,720px);aspect-ratio:4/3;background:var(--hlad);opacity:.62;-webkit-mask:url(../zajedno/lisce.webp) center/100% 100%;mask:url(../zajedno/lisce.webp) center/100% 100%;transform-origin:100% 0;animation:njise 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes njise{from{transform:rotate(-1.6deg) translate(0,0)}to{transform:rotate(2.2deg) translate(-1.6%,1.2%)}}
+.sekc{padding:clamp(64px,9vw,136px) var(--ivica)}
+.strana{padding:clamp(40px,6vw,92px) var(--ivica) clamp(48px,7vw,110px)}
+.strana h1{font-size:clamp(46px,9.6vw,148px);font-weight:900;font-stretch:130%;color:var(--senka)}
+.strana p{font-size:clamp(19px,1.7vw,25px);line-height:1.4;max-width:42ch;margin-top:22px;font-weight:500}
+/* slika izlazi iz hlada kad dođe na ekran */
+.js .izhlada{position:relative;overflow:hidden}
+.js .izhlada::after{content:"";position:absolute;inset:-1px;background:var(--senka);clip-path:polygon(-60% 0,160% 0,130% 100%,-90% 100%);transition:clip-path 1s cubic-bezier(.65,0,.15,1);pointer-events:none}
+.js .izhlada.da::after{clip-path:polygon(-60% 0,-60% 0,-90% 100%,-90% 100%)}
+.podnozje .red{display:grid;gap:34px}
+.podnozje table{font-size:16px;margin:0}.podnozje th,.podnozje td{border-color:#ffffff3a;padding:8px 0}.podnozje tr[aria-current]{color:var(--sunce)}
+.podnozje .veliko{font-size:clamp(44px,7vw,92px);font-weight:900;font-stretch:150%}
+.podnozje a{color:#fff}
+@media(min-width:820px){.podnozje .red{grid-template-columns:1.4fr 1fr 1fr;gap:6vw}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}.js .izhlada::after{display:none}}
+.par{display:grid;gap:30px;align-items:center}.par img{width:100%;height:auto}.par p{font-size:20px;max-width:46ch;margin-top:20px}
+@media(min-width:900px){.par{grid-template-columns:1fr 1fr;gap:7vw}.par.obr>:first-child{order:2}}
+.plavo{background:var(--senka);color:#fff}.plavo h2{color:var(--sunce)}
+.planp{display:grid;gap:34px;align-items:center;background:var(--sunce)}.planp img{width:100%;height:auto}
+.planp ol{margin:22px 0 0;padding:0;list-style:none;font-size:19px}.planp li{padding:13px 0;border-top:2px solid #1e2f8f33;display:flex;justify-content:space-between;gap:18px}.planp li b{font-weight:600}
+@media(min-width:900px){.planp{grid-template-columns:7fr 5fr;gap:5vw}}</style>
+<script>document.documentElement.classList.add('js');</script></head>
+<body>
+<p class="demo"><a href="../../../index.html#paketi">Milan i Arči</a>: demo za izmišljeni kafić, paket <b>Pro</b>, 30.000 din</p>
+<header class="nav"><a class="ime veliko" href="index.html">Hlad</a>
+<nav id="nav" aria-label="Glavni meni"><ul><li><a href="index.html">Početna</a></li><li><a href="meni.html">Meni</a></li><li><a href="o-nama.html" aria-current="page">O nama</a></li><li><a href="galerija.html">Galerija</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+<a class="jez" href="en/o-nama.html" hreflang="en">EN</a><a class="dugme" href="kontakt.html#sto">Rezervišite</a>
+<button class="otvori" aria-label="Otvori meni" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.400"><path d="M3 7h18M3 13h18M3 19h12"/></svg></button></header>
+<main><section class="polje strana"><div class="lisce"></div><h1>O nama</h1><p>Prvo je bilo drvo. Kafić je došao da sedne pod njega.</p></section>
+<section class="sekc par"><div class="izhlada"><img src="https://images.unsplash.com/photo-1649357527160-82d95ca33b48?fm=jpg&amp;q=78&amp;fit=crop&amp;w=900&amp;h=1100" srcset="https://images.unsplash.com/photo-1649357527160-82d95ca33b48?fm=jpg&amp;q=78&amp;fit=crop&amp;w=450&amp;h=550 450w, https://images.unsplash.com/photo-1649357527160-82d95ca33b48?fm=jpg&amp;q=78&amp;fit=crop&amp;w=900&amp;h=1100 900w, https://images.unsplash.com/photo-1649357527160-82d95ca33b48?fm=jpg&amp;q=78&amp;fit=crop&amp;w=1440&amp;h=1760 1440w" sizes="(min-width:900px) 43vw, 92vw" width="900" height="1100" alt="Senka ruke sa šoljicom na zidu" loading="lazy" decoding="async"></div><div><h2>Ime smo dobili od senke</h2><p>Prvog leta nismo imali tablu. Ljudi su se dogovarali: „Vidimo se u hladu.“ Kad je tabla stigla, na njoj nije moglo da piše ništa drugo.</p><p>I danas je najtraženiji sto pored žardinjere: hlad stigne u pola dvanaest i ne mrda do šest. Ne držimo ga za poznate, dobija ga ko prvi javi.</p></div></section>
+<section class="sekc par obr plavo"><div class="izhlada"><img src="https://images.unsplash.com/photo-1770886814452-7a21d3e66366?fm=jpg&amp;q=78&amp;fit=crop&amp;w=900&amp;h=1000" srcset="https://images.unsplash.com/photo-1770886814452-7a21d3e66366?fm=jpg&amp;q=78&amp;fit=crop&amp;w=450&amp;h=500 450w, https://images.unsplash.com/photo-1770886814452-7a21d3e66366?fm=jpg&amp;q=78&amp;fit=crop&amp;w=900&amp;h=1000 900w, https://images.unsplash.com/photo-1770886814452-7a21d3e66366?fm=jpg&amp;q=78&amp;fit=crop&amp;w=1440&amp;h=1600 1440w" sizes="(min-width:900px) 43vw, 92vw" width="900" height="1000" alt="Bele stolice uz okrečen zid" loading="lazy" decoding="async"></div><div><h2>Kuća, krečena svake druge godine</h2><p>Zidovi su debeli, plafoni visoki, a leti unutra ne treba klima. Kapke smo ostavili, samo smo ih ofarbali u plavo.</p></div></section>
+<section class="sekc planp"><img src="../zajedno/plan.webp" width="1140" height="1050" loading="lazy" alt="Kafić Hlad odozgo"><div><h2>Gde je hlad i kada</h2><ol><li><b>Pored žardinjere, sto 5</b><span>od 11.30 do 18</span></li><li><b>Ispred vrata, sto 6</b><span>od 14 do 18.30</span></li><li><b>Sredina bašte, sto 3</b><span>od 16.30</span></li><li><b>Uz stablo, stolovi 1 i 2</b><span>sunce ceo dan</span></li></ol></div></section></main>
+<footer class="podnozje"><div class="red"><div><span class="veliko">Hlad</span><p style="margin-top:14px">Bođoška 7, Sombor<br><a href="tel:+381600000000">060 000 0000</a></p></div>
+<table><tr data-dani="1,2,3,4"><th scope="row">Ponedeljak – četvrtak</th><td>7–23 h</td></tr><tr data-dani="5,6"><th scope="row">Petak i subota</th><td>7–24 h</td></tr><tr data-dani="0"><th scope="row">Nedelja</th><td>8–22 h</td></tr></table><p>Sto se rezerviše Viberom, telefonom ili preko <a href="kontakt.html#sto">forme</a>.</p></div>
+<small>Kafić, adresa i telefon su izmišljeni, svaka sličnost sa stvarnim lokalom je slučajna. Fotografije: Unsplash.</small></footer>
+<script>(function(){var R=[[[1,2,3,4],7,23],[[5,6],7,24],[[0],8,22]],D=new Date(),d=D.getDay(),h=D.getHours()+D.getMinutes()/60,en=document.documentElement.lang==='en',r=R.filter(function(a){return a[0].indexOf(d)>-1})[0],o=h>=r[1]&&h<r[2],s=R.filter(function(a){return a[0].indexOf((d+1)%7)>-1})[0];
+document.querySelectorAll('[data-stanje]').forEach(function(e){e.className='stanje'+(o?'':' ne');e.lastChild.textContent=o?(en?'Open until '+r[2]:'Otvoreno do '+r[2]+' h'):(h<r[1]?(en?'Opens at '+r[1]:'Otvaramo u '+r[1]+' h'):(en?'Opens tomorrow at '+s[1]:'Otvaramo sutra u '+s[1]+' h'))});
+document.querySelectorAll('[data-dani]').forEach(function(e){if(e.dataset.dani.split(',').indexOf(''+d)>-1)e.setAttribute('aria-current','date')});
+var p=h>=5&&h<12?'jutro':h>=12&&h<18?'podne':'vece';document.documentElement.dataset.deo=p;document.querySelectorAll('[data-deo-dana="'+p+'"]').forEach(function(e){e.classList.add('sada')})})();(function(){var b=document.querySelector('.otvori'),n=document.getElementById('nav');
+b.onclick=function(){var d=n.classList.toggle('da');b.setAttribute('aria-expanded',d);document.body.style.overflow=d?'hidden':''};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('da'))b.click()});
+var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.izhlada').forEach(function(e){io.observe(e)})})();</script>
+</body></html>

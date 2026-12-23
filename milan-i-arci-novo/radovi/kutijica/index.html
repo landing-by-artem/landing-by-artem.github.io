@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kutijica – radionica poklona Sombor</title>
+<meta name="claude:search" content="Website for a gift shop in Sombor that makes unique gift boxes and baskets with wine, rakija, cheese, chocolate and stationery. Visitors browse sample sets by occasion, build their own gift and copy an order message. Sage green and kraft brown design with large product photos, like a boutique gift-box shop site.">
+<link rel="stylesheet" href="../../fonts/s/archivo.css"><link rel="stylesheet" href="../../fonts/s/inter.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121811);--ink:light-dark(#1d2419,#eef1ea);--mute:light-dark(#566050,#aab4a3);--sage:light-dark(#566b47,#9fb88c);--field:light-dark(#e7eee0,#1c2618);--deep:light-dark(#2f4226,#0c120a);--kraft:light-dark(#a8774a,#c99a6c);--kfield:light-dark(#f3ebe1,#221c15);--red:light-dark(#b3261e,#e5534b);--line:light-dark(#dfe5d8,#2c3727);--card:light-dark(#ffffff,#182016)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}h3{font-size:20px;font-weight:600}
+img{max-width:100%;display:block}a{color:inherit}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--deep);background:var(--deep);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:800 24px Archivo,sans-serif;letter-spacing:.5px;color:var(--sage)}.logo b span{color:var(--ink)}
+.logo small{display:block;font-size:12px;color:var(--mute);line-height:1.2}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover{background:var(--field)}
+header .btn{min-height:44px;white-space:nowrap;padding:0 16px}
+@media(max-width:420px){.logo small{display:none}}
+@media(max-width:980px){nav{display:none}header .btn{margin-left:auto}}
+</style>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#pocetak" aria-label="Kutijica, početak">
+   <svg width="42" height="40" viewBox="0 0 42 40" aria-hidden="true"><g fill="none" stroke="#a8774a" stroke-width="2"><rect x="4" y="24" width="34" height="13" rx="1.5" fill="#e9d6bf"/><rect x="8" y="14" width="26" height="10" rx="1.5" fill="#f1e2cf"/><path d="M21 14v23M13 6c3-3 8 1 8 8-5 0-10-3-8-8zM29 6c-3-3-8 1-8 8 5 0 10-3 8-8z"/></g></svg>
+   <span><b>Kutij<span>ica</span></b><small>Radionica poklona</small></span>
+  </a>
+  <nav aria-label="Glavna navigacija">
+   <a href="#ponuda">Ponuda</a><a href="#setovi">Setovi</a><a href="#slozi">Složi poklon</a><a href="#firme">Za firme</a><a href="#prica">O nama</a><a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="btn" href="#slozi">Poruči poklon</a>
+ </div>
+</header>
+
+<style>
+#pocetak{background:var(--field);padding-block:clamp(28px,5vw,64px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;color:var(--deep)}
+:root[data-theme=dark] .hero h1{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:var(--ink)}}
+.hero .lead{color:var(--ink);opacity:.85;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:620px;box-shadow:0 30px 60px -30px rgba(30,40,20,.55)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:16px;bottom:16px;background:var(--card);color:var(--ink);padding:12px 16px;border-radius:14px;font-size:14px;max-width:80%}
+.tag b{display:block;font:800 18px Archivo,sans-serif;color:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:30px}
+.facts div{background:var(--bg);padding:14px 16px;font-size:14px}.facts b{display:block;font-size:15px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:4/3}.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pocetak" class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Pokloni koji govore umesto tebe</h1>
+   <p class="lead">Unikatni poklon setovi i aranžmani za svaku priliku – od vina, rakije i delikatesa do Parker olovaka i bebi paketa. Sve pažljivo biramo, slažemo i pakujemo u srcu Sombora.</p>
+   <div class="cta"><a class="btn" href="#slozi">Složi svoj poklon</a><a class="btn alt" href="#setovi">Pogledaj setove</a></div>
+   <div class="facts">
+    <div><b>Ulica Jasmina</b>kod glavne pijace, centar</div>
+    <div><b>Pon – sub 09–21h</b>nedeljom proverite na Instagramu</div>
+    <div><b>060/000-0000</b>porudžbine i upiti</div>
+   </div>
+  </div>
+  <div class="pic">
+   <img src="img/hero.jpg" alt="Poklon kutija u kraft papiru vezana kanapom, sa grančicom zelenila i crvenim voštanim pečatom" fetchpriority="high">
+   
+  </div>
+ </div>
+</section>
+
+<style>
+#ponuda .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.cat{position:relative;border-radius:18px;overflow:hidden;min-height:250px;color:#fff;display:flex;align-items:flex-end;text-decoration:none}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover img{transform:scale(1.05)}
+.cat div{position:relative;padding:18px;width:100%;background:linear-gradient(transparent,rgba(12,18,10,.85))}
+.cat h3{margin:0 0 2px}.cat p{margin:0;font-size:14px;opacity:.9}
+@media(max-width:820px){#ponuda .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#ponuda .grid{grid-template-columns:minmax(0,1fr)}.cat{min-height:200px}}
+</style>
+<section id="ponuda" class="band">
+ <div class="wrap">
+  <h2>Šta stavljamo u poklon</h2>
+  <p class="lead">Kombinujemo pažljivo odabrane proizvode – domaće i strane – u celinu koja ima priču. Izaberi gotov set ili nam reci kome je namenjen, a mi ćemo ga složiti.</p>
+  <div class="grid" id="cats"></div>
+ </div>
+</section>
+
+<style>
+#prilike{background:var(--deep);color:#eef1ea}
+#prilike h2{color:#fff}#prilike .lead{color:#c9d4c0}
+.occ{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.occ button{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #7d9470;background:transparent;color:#eef1ea;font:500 15px Inter,sans-serif;cursor:pointer}
+.occ button[aria-pressed=true]{background:#e7eee0;color:#1d2419;border-color:#e7eee0}
+</style>
+<section id="prilike" class="band">
+ <div class="wrap">
+  <h2>Za koju priliku tražiš poklon?</h2>
+  <p class="lead">Rođendan, slava, Đurđevdan, matura, novogodišnji praznici, beba na putu ili upoznavanje sa njegovima – izaberi priliku i pogledaj predloge.</p>
+  <div class="occ" id="occ" role="group" aria-label="Izbor prilike"></div>
+ </div>
+</section>
+
+<style>
+#setovi .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.set img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.set .in{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.set h3{margin:0}.set ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.set .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.price{font:800 20px Archivo,sans-serif;color:var(--red)}
+.set button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.set button:hover{background:var(--ink);color:var(--bg)}
+.empty{color:var(--mute)}
+@media(max-width:1080px){#setovi .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#setovi .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="setovi" class="band">
+ <div class="wrap">
+  <h2 id="setTitle">Izdvojeni poklon setovi</h2>
+  <p class="note">Primer ponude za prikaz sajta – sastav i cene su okvirni i menjaju se prema sezoni i dogovoru.</p>
+  <div class="grid" id="sets"></div>
+ </div>
+</section>
+
+<style>
+#slozi{background:var(--kfield)}
+.builder{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font:600 17px Archivo,sans-serif;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;font-size:15px}
+.chips input{position:absolute;opacity:0}
+.chips label:has(input:checked){border-color:var(--sage);background:var(--field);box-shadow:inset 0 0 0 1px var(--sage)}
+.chips label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.chips small{color:var(--mute)}
+select,input[type=text],textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--sage);min-height:44px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sum{position:sticky;top:90px;background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line);box-shadow:0 20px 40px -30px rgba(60,40,20,.5)}
+.total{font:800 40px Archivo,sans-serif;color:var(--deep);line-height:1}
+:root[data-theme=dark] .total{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .total{color:var(--ink)}}
+.meter{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0 6px}.meter i{display:block;height:100%;background:var(--sage);transition:width .3s}
+.meter.over i{background:var(--red)}
+.sum ul{padding-left:18px;margin:12px 0;font-size:14px;color:var(--mute)}
+.msg{white-space:pre-wrap;background:var(--field);border-radius:12px;padding:12px;font-size:14px;max-height:220px;overflow:auto}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ok{color:var(--sage);font-weight:600;font-size:14px;min-height:1.4em}
+@media(max-width:900px){.builder{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="slozi" class="band">
+ <div class="wrap">
+  <h2>Složi svoj poklon</h2>
+  <p class="lead">Izaberi priliku, budžet i šta želiš u kutiji. Na kraju dobijaš gotovu poruku za porudžbinu – samo je pošalji na Instagram ili SMS, a mi javljamo kada je poklon spreman.</p>
+  <div class="builder">
+   <form id="bf" novalidate>
+    <div class="two">
+     <fieldset><legend><label for="bOcc">Prilika</label></legend><select id="bOcc"></select></fieldset>
+     <fieldset><legend><label for="bBud">Budžet: <span id="budOut"></span></label></legend><input id="bBud" type="range" min="2000" max="20000" step="500" value="6000"></fieldset>
+    </div>
+    <fieldset><legend>Šta stavljamo unutra</legend><div class="chips" id="bItems"></div></fieldset>
+    <fieldset><legend>Pakovanje</legend><div class="chips" id="bPack"></div></fieldset>
+    <div class="two">
+     <fieldset><legend><label for="bFor">Kome je poklon</label></legend><input id="bFor" type="text" placeholder="npr. tati za rođendan"></fieldset>
+     <fieldset><legend><label for="bWhen">Kada ti treba</label></legend><input id="bWhen" type="text" placeholder="npr. subota do 12h"></fieldset>
+    </div>
+    <fieldset><legend><label for="bCard">Poruka na kartici (besplatno)</label></legend><textarea id="bCard" placeholder="Srećan rođendan! Sa ljubavlju, Ana"></textarea></fieldset>
+   </form>
+   <aside class="sum" aria-live="polite">
+    <div class="note">Okvirna vrednost poklona</div>
+    <div class="total" id="tot"></div>
+    <div class="meter" id="meter"><i id="bar"></i></div>
+    <div class="note" id="budNote"></div>
+    <ul id="sumList"></ul>
+    <div class="msg" id="msg"></div>
+    <div class="acts"><button class="btn" type="button" id="copy">Kopiraj poruku</button><a class="btn alt" href="#">Instagram</a></div>
+    <p class="ok" id="ok"></p>
+    <p class="note">Ili pozovi / pošalji SMS na 060/000-0000. Cene stavki su okvirne, konačnu ponudu potvrđujemo pri porudžbini.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<style>
+#firme .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+#firme img{border-radius:20px;aspect-ratio:5/4;object-fit:cover;width:100%}
+.list{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.list li{padding-left:30px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:4px;background:var(--sage)}
+.deal{background:var(--field);border-radius:18px;padding:20px 22px;margin-top:8px}
+.deal .big{display:flex;gap:24px;flex-wrap:wrap;margin:10px 0}
+.deal .big b{display:block;font:800 34px Archivo,sans-serif;color:var(--red);line-height:1}
+.deal .big span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){#firme .split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="firme" class="band">
+ <div class="wrap split">
+  <div>
+   <h2>Poslovni pokloni i kolektivi</h2>
+   <p class="lead">Za klijente, partnere i zaposlene pravimo setove po meri vaše firme – od deset do više stotina komada, sa istim kvalitetom pakovanja kao kod pojedinačnog poklona.</p>
+   <ul class="list">
+    <li>Setovi prema budžetu po osobi i broju primalaca</li>
+    <li>Kartice sa logom i ličnom porukom za svakog primaoca</li>
+    <li>Novogodišnji, slavski i jubilarni paketi na vreme</li>
+    <li>Dostava na adresu firme u Somboru, po dogovoru i šire</li>
+   </ul>
+   <div class="deal">
+    <h3>Saradnja sa sindikatima i kolektivima</h3>
+    <p class="note" style="margin:0">Primer: ugovor sa sindikatom jedne firme – uslovi važe samo za članove.</p>
+    <div class="big"><div><b>12 rata</b><span>do 6 meseci, polumesečno</span></div><div><b>−10%</b><span>preko 10.000 RSD, na rate</span></div><div><b>−15%</b><span>preko 10.000 RSD, gotovina</span></div></div>
+    <p style="margin:0">Želite slične uslove za vaš kolektiv? <a href="#kontakt">Javite nam se.</a></p>
+   </div>
+  </div>
+  <img src="img/pen.jpg" alt="Nalivpero na papiru sa rukom pisanom porukom">
+ </div>
+</section>
+
+<style>
+#kako{background:var(--field)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px;counter-reset:s}
+.steps div{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.steps b{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--deep);color:#fff;font:800 18px Archivo,sans-serif;margin-bottom:12px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="kako" class="band">
+ <div class="wrap">
+  <h2>Kako do poklona</h2>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<style>
+#prica .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.duo img{border-radius:18px;aspect-ratio:3/4;object-fit:cover;width:100%}.duo img:last-child{margin-top:40px}
+blockquote{margin:22px 0;padding:0 0 0 18px;border-left:4px solid var(--kraft);font:600 21px/1.35 Archivo,sans-serif}
+@media(max-width:860px){#prica .split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="prica" class="band">
+ <div class="wrap split">
+  <div class="duo"><img src="img/shop.jpg" alt="Police prepune poklona, vina i delikatesa uz praznično drvce"><img src="img/seal.jpg" alt="Kraft poklon kutija sa voštanim pečatom"></div>
+  <div>
+   <h2>Kutijica</h2>
+   <p class="lead">Kutijica je nastao inspiracijom i ljubavlju ka poklonima i aranžiranju – iz iste radionice iz koje stižu buketi i dekoracije somborske cvećare cvećara.</p>
+   <blockquote>Mesto za poklon kada nemaš vremena da lutaš po gradu – i kada želiš nešto neobično.</blockquote>
+   <p>U radnji u Ulici Jasmina, kod glavne pijace, birate među vinima, rakijama, sirevima, čokoladama, sveskama i sitnicama, a mi ih slažemo u kutiju ili korpu i dodajemo cveće, latice ili karticu sa porukom. Uz poklon možete poručiti i buket iz cvećare u komšiluku.</p>
+   
+  </div>
+ </div>
+</section>
+
+<style>
+#galerija{padding-top:0}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal img{flex:0 0 clamp(220px,28vw,340px);aspect-ratio:1;object-fit:cover;border-radius:16px;scroll-snap-align:start}
+.galnav{display:flex;gap:10px;justify-content:flex-end;margin-bottom:14px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section id="galerija" class="band">
+ <div class="wrap">
+  <div class="galnav"><button type="button" id="gp" aria-label="Prethodna fotografija">‹</button><button type="button" id="gn" aria-label="Sledeća fotografija">›</button></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Galerija poklona"></div>
+  <p class="note">Fotografije: Unsplash, ilustrativno.</p>
+ </div>
+</section>
+
+<style>
+#pitanja{background:var(--kfield)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:600;list-style:none}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--kraft)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--mute)}
+.faq{max-width:860px}
+</style>
+<section id="pitanja" class="band">
+ <div class="wrap faq">
+  <h2>Česta pitanja</h2>
+  <div id="faq"></div>
+ </div>
+</section>
+
+<style>
+#kontakt .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.hours{width:100%;border-collapse:collapse;margin:8px 0 18px}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--sage)}
+.place{background:var(--deep);color:#eef1ea;border-radius:22px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.place h3{color:#fff;font-size:26px;margin:0}
+.place p{margin:0;color:#c9d4c0}
+.place .btn{background:#e7eee0;color:#1d2419;border-color:#e7eee0;align-self:flex-start}
+.place .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}.place .row b{color:#fff}
+@media(max-width:860px){#kontakt .split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="kontakt" class="band">
+ <div class="wrap split">
+  <div>
+   <h2>Svratite ili poručite</h2>
+   <p class="lead">Najbrže je preko Instagram poruke ili telefonom. Za veće i poslovne porudžbine javite se nekoliko dana ranije.</p>
+   <table class="hours" aria-label="Radno vreme"><tbody id="hours"></tbody></table>
+   <p class="note">Nedeljom radno vreme proverite na Instagramu – podaci na mrežama se razlikuju.</p>
+  </div>
+  <div class="place">
+   <h3>Kutijica – radionica poklona</h3>
+   <p>Ulica Jasmina, kod glavne pijace · 25101 Sombor</p>
+   <div class="row">
+    <b>Telefon</b><span><a href="tel:+381600000000">060/000-0000</a></span>
+    <b>Instagram</b><span><a href="#">@kutijica (demo)</a></span>
+    <b>Cvećara</b><span>Ulica Jorgovana 12</span>
+   </div>
+   <a class="btn" href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x475cb5001f81dadd:0x567a5341c5fc1bb6">Otvori na Google mapama</a>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#c9d4c0;padding:36px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer b{font:800 22px Archivo,sans-serif;color:#fff}footer a{color:#e7eee0}
+</style>
+<footer>
+ <div class="wrap">
+  <div><b>GIFTић</b><br>Radionica poklona · Sombor</div>
+  <div><a href="#ponuda">Ponuda</a> · <a href="#setovi">Setovi</a> · <a href="#slozi">Složi poklon</a> · <a href="#firme">Za firme</a> · <a href="#kontakt">Kontakt</a></div>
+  <div>Pokloni koji govore umesto tebe.</div>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rsd=n=>n.toLocaleString('sr-RS')+' din';
+
+const cats=[
+ ['basket','Vino, rakija i penušavo','Domaća i strana vina, rakije iz srpskih destilerija'],
+ ['whiskey','Viski, rum i cigare','Za ljubitelje jačeg ukusa i sporog uživanja'],
+ ['cheese','Sirevi i delikatesi','Sirevi, suhomesnato, tartufata, med i namazi'],
+ ['choc2','Čokolade i slatko','Praline, krem namazi, kolači i bombonjere'],
+ ['pen','Notesi i Parker olovke','Elegantni pokloni za posao, maturu i početak'],
+ ['baby','Bebi paketi','Gotovi i po meri složeni paketi za novu bebu']
+];
+$('#cats').innerHTML=cats.map(c=>`<a class="cat" href="#setovi"><img src="img/${c[0]}.jpg" alt="" loading="lazy"><div><h3>${c[1]}</h3><p>${c[2]}</p></div></a>`).join('');
+
+const occs=['Sve','Rođendan','Slava','Praznici','Ljubav','Beba','Matura','Za firme'];
+const sets=[
+ {n:'Mali znak pažnje',img:'kraft',p:1990,o:['Rođendan','Ljubav'],i:['Čokolada ili praline','Koktel sveća','Kartica sa porukom','Kraft kutija']},
+ {n:'Slatko i crveno',img:'chocowine',p:4490,o:['Ljubav','Rođendan'],i:['Crno vino 0,75 l','Praline','Čoko-krem namaz','Latice ruža, drvena kutija']},
+ {n:'Za domaćina',img:'board',p:5990,o:['Slava','Praznici'],i:['Rakija iz domaće destilerije','Sir i suhomesnato','Med ili džem','Pletena korpa']},
+ {n:'Gospodski set',img:'whiskey',p:8900,o:['Za firme','Rođendan'],i:['Viski','Cigara','Parker olovka','Notes u poklon kutiji']},
+ {n:'Dobrodošlica, bebo',img:'baby',p:4900,o:['Beba'],i:['Pamučni bebi set','Igračka','Nega za bebu','Kartica za roditelje']},
+ {n:'Matura',img:'pen',p:3490,o:['Matura'],i:['Kožni notes','Parker olovka','Čokolade','Personalizovana kartica']},
+ {n:'Praznična korpa',img:'winebasket',p:6500,o:['Praznici','Za firme'],i:['Vino ili penušavo','Čokolade i kolači','Koktel sveća','Praznična dekoracija']},
+ {n:'Poklon od metar',img:'pkg',p:0,o:['Slava','Praznici','Za firme','Rođendan'],i:['Svega na volju – ukusno i fino','Sastav po vašoj želji','Pakovanje po dogovoru']}
+];
+let cur='Sve';
+const drawSets=()=>{
+ const l=cur==='Sve'?sets:sets.filter(s=>s.o.includes(cur));
+ $('#setTitle').textContent=cur==='Sve'?'Izdvojeni poklon setovi':'Predlozi: '+cur;
+ $('#sets').innerHTML=l.length?l.map((s,k)=>`<article class="set"><img src="img/${s.img}.jpg" alt="" loading="lazy"><div class="in"><h3>${s.n}</h3><ul>${s.i.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><span class="price">${s.p?'od '+rsd(s.p):'po dogovoru'}</span><button type="button" data-set="${sets.indexOf(s)}">Poruči</button></div></div></article>`).join(''):'<p class="empty">Za ovu priliku slažemo poklon po meri – iskoristi „Složi svoj poklon".</p>';
+};
+$('#occ').innerHTML=occs.map(o=>`<button type="button" aria-pressed="${o===cur}" data-o="${o}">${o}</button>`).join('');
+$('#occ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.o;document.querySelectorAll('#occ button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawSets();$('#setovi').scrollIntoView()});
+drawSets();
+
+const items=[['Crno ili belo vino',1800],['Rakija',2200],['Penušavo vino',2400],['Viski',3900],['Rum',3200],['Sir i suhomesnato',1900],['Tartufata i delikatesi',1200],['Med i džem',700],['Čokolade i praline',900],['Kafa ili čaj',800],['Kožni notes',1200],['Parker olovka',3500],['Koktel sveća',1100],['Cigara',900],['Bebi set',2900],['Buket iz cvećare',1500]];
+const packs=[['Kraft kutija',400],['Drvena kutija',1200],['Pletena korpa',900]];
+$('#bOcc').innerHTML=occs.slice(1).concat('Upoznavanje sa njegovima','Hvala / pažnja').map(o=>`<option>${o}</option>`).join('');
+$('#bItems').innerHTML=items.map((t,i)=>`<label><input type="checkbox" id="it${i}" value="${i}" ${[0,5,8].includes(i)?'checked':''}>${t[0]} <small>${rsd(t[1])}</small></label>`).join('');
+$('#bPack').innerHTML=packs.map((t,i)=>`<label><input type="radio" name="pk" id="pk${i}" value="${i}" ${i===0?'checked':''}>${t[0]} <small>+${rsd(t[1])}</small></label>`).join('');
+
+const calc=()=>{
+ const sel=[...document.querySelectorAll('#bItems input:checked')].map(x=>items[+x.value]);
+ const pk=packs[+(document.querySelector('#bPack input:checked')?.value??0)];
+ const tot=sel.reduce((a,b)=>a+b[1],0)+pk[1];
+ const bud=+$('#bBud').value;
+ $('#budOut').textContent=rsd(bud);
+ $('#tot').textContent=rsd(tot);
+ $('#bar').style.width=Math.min(100,tot/bud*100)+'%';
+ $('#meter').classList.toggle('over',tot>bud);
+ $('#budNote').textContent=tot>bud?`${rsd(tot-bud)} iznad budžeta – izbaci nešto ili povećaj budžet`:`U okviru budžeta, ostaje ${rsd(bud-tot)}`;
+ $('#sumList').innerHTML=sel.map(s=>`<li>${s[0]}</li>`).join('')+`<li>${pk[0]}</li>`;
+ const card=$('#bCard').value.trim(),who=$('#bFor').value.trim(),when=$('#bWhen').value.trim();
+ const lines=['Zdravo, Kutijica! Želim da poručim poklon.','Prilika: '+$('#bOcc').value];
+ if(who)lines.push('Za: '+who);
+ lines.push('Budžet: do '+rsd(bud),'Sadržaj: '+(sel.map(s=>s[0]).join(', ')||'predložite vi'),'Pakovanje: '+pk[0]);
+ if(card)lines.push('Poruka na kartici: „'+card+'"');
+ if(when)lines.push('Potrebno: '+when);
+ lines.push('Okvirna vrednost sa sajta: '+rsd(tot));
+ $('#msg').textContent=lines.join('\n');
+ try{localStorage.setItem('kutijica-b',JSON.stringify({o:$('#bOcc').value,b:bud,i:[...document.querySelectorAll('#bItems input:checked')].map(x=>x.value),p:pk[0],c:card,f:who,w:when}))}catch(e){}
+};
+try{const s=JSON.parse(localStorage.getItem('kutijica-b')||'null');if(s){$('#bOcc').value=s.o;$('#bBud').value=s.b;document.querySelectorAll('#bItems input').forEach(x=>x.checked=s.i.includes(x.value));const k=packs.findIndex(p=>p[0]===s.p);if(k>=0)$('#pk'+k).checked=true;$('#bCard').value=s.c||'';$('#bFor').value=s.f||'';$('#bWhen').value=s.w||''}}catch(e){}
+$('#bf').addEventListener('input',calc);$('#bf').addEventListener('change',calc);$('#bf').addEventListener('submit',e=>e.preventDefault());
+calc();
+
+$('#sets').addEventListener('click',e=>{const b=e.target.closest('button[data-set]');if(!b)return;const s=sets[+b.dataset.set];
+ const o=s.o[0];if([...$('#bOcc').options].some(x=>x.value===o))$('#bOcc').value=o;
+ if(s.p)$('#bBud').value=Math.max(2000,Math.ceil(s.p/500)*500);
+ $('#bCard').value='';$('#bFor').value='Set „'+s.n+'"';calc();$('#slozi').scrollIntoView()});
+
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#ok').textContent='Poruka je kopirana – nalepi je u Instagram poruku ili SMS.'}catch(e){const r=document.createRange();r.selectNodeContents($('#msg'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);$('#ok').textContent='Poruka je označena – kopiraj je ručno.'}});
+
+const steps=[['Izaberi','Gotov set iz ponude ili sastav po meri – u radnji, telefonom ili preko Instagrama.'],['Slažemo','Biramo proizvode, aranžiramo i dodajemo zelenilo, latice ili cvet iz cvećare.'],['Pakujemo','Kraft ili drvena kutija, pletena korpa, mašna i kartica sa tvojom porukom.'],['Preuzmi','Lično u Ulici Jasmina ili dostava po Somboru, prema dogovoru.']];
+$('#steps').innerHTML=steps.map((s,i)=>`<div><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const gal=['hero','basket','cheese','choc','winebasket','seal','chocowine','kraft','board','pkg'];
+$('#gal').innerHTML=gal.map(g=>`<img src="img/${g}.jpg" alt="" loading="lazy">`).join('');
+const step=d=>{const g=$('#gal');g.scrollBy({left:d*g.clientWidth*.8,behavior:'smooth'})};
+$('#gp').addEventListener('click',()=>step(-1));$('#gn').addEventListener('click',()=>step(1));
+$('#gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const faq=[['Da li mogu da poručim poklon za isti dan?','Gotove setove iz radnje možete poneti odmah. Poklon po meri najčešće slažemo za nekoliko sati – pozovite nas da proverimo.'],['Da li dostavljate?','Da, poklon možemo dostaviti direktno osobi kojoj je namenjen, uz dogovor oko termina i adrese.'],['Mogu li da dodam cveće?','Možete – Kutijica radi uz cvećaru cvećara, pa uz poklon ide i buket, box aranžman ili cvetni detalj.'],['Radite li poslovne poklone sa logom?','Da. Za firme pravimo setove po budžetu, sa karticama sa logom i porukom, u većim količinama. Javite se ranije pred praznike.'],['Kako se plaća?','U radnji gotovinom ili karticom; za firme i kolektive po dogovoru, uključujući plaćanje na rate za članove sindikata sa kojima imamo ugovor.']];
+$('#faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+const days=['Ponedeljak','Utorak','Sreda','Četvrtak','Petak','Subota','Nedelja'];
+const t=(new Date().getDay()+6)%7;
+$('#hours').innerHTML=days.map((d,i)=>`<tr class="${i===t?'today':''}"><td>${d}${i===t?' (danas)':''}</td><td>${i<6?'09:00 – 21:00':'proverite na Instagramu'}</td></tr>`).join('');
+}
+</script>
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div></body>
+</html>

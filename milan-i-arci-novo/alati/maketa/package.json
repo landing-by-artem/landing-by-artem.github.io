@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "scripts": { "build": "esbuild maketa.js --bundle --minify --format=iife --global-name=Maketa --outfile=../../radovi/hlad/zajedno/maketa.js" }, "devDependencies": { "esbuild": "^0.25.0", "three": "0.188.0" } }

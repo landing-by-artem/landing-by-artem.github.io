@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cvećara Bršljan Sombor</title>
+<meta name="claude:search" content="Sajt cvećare iz Sombora sa ponudom buketa, box cveća, sobnih biljaka i dekoracije za venčanja. Posetilac bira bukete po prilici, slaže svoj buket uz živi crtež i cenu, puni korpu i šalje porudžbinu porukom. Tamnozeleni izgled bršljana sa roze laticama i velikim fotografijama cveća. Florist website, flower shop, online cvećara.">
+<link rel="stylesheet" href="../../fonts/s/instrument-serif.css"><link rel="stylesheet" href="../../fonts/s/figtree.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#1b2620,#edf2ec);--soft:light-dark(#55625a,#a9b8ad);--ivy:light-dark(#23402f,#16291e);--ivy2:light-dark(#2f5340,#1f3a2b);--leaf:#9dbb9a;--petal:light-dark(#f3d9d4,#2b1d20);--rose:light-dark(#b83a55,#e9809a);--line:light-dark(#e3e7e2,#25352b);--card:light-dark(#ffffff,#15231b);--on:#f4f1ec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,4.6vw,52px)}h3{font-size:28px}
+p{margin:0 0 1em}img{max-width:100%;display:block}a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;background:none;color:inherit;font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+input,select,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-height:46px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.note{font-size:13.5px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="background:#b83a55;color:#fff;text-align:center;font:600 14px/1.4 Figtree,sans-serif;padding:8px 16px">Demo sajt za izmišljenu firmu. Imena, adrese i brojevi su izmišljeni; svaka sličnost je slučajna.</div>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:68px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 30px/1 "Instrument Serif",Georgia,serif}
+.logo svg{width:30px;height:30px}
+header nav{display:flex;gap:22px;margin-left:auto;font-weight:500}
+header nav a{text-decoration:none;padding:8px 0}
+header nav a:hover{color:var(--rose)}
+.cartbtn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ivy);color:var(--on);font:600 15px Figtree,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.cartbtn b{background:var(--rose);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+@media(max-width:860px){header nav{display:none}.cartbtn{margin-left:auto}}
+</style>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Bršljan, početak">
+   <svg viewBox="-14 -14 28 28" aria-hidden="true"><path d="M0-12 5-5 12-6 8 2 10 10 0 6-10 10-8 2-12-6-5-5Z" fill="#4f7a5a" stroke="#4f7a5a" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 6V-9M0 1 6-3M0 1-6-3" stroke="#dfe9dc" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+   Bršljan
+  </a>
+  <nav aria-label="Glavni meni">
+   <a href="#ponuda">Ponuda</a><a href="#buket">Složi buket</a><a href="#vencanja">Venčanja</a><a href="#onama">O nama</a><a href="#kontakt">Kontakt</a>
+  </nav>
+  <button class="cartbtn" id="openCart" aria-label="Otvori korpu">Korpa <b id="cartCount">0</b></button>
+ </div>
+</header>
+
+<style>
+#top{background:var(--ivy);color:var(--on)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,88px);line-height:.98;margin-bottom:22px}
+.hero .lead{font-size:18.5px;max-width:34em;color:#d9e3d8}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 36px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid #ffffff2e;padding-top:22px}
+.facts strong{display:block;font:400 34px/1.05 "Instrument Serif",Georgia,serif}
+.facts span{font-size:14.5px;color:#c4d3c3}
+.arch{position:relative;aspect-ratio:400/520;max-width:480px;width:100%;justify-self:center}
+.arch img{position:absolute;inset:4% 5% 0 5%;width:90%;height:96%;object-fit:cover;border-radius:999px 999px 18px 18px}
+.arch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.vine{fill:none;stroke:var(--leaf);stroke-width:3;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:grow 2.6s .3s ease-out forwards}
+.lf{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s ease-out forwards}
+@keyframes grow{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.arch{max-width:380px;order:-1}.facts strong{font-size:28px}}
+</style>
+<section id="top" class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Cveće za sve prilike, vezano rukom u srcu Sombora</h1>
+   <p class="lead">Buketi od svežeg cveća, box aranžmani, sobne biljke, pokloni i dekoracija za venčanja. Svratite u Jorgovana 12 ili poručite dostavu na adresu.</p>
+   <div class="ctas">
+    <a class="btn fill" href="#ponuda">Pogledaj ponudu</a>
+    <a class="btn" href="tel:+381600000000">Pozovi 060 000 0000</a>
+   </div>
+   <div class="facts">
+        <div><strong id="openNow">Radno vreme</strong><span id="openSub">pon–sub 8–20, ned 8–14</span></div>
+    <div><strong>Od 2020.</strong><span>na istoj adresi u centru</span></div>
+   </div>
+  </div>
+  <div class="arch">
+   <img src="img/hero.jpg" alt="Buket ruža boje breskve u beloj vazi" width="1000" height="1300">
+   <svg viewBox="0 0 400 520" aria-hidden="true">
+    <path class="vine" d="M14 515C4 450 22 390 10 320 2 270 8 230 12 200 18 120 70 50 150 26 210 8 280 14 330 50 360 72 382 100 392 140"/>
+    <g id="leaves"></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ivy);border-color:var(--ivy);color:var(--on)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.head p{max-width:36em;color:var(--soft);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px}
+.prod{display:flex;flex-direction:column}
+.prod img{aspect-ratio:4/5;object-fit:cover;border-radius:14px;width:100%;background:var(--petal)}
+.prod h3{font-size:27px;margin:14px 0 4px}
+.prod p{color:var(--soft);font-size:15px;margin-bottom:12px;flex:1}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.price{font-weight:700;font-size:18px;margin-right:auto}
+.sizes{display:flex;gap:6px}
+.sizes button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.sizes button[aria-pressed=true]{border-color:var(--rose);color:var(--rose)}
+.add{margin-top:12px;width:100%}
+</style>
+<section id="ponuda" class="band">
+ <div class="wrap">
+  <div class="head">
+   <h2>Ponuda za svaku priliku</h2>
+   <p>Svaki buket se vezuje na dan porudžbine od cveća koje je tog jutra u radnji. Boje i vrste se mogu blago razlikovati od fotografije.</p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter po prilici"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" style="margin-top:26px">Cene su okvirne i služe za prikaz; tačnu cenu potvrđuje cvećara pri potvrdi porudžbine.</p>
+ </div>
+</section>
+
+<style>
+#buket{background:var(--petal)}
+.builder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:30px}
+.stage{background:var(--card);border-radius:24px;padding:20px;position:sticky;top:90px}
+.stage svg{width:100%;height:auto;display:block}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.total strong{font:400 40px/1 "Instrument Serif",Georgia,serif}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font-weight:700;font-size:17px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.opt span{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--card);cursor:pointer;font-weight:500}
+.opt input:checked+span{border-color:var(--rose);box-shadow:inset 0 0 0 1.5px var(--rose)}
+.opt input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.opt small{color:var(--soft);font-size:13.5px}
+.sw{display:flex}.sw i{width:16px;height:16px;border-radius:50%;margin-left:-4px;border:2px solid var(--card)}
+@media(max-width:820px){.builder{grid-template-columns:minmax(0,1fr)}.stage{position:static}}
+</style>
+<section id="buket" class="band">
+ <div class="wrap">
+  <div class="head">
+   <h2>Složi svoj buket</h2>
+   <p>Izaberite veličinu, boje i omot, a floristkinja bira najlepše cveće dana u toj paleti. Crtež i cena se menjaju dok birate.</p>
+  </div>
+  <div class="builder">
+   <div class="stage">
+    <svg id="bq" viewBox="0 0 300 330" role="img" aria-label="Crtež buketa prema izboru"></svg>
+    <div class="total"><span id="bqSum">Srednji buket</span><strong id="bqPrice"></strong></div>
+    <button class="btn fill add" id="bqAdd">Dodaj buket u korpu</button>
+   </div>
+   <form id="bqForm" onsubmit="return false">
+    <fieldset><legend>Veličina</legend><div class="opts" id="oSize"></div></fieldset>
+    <fieldset><legend>Paleta boja</legend><div class="opts" id="oPal"></div></fieldset>
+    <fieldset><legend>Omot</legend><div class="opts" id="oWrap"></div></fieldset>
+    <fieldset><legend>Dodaci</legend><div class="opts" id="oExtra"></div></fieldset>
+    <label for="bqMsg">Poruka na čestitki (besplatno)
+     <textarea id="bqMsg" rows="3" maxlength="200" placeholder="Srećan rođendan, mama! Volimo te."></textarea>
+    </label>
+   </form>
+  </div>
+ </div>
+</section>
+
+<style>
+#vencanja{background:var(--ivy);color:var(--on)}
+.wed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.wed .big{border-radius:999px 999px 18px 18px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.wed p{color:#d4dfd3}
+.svc{list-style:none;padding:0;margin:22px 0 30px;display:grid;gap:0}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff26}
+.svc b{font-weight:600}.svc span{color:#b9cbb8;font-size:15px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.trio img{aspect-ratio:1;object-fit:cover;border-radius:12px;width:100%}
+.wform{background:#ffffff10;border:1px solid #ffffff22;border-radius:18px;padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wform h3{grid-column:1/-1;font-size:30px}
+.wform .full{grid-column:1/-1}
+.wform input,.wform select,.wform textarea{background:#0000002a;color:var(--on);border-color:#ffffff33}
+.wform select option{color:#1b2620}
+@media(max-width:820px){.wed{grid-template-columns:minmax(0,1fr)}.wform{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="vencanja" class="band">
+ <div class="wrap wed">
+  <div>
+   <img class="big" src="img/mlada.jpg" alt="Mlada drži bidermajer od ruža i sezonskog cveća" loading="lazy" width="800" height="1000">
+   <div class="trio">
+    <img src="img/mlada2.jpg" alt="Bidermajer od roze i belih ruža" loading="lazy">
+    <img src="img/sto.jpg" alt="Cvetna dekoracija na svadbenom stolu" loading="lazy">
+    <img src="img/sala.jpg" alt="Dugačak sto za svadbu ukrašen cvećem" loading="lazy">
+   </div>
+  </div>
+  <div>
+   <h2>Venčanja i dekoracija</h2>
+   <p style="margin-top:18px">Od bidermajera do ukrašene sale: sve cveće za vaš dan dogovaramo na jednom mestu, u boji venčanja i u okviru budžeta koji odredite.</p>
+   <ul class="svc">
+    <li><b>Bidermajer za mladu</b><span>po vašoj ideji</span></li>
+    <li><b>Cvet za rever i buketići za kumove</b><span>usklađeno sa bidermajerom</span></li>
+    <li><b>Dekoracija sale i stolova</b><span>centralni aranžmani, mladenački sto</span></li>
+    <li><b>Ukrašavanje automobila</b><span>sveže cveće i trake</span></li>
+    <li><b>Cvetne krune i narukvice</b><span>za mladu i deveruše</span></li>
+   </ul>
+   <form class="wform" id="wForm" novalidate>
+    <h3>Pošaljite upit za venčanje</h3>
+    <label for="wDate">Datum venčanja<input type="date" id="wDate"></label>
+    <label for="wGuests">Broj gostiju<input type="number" id="wGuests" min="1" inputmode="numeric" placeholder="150"></label>
+    <label for="wPlace" class="full">Mesto proslave<input id="wPlace" placeholder="Sala, restoran ili salaš"></label>
+    <label for="wStyle">Stil<select id="wStyle"><option>Romantičan, pastelni</option><option>Klasičan, beli i zeleni</option><option>Raskošan, jake boje</option><option>Prirodan, poljsko cveće</option><option>Još ne znamo</option></select></label>
+    <label for="wName">Vaše ime<input id="wName" autocomplete="name"></label>
+    <label for="wMsg" class="full">Šta vam je potrebno<textarea id="wMsg" rows="3" placeholder="Bidermajer, 4 buketića za kumove, 15 stolova..."></textarea></label>
+    <div class="full" style="display:flex;flex-wrap:wrap;gap:10px">
+     <button class="btn fill" type="button" data-send="wa">Pošalji preko WhatsApp-a</button>
+     <button class="btn" type="button" data-send="copy">Kopiraj upit</button>
+    </div>
+    <p class="note full" id="wNote" style="color:#c4d3c3;margin:0" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;border-top:2px solid var(--ivy);padding-top:16px}
+.steps li::before{content:counter(s);font:400 52px/1 "Instrument Serif",Georgia,serif;color:var(--rose);display:block;margin-bottom:8px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:15.5px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="kako">
+ <div class="wrap">
+  <h2>Kako se poručuje</h2>
+  <ol class="steps" style="padding:0">
+   <li><b>Izaberite</b><span>buket iz ponude ili složite svoj, sa dodacima i porukom za čestitku.</span></li>
+   <li><b>Pošaljite porudžbinu</b><span>iz korpe, porukom na WhatsApp ili Viber. Sve podatke popunjava sajt.</span></li>
+   <li><b>Sačekajte potvrdu</b><span>cvećara proverava cveće i termin i javlja vam tačnu cenu.</span></li>
+   <li><b>Preuzmite ili primite</b><span>u radnji u Jorgovana 12 ili dostavom na adresu po Somboru.</span></li>
+  </ol>
+ </div>
+</section>
+
+<style>
+#onama{padding-top:0}
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pics{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:end}
+.pics img{border-radius:16px;object-fit:cover;width:100%}
+.pics img:first-child{aspect-ratio:4/3.4}.pics img:last-child{aspect-ratio:3/4}
+.about p{font-size:17px}
+.about blockquote{margin:24px 0 0;padding-left:18px;border-left:3px solid var(--rose);font:italic 400 26px/1.2 "Instrument Serif",Georgia,serif}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="onama">
+ <div class="wrap about">
+  <div class="pics">
+   <img src="img/florista.jpg" alt="Floristkinja slaže buket od hortenzija i ruža" loading="lazy">
+   <img src="img/radnja.jpg" alt="Narcisi u vazi u izlogu cvećare" loading="lazy">
+  </div>
+  <div>
+   <h2>Ime nosimo po bršljanu</h2>
+   <p style="margin-top:18px">Hedera je latinski naziv za bršljan, biljku koja raste uporno, ostaje zelena i zimi i drži se onoga za šta se uhvati. Bršljan je, od 2020. godine, mala cvećara u Ulici Jorgovana 12 u Somboru.</p>
+   <p>Kod nas se kupuje rezano i saksijsko cveće, slažu se buketi i box aranžmani za svaki povod, biraju pokloni i dogovara dekoracija za venčanja. Svaki buket se vezuje ručno, po meri prilike i osobe kojoj je namenjen.</p>
+   <blockquote>Create moments with Bršljan</blockquote>
+  </div>
+ </div>
+</section>
+
+<style>
+#utisci{background:var(--petal)}
+.rev{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px)}
+.score strong{font:400 96px/1 "Instrument Serif",Georgia,serif;display:block}
+.bars{display:grid;gap:8px;margin-top:18px}
+.bars div{display:grid;grid-template-columns:28px minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:14.5px}
+.bars i{height:10px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;display:block}
+.bars i b{display:block;height:100%;background:var(--rose);border-radius:9px}
+.quotes{display:grid;gap:18px}
+.quotes figure{margin:0;background:var(--card);border-radius:18px;padding:22px 24px}
+.quotes blockquote{margin:0 0 10px;font:400 24px/1.25 "Instrument Serif",Georgia,serif}
+.quotes figcaption{font-size:14.5px;color:var(--soft)}
+@media(max-width:820px){.rev{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;font-size:18px}
+.faq summary::after{content:"+";font:400 30px/0.8 "Instrument Serif",Georgia,serif;color:var(--rose)}
+.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{color:var(--soft);max-width:44em}
+</style>
+<section class="band" id="pitanja">
+ <div class="wrap faq">
+  <h2 style="margin-bottom:20px">Česta pitanja</h2>
+  <details><summary>Da li dostavljate cveće na adresu?</summary><p>Da, dostavljamo po Somboru. Za okolna mesta i tačan termin dostave dogovorite se sa nama pri porudžbini, a cenu dostave potvrđujemo zajedno sa porudžbinom.</p></details>
+  <details><summary>Može li buket isti dan?</summary><p>Najčešće može. Pozovite nas ili pošaljite porudžbinu iz korpe što ranije u toku dana, pa ćemo vam odmah javiti šta stižemo da složimo.</p></details>
+  <details><summary>Da li radite nedeljom?</summary><p>Radimo. Nedeljom je radnja otvorena od 8 do 14 časova, a ostalim danima od 8 do 20.</p></details>
+  <details><summary>Mogu li da poručim za nekog u drugom delu grada i da ostanem anoniman?</summary><p>Možete. U porudžbini navedite ime i adresu primaoca, a na čestitki potpis kakav želite ili nikakav.</p></details>
+  <details><summary>Kako da rezano cveće duže traje?</summary><p>Podrežite stabljike koso za oko 2 cm, uklonite listove koji bi stajali u vodi i menjajte vodu na dan-dva. Vazu držite dalje od radijatora, direktnog sunca i činije sa voćem.</p></details>
+ </div>
+</section>
+
+<style>
+#kontakt{background:var(--ivy);color:var(--on)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.contact h2{margin-bottom:24px}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 22px;margin:0 0 28px;font-size:17px}
+.contact dt{color:#b9cbb8}.contact dd{margin:0}
+.hours{width:100%;border-collapse:collapse;font-size:17px}
+.hours td{padding:12px 0;border-bottom:1px solid #ffffff22}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:#fff;font-weight:700}
+.hours tr.today td:first-child::after{content:" (danas)";font-weight:500;color:var(--leaf)}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="kontakt">
+ <div class="wrap contact">
+  <div>
+   <h2>Svratite ili pozovite</h2>
+   <dl>
+    <dt>Adresa</dt><dd>Jorgovana 12, 25101 Sombor</dd>
+    <dt>Telefon</dt><dd><a href="tel:+381600000000">060 000 0000</a></dd>
+    <dt>Instagram</dt><dd><a href="#">@cvecara_brsljan (demo)</a></dd>
+    <dt>Facebook</dt><dd><a href="#">cvecara.brsljan (demo)</a></dd>
+   </dl>
+   <div class="links">
+    <a class="btn fill" href="https://www.google.com/maps/dir/?api=1&destination=Sombor">Otvori put u Google mapama</a>
+    <a class="btn" href="https://wa.me/381600000000">WhatsApp</a>
+   </div>
+  </div>
+  <div>
+   <h3 style="font-size:32px;margin-bottom:10px">Radno vreme</h3>
+   <table class="hours"><tbody id="hours"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{background:light-dark(#1a3123,#0a130e);color:#c4d3c3;font-size:14px;padding:32px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+footer p{margin:0;max-width:60ch}
+</style>
+<footer>
+ <div class="wrap">
+  <p><strong style="color:#fff">Demo sajt: Cvećara Bršljan, izmišljena firma</strong><br>Jorgovana 12, 25101 Sombor</p>
+  <p>Fotografije: Unsplash (Sweta Yadav, Sidney Pearce, Ilona K., Arjun Lama, Baibhav Kumar, Viacheslav Volodin, Slava, Timo C. Dinger, vadim kaipov, Ceyda Çiftci, freddie marriage, Thomas AE, Tom The Photographer, Stefan Maass, Photos by Lanty, Oxana Melis, mdreza jalali).</p>
+ </div>
+</footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:#0008;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-12px 0 40px #0003}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:34px}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.dbody{overflow-y:auto;padding:18px 20px;flex:1}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item img,.item .ph{width:64px;height:76px;object-fit:cover;border-radius:10px;background:var(--petal)}
+.item b{display:block;line-height:1.3}.item small{color:var(--soft);display:block}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.empty{text-align:center;padding:40px 10px;color:var(--soft)}
+.ofields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.ofields .full{grid-column:1/-1}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ivy);color:var(--on)}
+.dfoot{border-top:1px solid var(--line);padding:16px 20px;display:grid;gap:10px}
+.dsum{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.dbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.err{color:var(--rose);font-weight:600;font-size:14.5px;margin:0}
+</style>
+<div id="cartRoot">
+ <div class="scrim" id="scrim"></div>
+ <aside class="drawer" id="drawer" aria-label="Korpa" aria-hidden="true">
+  <div class="dhead"><h2>Vaša korpa</h2><button class="x" id="closeCart" aria-label="Zatvori korpu">×</button></div>
+  <div class="dbody">
+   <div id="items"></div>
+   <div id="orderBox">
+    <div class="seg" role="group" aria-label="Način preuzimanja" style="margin-top:20px">
+     <button type="button" id="mDel" aria-pressed="true">Dostava</button>
+     <button type="button" id="mPick" aria-pressed="false">Preuzimam u radnji</button>
+    </div>
+    <div class="ofields">
+     <label for="oName">Vaše ime<input id="oName" autocomplete="name"></label>
+     <label for="oPhone">Telefon<input id="oPhone" type="tel" autocomplete="tel" placeholder="06x xxx xxxx"></label>
+     <label for="oTo" class="full addr">Ime primaoca<input id="oTo" placeholder="Ako je cveće za nekog drugog"></label>
+     <label for="oAddr" class="full addr">Adresa dostave<input id="oAddr" placeholder="Ulica i broj, Sombor"></label>
+     <label for="oDate">Datum<input id="oDate" type="date"></label>
+     <label for="oTime">Okvirno vreme<select id="oTime"><option>8–11 h</option><option>11–14 h</option><option>14–17 h</option><option>17–20 h</option></select></label>
+     <label for="oNote" class="full">Napomena<textarea id="oNote" rows="2" placeholder="Pozvati primaoca pre dolaska, ulaz iz dvorišta..."></textarea></label>
+    </div>
+   </div>
+  </div>
+  <div class="dfoot">
+   <div class="dsum"><span>Ukupno (okvirno)</span><span id="dTotal">0 din</span></div>
+   <p class="err" id="oErr" aria-live="polite"></p>
+   <div class="dbtns">
+    <button class="btn fill" data-send="wa">Pošalji na WhatsApp</button>
+    <button class="btn" data-send="viber">Pošalji na Viber</button>
+   </div>
+   <button class="btn" data-send="copy">Kopiraj porudžbinu</button>
+   <p class="note" style="margin:0">Poruka ide na broj 060 000 0000. Cvećara potvrđuje porudžbinu, cenu i termin. Dostava se naplaćuje po dogovoru.</p>
+  </div>
+ </aside>
+</div>
+
+<script>
+{
+const PHONE='381600000000';
+const fmt=n=>n.toLocaleString('sr-RS')+' din';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* hero vine leaves */
+const LEAF='M0-12 5-5 12-6 8 2 10 10 0 6-10 10-8 2-12-6-5-5Z';
+const pts=[[12,478,-20,1],[6,402,30,.9],[14,336,-35,1.1],[4,262,25,.8],[22,168,-50,1],[52,104,-60,1.2],[104,52,-80,.9],[168,22,-95,1.1],[236,14,-110,.85],[298,32,-130,1.05],[352,74,-150,.9],[388,128,-165,1]];
+document.getElementById('leaves').innerHTML=pts.map(([x,y,r,s],i)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s*1.25})"><path class="lf" style="animation-delay:${.5+i*.18}s" d="${LEAF}" fill="${i%3?'#7fa27c':'#b8d0b4'}" stroke="${i%3?'#7fa27c':'#b8d0b4'}" stroke-width="2.4" stroke-linejoin="round"/></g>`).join('');
+
+/* hours + open now */
+const HRS=[['Ponedeljak',8,20],['Utorak',8,20],['Sreda',8,20],['Četvrtak',8,20],['Petak',8,20],['Subota',8,20],['Nedelja',8,14]];
+const now=new Date(),di=(now.getDay()+6)%7,h=now.getHours()+now.getMinutes()/60;
+document.getElementById('hours').innerHTML=HRS.map((d,i)=>`<tr class="${i===di?'today':''}"><td>${d[0]}</td><td>${d[1]}–${d[2]} h</td></tr>`).join('');
+const t=HRS[di];
+const on=document.getElementById('openNow'),os=document.getElementById('openSub');
+if(h>=t[1]&&h<t[2]){on.textContent='Otvoreno';os.textContent=`danas radimo do ${t[2]} h`}
+else{const nx=h<t[1]?t:HRS[(di+1)%7];on.textContent='Zatvoreno';os.textContent=`otvaramo ${h<t[1]?'danas':'sutra'} u ${nx[1]} h`}
+
+/* products */
+const P=[
+ {id:'klasik',n:'Crvene ruže Klasik',d:'Crvene ruže sa eukaliptusom, vezane u svileni papir. Bezvremenski znak ljubavi.',img:'crvene-ruze',o:['ljubav'],s:[['S · 9 ruža',3200],['M · 15 ruža',4900],['L · 25 ruža',7900]]},
+ {id:'neznost',n:'Roze ruže Nežnost',d:'Puder roze ruže u mekom omotu, za godišnjice, rođendane i izvinjenja.',img:'roze-ruze',o:['ljubav','rodjendan'],s:[['S',3400],['M',5200],['L',7800]]},
+ {id:'box',n:'Box cveća u kutiji',d:'Ruže, karanfili i sezonsko cveće u okrugloj kutiji. Stoji samo, bez vaze.',img:'pastel',o:['ljubav','rodjendan','poklon'],s:[['S',4900],['M',6900],['L',9500]]},
+ {id:'kraft',n:'Lale u kraft papiru',d:'Sveže lale vezane u prirodni papir i rafiju. Vesele, jednostavne i lepe.',img:'kraft',o:['rodjendan'],s:[['S · 9 lala',2400],['M · 15 lala',3500],['L · 25 lala',5200]]},
+ {id:'bele',n:'Bele lale u roze omotu',d:'Snežnobele lale sa trakom, za rođenje bebe, diplomu ili samo zato.',img:'nezni',o:['rodjendan','poklon'],s:[['S',2600],['M',3800],['L',5400]]},
+ {id:'vaza',n:'Šarene lale u vazi',d:'Raznobojne lale u staklenoj vazi, spremne da odmah stanu na sto.',img:'lale',o:['dom'],s:[['M',4200]]},
+ {id:'peach',n:'Ruže boje breskve',d:'Ruže breskvaste boje u keramičkoj vazi koja ostaje kao poklon.',img:'hero',o:['dom','poklon'],s:[['M',5800]]},
+ {id:'biljka',n:'Sobna biljka u saksiji',d:'Zelena biljka u keramičkoj saksiji, sa uputstvom za negu. Za stan i kancelariju.',img:'biljka',o:['dom','poklon'],s:[['Mala',1900],['Velika',3900]]},
+ {id:'sukulenti',n:'Duo sukulenata',d:'Dva sukulenta u betonskim saksijama. Gotovo bez održavanja.',img:'saksije',o:['dom','poklon'],s:[['Komplet',1600]]},
+ {id:'paket',n:'Poklon paket',d:'Mali buket i upakovan poklon po izboru: čokolade, sveća ili plišani meda.',img:'box',o:['poklon','rodjendan'],s:[['M',4300]]}
+];
+const OCC=[['sve','Sve'],['ljubav','Ljubav'],['rodjendan','Rođendan'],['dom','Za dom'],['poklon','Poklon']];
+let occ='sve';const sel={};P.forEach(p=>sel[p.id]=Math.min(1,p.s.length-1));
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+const renderChips=()=>chips.innerHTML=OCC.map(([k,l])=>`<button class="chip" data-o="${k}" aria-pressed="${occ===k}">${l}</button>`).join('');
+const renderGrid=()=>grid.innerHTML=P.filter(p=>occ==='sve'||p.o.includes(occ)).map(p=>{const [lab,pr]=p.s[sel[p.id]];return `<article class="prod">
+ <img src="img/${p.img}.jpg" alt="${esc(p.n)}" loading="lazy" width="700" height="875">
+ <h3>${p.n}</h3><p>${p.d}</p>
+ <div class="prow"><span class="price">${fmt(pr)}</span>
+ ${p.s.length>1?`<div class="sizes" role="group" aria-label="Veličina">${p.s.map((s,i)=>`<button data-p="${p.id}" data-i="${i}" aria-pressed="${i===sel[p.id]}" title="${esc(s[0])}">${esc(s[0].split(' ')[0])}</button>`).join('')}</div>`:`<span class="note">${esc(lab)}</span>`}</div>
+ <button class="btn fill add" data-add="${p.id}">Dodaj u korpu</button></article>`}).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;occ=b.dataset.o;renderChips();renderGrid()});
+grid.addEventListener('click',e=>{const s=e.target.closest('[data-i]');if(s){sel[s.dataset.p]=+s.dataset.i;renderGrid();grid.querySelector(`[data-p="${s.dataset.p}"][data-i="${s.dataset.i}"]`)?.focus();return}
+ const a=e.target.closest('[data-add]');if(a){const p=P.find(x=>x.id===a.dataset.add),[lab,pr]=p.s[sel[p.id]];addItem({k:p.id+'|'+lab,n:p.n,opt:lab,price:pr,img:p.img});a.textContent='Dodato u korpu';setTimeout(()=>a.textContent='Dodaj u korpu',1400)}});
+renderChips();renderGrid();
+
+/* builder */
+const SIZES=[['s','Mali','7 cvetova',2500,7],['m','Srednji','11 cvetova',4000,11],['l','Veliki','17 cvetova',6000,17]];
+const PALS=[['roze','Roze i bela',['#f2b8c6','#fbe9ee','#e68aa3','#ffffff']],['crvena','Crvena strast',['#b3192f','#d7334a','#8e1024','#f06b7d']],['pastel','Pastelni miks',['#f7c8b4','#d9c8f0','#fbe2a8','#c8e3d2']],['bela','Belo i zeleno',['#ffffff','#f1f4ec','#dfe8d6','#fbfbf6']],['sareno','Šareno i veselo',['#f6a623','#e2445c','#7c5cd6','#f9d649']]];
+const WRAPS=[['kraft','Kraft papir',0,'#c9a77c'],['svila','Svileni papir',300,'#f4e3e6'],['box','Okrugla kutija',1500,'#23402f']];
+const EXTRA=[['cok','Čokolada',450],['meda','Plišani meda',1200],['vaza','Staklena vaza',900]];
+const radio=(name,arr,f,chk)=>arr.map((a,i)=>`<label class="opt"><input type="radio" name="${name}" value="${a[0]}" ${i===chk?'checked':''}><span>${f(a)}</span></label>`).join('');
+document.getElementById('oSize').innerHTML=radio('sz',SIZES,a=>`${a[1]} <small>${a[2]} · ${fmt(a[3])}</small>`,1);
+document.getElementById('oPal').innerHTML=radio('pal',PALS,a=>`<span class="sw">${a[2].map(c=>`<i style="background:${c}"></i>`).join('')}</span>${a[1]}`,0);
+document.getElementById('oWrap').innerHTML=radio('wr',WRAPS,a=>`${a[1]} <small>${a[2]?'+ '+fmt(a[2]):'uključeno'}</small>`,1);
+document.getElementById('oExtra').innerHTML=EXTRA.map(a=>`<label class="opt"><input type="checkbox" name="ex" value="${a[0]}"><span>${a[1]} <small>+ ${fmt(a[2])}</small></span></label>`).join('');
+const form=document.getElementById('bqForm'),svg=document.getElementById('bq');
+const spots=n=>{const r=[];for(let i=0;i<n;i++){const a=i*2.399,d=Math.sqrt(i/n);r.push([150+Math.cos(a)*d*78,128+Math.sin(a)*d*58])}return r};
+function bq(){
+ const f=new FormData(form),sz=SIZES.find(s=>s[0]===f.get('sz')),pl=PALS.find(p=>p[0]===f.get('pal')),wr=WRAPS.find(w=>w[0]===f.get('wr')),ex=EXTRA.filter(e=>f.getAll('ex').includes(e[0]));
+ const price=sz[3]+wr[2]+ex.reduce((a,e)=>a+e[2],0);
+ const sp=spots(sz[4]),sc=sz[0]==='s'?.85:sz[0]==='m'?1:1.12;
+ let leaves='';for(let i=0;i<9;i++){const a=-2.6+i*.65;leaves+=`<ellipse cx="${150+Math.cos(a)*92*sc}" cy="${140+Math.sin(a)*70*sc}" rx="26" ry="11" transform="rotate(${a*57.3} ${150+Math.cos(a)*92*sc} ${140+Math.sin(a)*70*sc})" fill="${i%2?'#4f7a5a':'#6f9a73'}"/>`}
+ const fl=sp.map(([x,y],i)=>{const c=pl[2][i%4],r=(19+(i*7)%7)*sc;x=150+(x-150)*sc;y=128+(y-128)*sc;return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#00000018"/><circle cx="${x-r*.15}" cy="${y-r*.15}" r="${r*.55}" fill="#ffffff30"/><circle cx="${x}" cy="${y}" r="${r*.32}" fill="#00000020"/></g>`}).join('');
+ const wrap=wr[0]==='box'?`<rect x="70" y="165" width="160" height="120" rx="10" fill="${wr[3]}"/><ellipse cx="150" cy="165" rx="80" ry="14" fill="#2f5340"/><rect x="70" y="205" width="160" height="12" fill="#f3d9d4"/>`
+  :`<path d="M60 160 150 320 240 160Z" fill="${wr[3]}"/><path d="M60 160 150 320 128 170Z" fill="#00000014"/><path d="M118 262h64l-6 14h-52Z" fill="#b83a55"/>`;
+ const stems=wr[0]==='box'?'':'<path d="M140 300 146 322M150 300v24M160 300 154 322" stroke="#4f7a5a" stroke-width="4"/>';
+ const back=wr[0]==='box'?'':`<path d="M48 150 150 120 252 150 240 172 150 150 60 172Z" fill="${wr[3]}" opacity=".75"/>`;
+ svg.innerHTML=`<ellipse cx="150" cy="322" rx="90" ry="7" fill="#00000014"/>${back}${stems}${leaves}${fl}${wrap}${ex.some(e=>e[0]==='meda')?'<g transform="translate(232 250)"><circle r="22" fill="#b07a4a"/><circle cx="-14" cy="-18" r="8" fill="#b07a4a"/><circle cx="14" cy="-18" r="8" fill="#b07a4a"/><circle cy="-30" r="16" fill="#c08a58"/><circle cx="-5" cy="-32" r="2" fill="#222"/><circle cx="5" cy="-32" r="2" fill="#222"/><ellipse cy="-25" rx="5" ry="4" fill="#e9c9a8"/></g>':''}${ex.some(e=>e[0]==='cok')?'<rect x="28" y="262" width="54" height="34" rx="4" fill="#5a2e1f"/><rect x="28" y="274" width="54" height="10" fill="#b83a55"/>':''}`;
+ document.getElementById('bqPrice').textContent=fmt(price);
+ document.getElementById('bqSum').textContent=`${sz[1]} buket, ${pl[1].toLowerCase()}`;
+ return {sz,pl,wr,ex,price};
+}
+form.addEventListener('change',bq);bq();
+document.getElementById('bqAdd').addEventListener('click',e=>{const b=bq(),msg=document.getElementById('bqMsg').value.trim();
+ const opt=[b.pl[1],b.wr[1],...b.ex.map(x=>x[1])].join(', ')+(msg?`; čestitka: „${msg}“`:'');
+ addItem({k:'custom|'+Date.now(),n:`Moj buket, ${b.sz[1].toLowerCase()}`,opt,price:b.price,img:''});e.target.textContent='Dodato u korpu';setTimeout(()=>e.target.textContent='Dodaj buket u korpu',1400)});
+
+/* cart */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('brsljan-cart')||'[]')}catch(_){}
+let mode='dostava';
+const save=()=>{try{localStorage.setItem('brsljan-cart',JSON.stringify(cart))}catch(_){}};
+function addItem(it){const f=cart.find(c=>c.k===it.k);f?f.q++:cart.push({...it,q:1});save();renderCart();const c=document.getElementById('cartCount');c.animate?.([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:300})}
+function renderCart(){
+ const n=cart.reduce((a,c)=>a+c.q,0),tot=cart.reduce((a,c)=>a+c.q*c.price,0);
+ document.getElementById('cartCount').textContent=n;document.getElementById('dTotal').textContent=fmt(tot);
+ document.getElementById('items').innerHTML=cart.length?cart.map((c,i)=>`<div class="item">${c.img?`<img src="img/${c.img}.jpg" alt="">`:'<div class="ph"></div>'}<div><b>${esc(c.n)}</b><small>${esc(c.opt)}</small><small>${fmt(c.price)}</small></div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Manje">−</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="Više">+</button></div></div>`).join('')
+  :`<div class="empty"><p>Korpa je prazna.</p><a class="btn" href="#ponuda" id="toShop">Izaberite buket</a></div>`;
+ document.getElementById('orderBox').hidden=!cart.length;
+}
+document.getElementById('items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){const c=cart[+b.dataset.q];c.q+=+b.dataset.d;if(c.q<1)cart.splice(+b.dataset.q,1);save();renderCart()}if(e.target.id==='toShop')toggle(false)});
+const root=document.getElementById('cartRoot'),drawer=document.getElementById('drawer');
+const toggle=o=>{root.classList.toggle('open',o);drawer.setAttribute('aria-hidden',!o);if(o)document.getElementById('closeCart').focus()};
+document.getElementById('openCart').onclick=()=>toggle(true);
+document.getElementById('closeCart').onclick=()=>toggle(false);
+document.getElementById('scrim').onclick=()=>toggle(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+const setMode=m=>{mode=m;document.getElementById('mDel').setAttribute('aria-pressed',m==='dostava');document.getElementById('mPick').setAttribute('aria-pressed',m!=='dostava');document.querySelectorAll('.addr').forEach(x=>x.hidden=m!=='dostava')};
+document.getElementById('mDel').onclick=()=>setMode('dostava');document.getElementById('mPick').onclick=()=>setMode('radnja');
+const pad=n=>String(n).padStart(2,'0'),today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+['oDate','wDate'].forEach(id=>{const el=document.getElementById(id);el.min=today});document.getElementById('oDate').value=today;
+const v=id=>document.getElementById(id).value.trim();
+const dmy=s=>s?s.split('-').reverse().join('. ')+'.':'';
+function orderText(){
+ if(!cart.length)return['','Korpa je prazna. Dodajte bar jedan buket.'];
+ if(!v('oName')||!v('oPhone'))return['','Upišite ime i broj telefona da bi cvećara mogla da potvrdi porudžbinu.'];
+ if(mode==='dostava'&&!v('oAddr'))return['','Upišite adresu dostave ili izaberite preuzimanje u radnji.'];
+ const L=['Zdravo, želim da poručim iz Bršljana:',...cart.map(c=>`• ${c.q} × ${c.n} (${c.opt}) – ${fmt(c.price*c.q)}`),`Ukupno okvirno: ${fmt(cart.reduce((a,c)=>a+c.q*c.price,0))}`,'',
+  mode==='dostava'?`Dostava: ${v('oAddr')}${v('oTo')?`, primalac ${v('oTo')}`:''}`:'Preuzimam u radnji, Jorgovana 12',
+  `Datum: ${dmy(v('oDate'))}, ${v('oTime')}`,`Naručilac: ${v('oName')}, ${v('oPhone')}`];
+ if(v('oNote'))L.push(`Napomena: ${v('oNote')}`);return[L.join('\n'),''];
+}
+function wedText(){
+ return['Zdravo, zanima me cveće za venčanje.',`Datum: ${dmy(v('wDate'))||'još nije određen'}`,`Mesto: ${v('wPlace')||'–'}`,`Broj gostiju: ${v('wGuests')||'–'}`,`Stil: ${v('wStyle')}`,v('wMsg')&&`Potrebno: ${v('wMsg')}`,v('wName')&&`Ime: ${v('wName')}`].filter(Boolean).join('\n');
+}
+async function send(kind,text,noteEl){
+ if(kind==='copy'){try{await navigator.clipboard.writeText(text);noteEl.textContent='Tekst je kopiran. Nalepite ga u poruku na 060 000 0000.'}catch(_){noteEl.textContent='Kopiranje nije uspelo. Tekst: '+text}return}
+ const url=kind==='wa'?`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`:`viber://forward?text=${encodeURIComponent(text)}`;
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ noteEl.textContent=`Otvaramo ${kind==='wa'?'WhatsApp':'Viber'}. Ako se ne otvori, kopirajte porudžbinu i pošaljite je na 060 000 0000.`;
+}
+document.querySelector('.dfoot').addEventListener('click',e=>{const b=e.target.closest('[data-send]');if(!b)return;const err=document.getElementById('oErr'),[t,er]=orderText();if(er){err.textContent=er;return}err.style.color='var(--soft)';send(b.dataset.send,t,err)});
+document.getElementById('wForm').addEventListener('click',e=>{const b=e.target.closest('[data-send]');if(b)send(b.dataset.send,wedText(),document.getElementById('wNote'))});
+['oName','oPhone','oAddr'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{const e=document.getElementById('oErr');e.textContent='';e.style.color=''}));
+setMode('dostava');renderCart();
+
+/* rating bars */
+const R=[[5,41],[4,4],[3,1],[2,0],[1,0]];
+document.getElementById('bars').innerHTML=R.map(([s,c])=>`<div><span>${s}★</span><i><b style="width:${c/155*100}%"></b></i><span>${c}</span></div>`).join('');
+}
+</script>
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div></body>
+</html>

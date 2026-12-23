@@ -1,0 +1,22 @@
+/* glavne strane: dopuna uz js/meni.css */
+.top{position:relative;z-index:20}
+.top__nav{align-items:center}
+.jezik{margin-right:-6px;--jz-f:Onest,sans-serif}
+.valuta{margin:0}
+/* duži prevodi na uskom ekranu */
+@media(max-width:480px){.tab{padding:14px 9px 16px}.tab b{font-size:13px;hyphens:auto;overflow-wrap:break-word}}
+@media(max-width:899px){html:not([lang^=sr]) .hero h1{font-size:clamp(25px,6vw,58px)}}
+.hero h1,.sec__head h2,.pkc h3,.contact h2{overflow-wrap:break-word}
+.hero__grid>*{min-width:0}
+.top a.k{white-space:nowrap}
+.ba figure{min-width:0}
+.ba__cap{overflow-wrap:anywhere}
+html:not([lang^=sr]) .ui-btn{font-size:9px}
+@media(max-width:480px){.top>.top__name{display:none}.top{justify-content:flex-end}}
+@media(max-width:350px){.tab b{font-size:11.5px;letter-spacing:-.03em}.tag{letter-spacing:.02em}}
+.pkc{min-width:0}.pkc__h{flex-wrap:wrap}
+@media(max-width:700px){.top__nav{gap:14px}}
+.cval{display:flex;justify-content:flex-end;margin:-8px 0 16px}
+.sec__head+.cval{margin-top:-20px}
+.kurs{color:var(--muted);opacity:.85}
+html:not([lang^=sr]) .logo .fallback{font-size:clamp(28px,8.6vw,108px)}
