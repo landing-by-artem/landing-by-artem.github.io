@@ -27,6 +27,8 @@ Dnevnik rada za Klod kod Artjoma i kod Milana. Pročitaj ceo fajl, nađi prvu st
 - [x] Kvadrat: 3D kuća koja se zida blok po blok i menja mere sa kalkulatorom.
 - [x] Naboj: naslovi u jednoj boji, bez etiketa. Svih 5 radova: lokalni fontovi, prelaz sa početne.
 - [x] Svi demoi: dugme „Svi radovi“ više ne pokriva dugmad sajta, sada je u traci na vrhu. Fontovi više ne idu sa Google-a.
+- [x] Pregledači bez WebGL-a dobijaju slike iz iste 3D scene (Kvadrat, Hlad Maks). Snima ih `alati/rezervne-slike.py`; pokreni ponovo ako se menja model.
+- [x] Kopija za pregled: https://landing-by-artem.github.io/milan-i-arci-novo/ (folder `milan-i-arci-novo` u nalogu landing-by-artem).
 - [x] Bršljan, Kutijica, Zrno: izbačene izmišljene ocene i utisci.
 
 ## Sledeće
