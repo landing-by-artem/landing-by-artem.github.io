@@ -206,7 +206,7 @@ function meni(box,c){
   osvezi.push(function(){
     var s=c.stavke.filter(function(s){return s[0]===c.sada()})[0]||c.stavke[0];
     btn.children[c.ikona?1:0].textContent=c.ime(s);btn.children[c.ikona?2:1].textContent=s[2];
-    btn.setAttribute('aria-label',ui(c.naslov)+': '+c.ime(s));list.setAttribute('aria-label',ui(c.naslov));
+    btn.setAttribute('aria-label',ui(c.naslov)+': '+c.ime(s)+' '+s[2]);list.setAttribute('aria-label',ui(c.naslov));
     opts.forEach(function(o,i){o.firstChild.textContent=c.ime(c.stavke[i]);o.setAttribute('aria-selected',String(o.getAttribute('data-x')===c.sada()))});
   });
 }

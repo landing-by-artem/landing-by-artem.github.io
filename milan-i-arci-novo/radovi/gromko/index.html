@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="sr-Latn">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10,17 +10,15 @@
 <meta name="apple-mobile-web-app-title" content="Glasno">
 <title>GLASNO — odeća koja se čuje</title>
 <meta name="description" content="Demo sajt: online prodavnica ulične odeće GLASNO. Katalog, izbor veličine, korpa.">
-<link rel="stylesheet" href="../../fonts/s/rubik-mono-one.css"><link rel="stylesheet" href="../../fonts/s/rubik.css">
+<link rel="stylesheet" href="../../fonts/s/roboto-flex-wdth.css">
 <link rel="stylesheet" href="gromko.css">
 <script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
 <link rel="stylesheet" href="../../js/meni.css">
-<style>/* izbor jezika u zaglavlju */
-html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (max-width:1100px){html .menu{order:3;width:100%;min-width:0;margin:0 0 10px;overflow-x:auto;flex-wrap:nowrap}html .menu a{white-space:nowrap}html .nav>.jezik{margin-left:auto}html .nav>.cart-link{margin-left:0}}@media (max-width:430px){html .nav{gap:6px 8px}html .nav .logo{font-size:20px}html .cart-link{padding:7px 11px;font-size:14px;gap:6px}}@media (max-width:480px){html[lang^="sk"] .hero h1{font-size:min(44px,10vw)}}</style>
+<style>/* izbor jezika u zaglavlju */html header .jezik{--jz-r:99px}@media(max-width:374px){html .cart-link{padding:0 13px}}</style>
 <script src="../../js/jezik-rano.js" data-sajt="gromko"></script>
 <script src="../../js/prelaz.js"></script>
 </head>
 <body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
-<div class="topbar">Besplatna dostava od 7.000 din · Probaš pre plaćanja</div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="index.html">GLASNO</a>
@@ -36,59 +34,59 @@ html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (ma
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="sticker">Drop br. 7 · jesen</span>
-        <h1 style="margin-top:20px">Odeća <span class="bl">koja se</span> <span class="hl">čuje</span></h1>
-        <p class="lead">Jarki streetwear iz Novog Sada. Šijemo u malim serijama, zato našu stvar nećeš videti na svakom drugom.</p>
-        <div class="cta-row">
-          <a class="btn" href="katalog.html">Pogledaj drop</a>
-          <a class="btn btn-white" href="tovar.html?id=hoodie">Hit: duks „GLASNIJE“</a>
-        </div>
-      </div>
-      <div class="collage" id="collage"></div>
-    </div>
-  </section>
+  <section class="hero" id="hero"><div class="wrap">
+    <div class="hero__o" id="duks"><img src="odeca/hoodie-0.webp" width="900" height="900" alt="Naduvan duks Glasnije" fetchpriority="high"><canvas width="900" height="900" aria-hidden="true"></canvas></div>
+    <h1>Odeća koja se čuje</h1>
+    <div class="hero__d"><p class="lead">Šijemo je u Novom Sadu, u malim serijama. Pojačaj i vidi koliko se čuje.</p>
+      <div class="cta-row"><a class="btn" href="katalog.html">Ceo katalog</a><button class="zv" id="zvuk" type="button" aria-pressed="false">Pusti zvuk</button></div>
+      <div class="jac"><span>Tiho</span><div class="jac__t" id="traka"><input type="range" id="jacina" min="0" max="11" step="0.1" value="11" aria-label="Jačina"></div><span>Glasno</span></div></div>
+  </div></section>
 
-  <div class="marquee lime" aria-hidden="true"><div class="track"><span>Dostava po Srbiji od 1 dana</span><span>Probaš pre plaćanja</span><span>Povrat 14 dana</span><span>Veličina po visini</span><span>Dostava po Srbiji od 1 dana</span><span>Probaš pre plaćanja</span><span>Povrat 14 dana</span><span>Veličina po visini</span></div></div>
+  <section class="puna"><div class="wrap">
+    <div class="sec-head"><h2>Najglasnije sada</h2><div><div data-valuta></div><p data-kurs></p></div></div>
+    <div class="grid" id="drop"></div>
+  </div></section>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head"><div><span class="sticker">Novi drop</span><h2 style="margin-top:14px">Prvo se rasprodaje</h2></div><a class="btn btn-white" href="katalog.html">Ceo katalog →</a></div><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
-      <div class="grid" id="drop"></div>
-    </div>
-  </section>
+  <div class="cats" id="cats"></div>
 
-  <div class="checker" aria-hidden="true"></div>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head"><div><span class="sticker">Kategorije</span><h2 style="margin-top:14px">Složi autfit</h2></div></div>
-      <div class="cats" id="cats"></div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="band">
-        <div><h2>Ne znaš <span class="hl">svoju veličinu?</span></h2><p>Unesi visinu i težinu na stranici proizvoda i predložićemo veličinu prema krou. Ne odgovara? Menjamo besplatno.</p></div>
-        <div><a class="btn" href="tovar.html?id=tee">Nađi veličinu</a></div>
-      </div>
-    </div>
-  </section>
+  <section class="vel"><div class="wrap">
+    <div><h2>Ne znaš svoju veličinu?</h2><p>Pomeri visinu i težinu. Ako ti ipak ne odgovara, menjamo besplatno.</p>
+      <label>Visina<output id="vHo">178 cm</output><input class="r" type="range" id="vH" min="145" max="205" value="178"></label>
+      <label>Težina<output id="vWo">72 kg</output><input class="r" type="range" id="vW" min="42" max="125" value="72"></label></div>
+    <div class="vel__s" id="vS" aria-live="polite">M</div>
+  </div></section>
+  <section class="cinj"><div class="wrap"><ul><li>Dostava po Srbiji od 1 dana</li><li>Probaš pre plaćanja</li><li>Povrat 14 dana</li></ul></div></section>
 </main>
-
-<div class="marquee" aria-hidden="true"><div class="track"><span>GLASNO</span><span>GLASNIJE</span><span>GLASNO</span><span>GLASNIJE</span><span>GLASNO</span><span>GLASNIJE</span><span>GLASNO</span><span>GLASNIJE</span><span>GLASNO</span><span>GLASNIJE</span></div></div>
-<footer style="margin-top:0"><div class="wrap"><span>GLASNO · ulična odeća</span><span>Demo projekat · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+<footer><div class="wrap"><span>Glasno, ulična odeća iz Novog Sada</span><span>Demo projekat, dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
 <script src="gromko.js"></script>
 <script>
 (function(){
-  var col=document.getElementById('collage');
-  [['hoodie',0],['tee',1],['cap',0]].forEach(function(x){var p=G.find(x[0]);var d=document.createElement('div');d.className='pc';d.innerHTML=G.svg(p,p.colors[x[1]][1]);col.appendChild(d)});
-  var star=document.createElement('div');star.className='badge-star';star.innerHTML='Šiveno<br>u Novom Sadu';col.appendChild(star);
-  var drop=document.getElementById('drop');G.P.slice().sort(function(a,b){return b.pop-a.pop}).slice(0,4).forEach(function(p){drop.appendChild(G.card(p))});
-  var cats=document.getElementById('cats');[['top','hoodie'],['bottom','cargo'],['acc','cap']].forEach(function(c){var p=G.find(c[1]);var n=G.P.filter(function(x){return x.cat===c[0]}).length;var a=document.createElement('a');a.className='cat';a.href='katalog.html?cat='+c[0];a.innerHTML='<h3>'+G.CATS[c[0]]+'</h3><span class="go">'+n+' '+(n===1?'komad':n<5?'komada':'komada')+' →</span>'+G.svg(p,p.colors[c[0]==='top'?2:c[0]==='acc'?2:1][1]);cats.appendChild(a)});
+  var $=function(i){return document.getElementById(i)},mir=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* ---- jačina: slova, boja i naduvavanje duksa (16 kadrova iz Blendera) ---- */
+  var H=$('hero'),R=$('jacina'),T=$('traka'),O=$('duks'),cv=O.querySelector('canvas'),x=cv.getContext('2d'),K=[],N=16,ima=0,zad=-1,B=[];
+  for(var i=0;i<44;i++){var e=document.createElement('i');e.style.left=i/44*100+'%';e.style.height=Math.round(10+90*Math.pow(i/43,1.5))+'%';T.insertBefore(e,R);B.push(e)}
+  function mes(a,b,t){return Math.round(a+(b-a)*t)}
+  function crtaj(){var j=R.value/11,k=Math.max(0,Math.min(N-1,Math.round(j*(N-1))));H.style.setProperty('--j',j.toFixed(3));
+    var c='rgb('+mes(236,255,j)+','+mes(232,46,j)+','+mes(238,136,j)+')';document.body.style.setProperty('--h',c);H.classList.toggle('trese',j>.97&&!mir&&ziv);
+    B.forEach(function(e,i){e.className=i/43<=j+.001?'':'ne'});R.setAttribute('aria-valuetext','Jačina '+Math.round(R.value)+' od 11');
+    if(ima===N&&k!==zad){zad=k;x.clearRect(0,0,900,900);x.drawImage(K[k],0,0,900,900);O.classList.add('ziv')}if(Z)Z.g.gain.setTargetAtTime(j*j*.5,Z.a.currentTime,.04)}
+  var Z=null,ziv=false,dirao=false;
+  function anim(){if(mir||dirao){ziv=true;crtaj();return}var t0=0;requestAnimationFrame(function f(m){if(dirao)return;t0=t0||m;var q=Math.min(1,(m-t0)/2200),v=q<.25?11*(1-q/.25):11*Math.pow((q-.25)/.75,1.6);R.value=v;crtaj();if(q<1)requestAnimationFrame(f);else{ziv=true;crtaj();setTimeout(function(){ziv=false;crtaj()},700)}})}
+  function kadrovi(){for(var i=0;i<N;i++)(function(i){var m=new Image();m.onload=function(){(m.decode?m.decode():Promise.resolve()).catch(function(){}).then(function(){if(++ima===N)anim()})};m.src='odeca/duks-'+(i<10?'0':'')+i+'.webp';K[i]=m})(i)}
+  R.addEventListener('input',function(){dirao=true;ziv=true;crtaj()});crtaj();if(document.readyState==='complete')kadrovi();else addEventListener('load',kadrovi);
+  /* ---- ritam: bubanj i bas, samo na dugme ---- */
+  $('zvuk').onclick=function(){var d=$('zvuk');if(Z){clearInterval(Z.t);Z.a.close();Z=null;d.textContent='Pusti zvuk';d.setAttribute('aria-pressed','false');return}
+    var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var a=new A(),g=a.createGain();g.gain.value=0;g.connect(a.destination);var sl=a.currentTime+.05,n=0;
+    function ud(t,f0,f1,l,v,tip){var o=a.createOscillator(),q=a.createGain();o.type=tip||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+l*.6);q.gain.setValueAtTime(v,t);q.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(q);q.connect(g);o.start(t);o.stop(t+l)}
+    var bas=[55,0,55,65,0,55,82,65],t=setInterval(function(){while(sl<a.currentTime+.2){var s=n%8;if(s%4===0||s===3)ud(sl,150,42,.28,1);if(s%2)ud(sl,7000,6000,.04,.12,'square');if(bas[s])ud(sl,bas[s]*2,bas[s]*2,.2,.35,'sawtooth');sl+=.24;n++}},50);
+    Z={a:a,g:g,t:t};d.textContent='Ugasi zvuk';d.setAttribute('aria-pressed','true');crtaj()};
+  /* ---- polica i delovi ---- */
+  var drop=$('drop');G.P.slice().sort(function(a,b){return b.glas-a.glas}).slice(0,4).forEach(function(p){drop.appendChild(G.card(p))});
+  [['top','sweat',0,'#C6FF00'],['bottom','cargo',2,'#FF6A13'],['acc','cap',2,'#2B3BFF']].forEach(function(c){var p=G.find(c[1]),n=G.P.filter(function(x){return x.cat===c[0]}).length,a=document.createElement('a');a.className='cat';a.href='katalog.html?cat='+c[0];a.style.setProperty('--b',c[3]);if(c[3]==='#2B3BFF')a.style.setProperty('--c','#fff');
+    a.innerHTML='<div><h3>'+G.CATS[c[0]]+'</h3><span>'+n+' '+(n===1?'komad':'komada')+'</span></div>'+G.slika(p,c[2]).replace(/alt="[^"]*"/,'alt=""');$('cats').appendChild(a)});
+  /* ---- veličina ---- */
+  var S=['XS','S','M','L','XL','XXL'],ST=[45,60,85,105,120,75];function vel(){var h=+$('vH').value,w=+$('vW').value,i=G.velicina(h,w,0);$('vHo').textContent=h+' cm';$('vWo').textContent=w+' kg';$('vS').textContent=S[i];$('vS').style.fontStretch=ST[i]+'%'}
+  $('vH').oninput=$('vW').oninput=vel;vel();
 })();
 </script>
 <!-- Milan i Arči: nazad na portfolio -->

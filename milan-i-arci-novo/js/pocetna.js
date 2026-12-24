@@ -9,7 +9,7 @@ function odmah(){var c=STANJA[p];r=c.r;sat=c.sat;kam();A.rast(r);A.sat(sat);A.cr
 function petlja(ms){raf=0;if(!A||!vidi)return;var c=STANJA[p],dt=Math.min(.05,(ms-(petlja.z||ms))/1000);petlja.z=ms;
   r+=Math.max(-dt*.85,Math.min(dt*.62,c.r-r));sat+=(c.sat-sat)*Math.min(1,dt*2.6);if(Math.abs(c.sat-sat)<.01)sat=c.sat;
   az+=((zaz+(p==='45'?Math.sin(ms/5200)*9:0))-az)*Math.min(1,dt*4);
-  kam();A.rast(r);A.sat(sat);A.crtaj(ms/1000);raf=requestAnimationFrame(petlja)}
+  var k=[r.toFixed(4),sat.toFixed(3),az.toFixed(2),m.clientWidth,m.clientHeight].join();if(k!==petlja.k||p==='45'){petlja.k=k;kam();A.rast(r);A.sat(sat);A.crtaj(ms/1000)}raf=requestAnimationFrame(petlja)}
 var x0=null;m.addEventListener('pointerdown',function(e){x0=e.clientX;try{m.setPointerCapture(e.pointerId)}catch(_){}});
 m.addEventListener('pointermove',function(e){if(x0===null)return;zaz=Math.max(-60,Math.min(80,zaz-(e.clientX-x0)*.28));x0=e.clientX});
 ['pointerup','pointercancel'].forEach(function(n){m.addEventListener(n,function(){x0=null})});
@@ -17,8 +17,11 @@ function ucitaj(){var s=document.createElement('script');s.src='radovi/hlad/zaje
   Maketa.napravi(pl,{baza:'radovi/hlad/zajedno/3d/',sat:15,rast:dodir?1:0}).then(function(a){A=a;window.MAKETA=a;if(mir){odmah();h.classList.add('zivo');return}
     if(!dodir&&p==='30')r=0;kam();A.rast(r);A.crtaj(0);h.classList.add('zivo');
     new IntersectionObserver(function(l){vidi=l[0].isIntersecting;petlja.z=0;if(vidi&&!raf)raf=requestAnimationFrame(petlja)}).observe(h)}).catch(function(){})};document.body.appendChild(s)}
-var stedi=navigator.connection&&navigator.connection.saveData;
-if(!stedi){if(document.readyState==='complete')setTimeout(ucitaj,200);else addEventListener('load',function(){setTimeout(ucitaj,200)})}
+/* 3D se učitava tek kad je strana mirna; na slabijem telefonu i sporoj mreži tek na dodir (do tada su slike) */
+var nv=navigator,mr=nv.connection||{},slab=mr.saveData||/(^|-)[23]g/.test(mr.effectiveType||'')||(innerWidth<900&&((nv.deviceMemory||8)<=3||(nv.hardwareConcurrency||8)<=4)),krenuo=0;
+function kreni(){if(krenuo)return;krenuo=1;ucitaj()}
+h.addEventListener('pointerdown',kreni,{once:true});
+if(!slab){var ceka=function(){window.requestIdleCallback?requestIdleCallback(kreni,{timeout:2500}):setTimeout(kreni,900)};if(document.readyState==='complete')ceka();else addEventListener('load',ceka)}
 postavi('30');
 /* ---- telefon ---- */
 var tel=document.getElementById('tel'),o=document.getElementById('telO'),B=[].slice.call(document.querySelectorAll('.tab [data-u]'));

@@ -1,383 +1,164 @@
 <!doctype html>
 <html lang="sr-Latn">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Brica">
 <title>Brica — berbernica</title>
-<meta name="description" content="Demo sajt: berbernica Brica. Proba frizura, online zakazivanje u 3 koraka i kartica vernosti.">
-<link rel="stylesheet" href="../../fonts/s/oswald.css"><link rel="stylesheet" href="../../fonts/s/manrope.css">
+<meta name="description" content="Demo sajt: berbernica Brica u Somboru. Izaberite šišanje, vidite slobodna mesta kod svakog berberina i zakažite.">
+<meta name="theme-color" content="#BFE6D3">
+<link rel="stylesheet" href="../../fonts/s/bricolage-grotesque.css"><link rel="stylesheet" href="../../fonts/s/golos-text.css">
 <style>
-/* Brica: boje berberskog stuba — crvena, plava i bela na ugljeno crnoj. Uski Oswald, krupno.
-   Glavni motiv — proba: nacrtana glava na kojoj se menjaju frizure i brada. */
-:root{
-  --coal:#141414; --coal-2:#1E1E1E; --chalk:#FFFFFF; --mist:#F2F2F2; --line:#E3E3E3; --dline:#333333;
-  --red:#D7263D; --blue:#2453B3; --muted:#6B6B6B; --dmuted:#A6A6A6; --skin:#E8B48F; --hair:#1C1714;
-  --f-display:"Oswald",Impact,"Arial Narrow",sans-serif;
-  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--chalk);color:var(--coal);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--coal)}
-a{color:inherit}
-p{margin:0}
-svg{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--f-display);font-weight:700;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.005em;text-wrap:balance}
-h2{font-size:clamp(44px,7vw,96px)}
-h3{font-size:26px;line-height:1.05}
-button,input{font-family:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-section{padding-block:clamp(70px,9vw,130px)}
-.muted{color:var(--muted)}
-.dark{background:var(--coal);color:var(--chalk)}
-.dark .muted{color:var(--dmuted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;border-radius:4px;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn-red{background:var(--red);color:#fff}
-.btn-red:hover{background:#B81E31}
-.btn-w{border-color:currentColor;background:transparent}
-.btn-sm{padding:11px 18px;font-size:13px}
-.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+/* Brica: ime od prave „kose“ koju posetilac šiša mašinicom. Boje iz berbernice: menta zidovi, tamna kosa, koža,
+   a crvena, bela i plava samo na trakama stuba i na izabranom terminu. */
+:root{--menta:#BFE6D3;--menta2:#A5D6BF;--kosa:#22140D;--koza:#F2B49A;--bela:#FBFEFC;--crv:#C9271F;--pla:#234A9F;--sivo:#4A5750;
+--stub:repeating-linear-gradient(-45deg,var(--crv) 0 9px,#fff 9px 18px,var(--pla) 18px 27px,#fff 27px 36px);
+--f:'Bricolage Grotesque','Golos Text',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--menta);color:var(--kosa);font:450 18px/1.5 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h2{font-size:clamp(36px,5.4vw,76px);font-weight:750;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+button,input{font:inherit;color:inherit}img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:3px solid var(--pla);outline-offset:3px}
+.o{width:min(1240px,100% - 40px);margin-inline:auto}
+.dug{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 26px;border:0;border-radius:6px;background:var(--kosa);color:#fff;font-weight:650;font-size:18px;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;transition:background-color .2s}
+.dug:hover{background:var(--pla)}
+.zag{position:relative;z-index:3;display:flex;align-items:center;gap:26px;padding:18px 0}
+.zag nav{display:flex;gap:26px;margin-left:auto}.zag nav a{font-weight:600;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}.zag nav a:hover{border-color:currentColor}
+.zag__m{font-weight:600}
+@media(max-width:699px){.zag nav{display:none}.zag .jezik{margin-left:auto}.zag{padding:12px 0}}
 
-/* header */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--coal);color:var(--chalk);border-bottom:1px solid var(--dline)}
-.nav{display:flex;align-items:center;gap:20px;height:68px}
-.logo{display:flex;align-items:center;gap:12px;font-family:var(--f-display);font-weight:700;font-size:28px;letter-spacing:.06em;text-decoration:none}
-.mini-pole{width:12px;height:34px;border-radius:6px;background:repeating-linear-gradient(135deg,var(--red) 0 6px,#fff 6px 12px,var(--blue) 12px 18px,#fff 18px 24px);border:2px solid #fff}
-.menu{display:flex;gap:4px;margin-left:auto}
-.menu a{text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;color:var(--dmuted)}
-.menu a:hover{color:#fff}
-@media (max-width:860px){.menu{display:none}.nav .btn{margin-left:auto}}
+/* slovo za šišanje */
+.vrh{position:relative;padding-bottom:clamp(36px,5vw,64px)}
+.glava{position:relative;margin-inline:calc(50% - 50vw);height:min(58svh,40vw);min-height:300px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.glava canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.masinica{position:absolute;left:0;top:0;width:74px;margin:-10px 0 0 -37px;pointer-events:none;will-change:transform;transition:opacity .3s;filter:drop-shadow(0 14px 12px #22140d55)}
+@media(hover:hover) and (pointer:fine){.glava{cursor:none}}
+.vrh__d{display:grid;gap:30px;margin-top:clamp(18px,3vw,40px)}
+.vrh h1{font-size:clamp(34px,4.3vw,62px);font-weight:750;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.vrh__p{margin-top:14px;font-size:20px;max-width:34ch}
+.prvi{display:grid;gap:10px;align-content:end;justify-items:start}
+.nas{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nas legend,.nas span.l{font-weight:600;margin-right:6px;float:left}
+fieldset.nas{border:0;padding:0;margin:0}
+.nas label{position:relative;cursor:pointer}.nas input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.nas b{display:grid;place-items:center;min-width:48px;height:48px;border-radius:6px;font-weight:650;box-shadow:inset 0 0 0 2px var(--kosa)}
+.nas input:checked+b{background:var(--kosa);color:#fff}.nas input:focus-visible+b{outline:3px solid var(--pla);outline-offset:3px}
+@media(min-width:900px){.vrh__d{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:60px}.prvi{justify-items:end;text-align:right}.glava{min-height:420px}}
+@media(max-width:699px){.glava{height:44vw;min-height:210px}}
 
-/* hero */
-.hero{background:var(--coal);color:var(--chalk);padding-block:clamp(56px,7vw,96px) 0;overflow:hidden;position:relative}
-.hero-photo{position:absolute;top:0;right:0;bottom:0;width:52%;background:#000}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.15) brightness(.85)}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--coal) 0%,rgba(20,20,20,.75) 30%,rgba(20,20,20,.1) 70%),linear-gradient(0deg,var(--coal) 0%,transparent 30%)}
-.hero .wrap{position:relative;z-index:1}
-@media (max-width:760px){.hero-photo{width:100%;opacity:.45}}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
-.hero h1{font-size:clamp(70px,13vw,210px);line-height:.86}
-.hero h1 .r{color:var(--red)}
-.hero .lead{max-width:30em;color:var(--dmuted);font-size:clamp(17px,1.8vw,20px);margin-top:28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.pole{position:relative;width:110px;height:clamp(380px,48vw,560px);margin-bottom:-2px}
-.pole .cap{position:absolute;left:-10px;right:-10px;height:34px;border-radius:12px;background:linear-gradient(90deg,#8C8C8C,#EDEDED 45%,#7A7A7A);border:2px solid #fff}
-.pole .cap.t{top:0}.pole .cap.b{bottom:0}
-.pole .glass{position:absolute;left:0;right:0;top:30px;bottom:30px;border-radius:6px;overflow:hidden;border:2px solid #fff;background:repeating-linear-gradient(-55deg,var(--red) 0 22px,#fff 22px 44px,var(--blue) 44px 66px,#fff 66px 88px);background-size:100% 214px;animation:spin 3s linear infinite}
-.pole .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.25) 40%,rgba(0,0,0,.35))}
-@keyframes spin{to{background-position:0 214px}}
-.live{display:flex;flex-wrap:wrap;gap:0;margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--dline)}
-.live div{flex:1;min-width:180px;padding:22px 0;display:grid;gap:2px;border-right:1px solid var(--dline);padding-left:22px}
-.live div:first-child{padding-left:0}
-.live div:last-child{border-right:0}
-.live b{font-family:var(--f-display);font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
-.live b.r{color:var(--red)}
-.live span{color:var(--dmuted);font-size:14px}
-@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.pole{display:none}.live div{min-width:140px}}
+/* izbor šišanja */
+.izb{padding:clamp(50px,7vw,100px) 0;display:grid;gap:34px}
+.izb__s{position:relative;background:var(--menta);aspect-ratio:4/5;overflow:hidden;align-self:start}
+.izb__s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply;opacity:0;transition:opacity .45s}
+.izb__s img.on{opacity:1}
+.izb__l{margin-top:28px;border-top:2px solid var(--kosa)}
+.izb__l label{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:15px 0;border-bottom:1px solid #22140d44;cursor:pointer}
+.izb__l input{position:absolute;opacity:0}
+.izb__l i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--kosa);grid-row:1/3}
+.izb__l input[type=checkbox]+i{border-radius:5px}
+.izb__l input:checked+i{background:var(--stub);box-shadow:0 0 0 2px var(--kosa)}
+.izb__l label:has(:focus-visible){outline:3px solid var(--pla);outline-offset:2px}
+.izb__l b{font-size:clamp(21px,2vw,26px);font-weight:650;letter-spacing:-.015em;line-height:1.15}
+.izb__l small{grid-column:2;font-size:16px;color:#31463b}.izb__l .c{grid-column:3;grid-row:1/3;font-weight:650;font-size:20px;white-space:nowrap}
+.izb__l .d{padding:26px 0 8px;border-bottom:1px solid #22140d44;font-weight:600}
+.izb .jz{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:15px}
+@media(min-width:900px){.izb{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,110px)}.izb__s{position:sticky;top:24px}}
+@media(max-width:899px){.izb__s{aspect-ratio:1/1;margin-inline:-20px}.izb__s img{object-position:center 22%}}
 
-/* try-on */
-.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
-.stage{position:relative;aspect-ratio:4/5;max-width:520px;width:100%;background:var(--coal);border-radius:8px;overflow:hidden;box-shadow:12px 12px 0 var(--red)}
-.stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12);opacity:0;transform:scale(1.04);transition:opacity .5s ease,transform .8s ease}
-.stage .ph.on{opacity:1;transform:none}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 35%);pointer-events:none}
-.stage .tag{position:absolute;left:18px;bottom:18px;z-index:2;background:var(--red);color:#fff;font-family:var(--f-display);font-size:clamp(18px,2vw,24px);text-transform:uppercase;letter-spacing:.03em;padding:6px 12px;border-radius:4px}
-.stage .bd{position:absolute;right:16px;bottom:16px;z-index:2;width:32%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid #fff;opacity:0;transform:scale(.7) rotate(-8deg);transition:opacity .35s,transform .35s;background:var(--coal)}
-.stage .bd.on{opacity:1;transform:none}
-.stage .bd img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
-.style-list{display:grid;gap:8px;margin-top:28px}
-.style{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:#fff;color:var(--coal);border-radius:6px;padding:14px 18px;cursor:pointer;transition:border-color .2s}
-.style:hover{border-color:var(--coal)}
-.style b{font-family:var(--f-display);font-size:24px;text-transform:uppercase;letter-spacing:.02em}
-.style small{color:var(--muted);font-size:14px;grid-column:1}
-.style .p{grid-row:1/3;grid-column:2;font-weight:800;font-variant-numeric:tabular-nums}
-.style[aria-pressed="true"]{border-color:var(--red);background:#FFF4F5}
-.beards{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
-.beards span{font-weight:700;font-size:14px;margin-right:6px}
-.chip{border:2px solid var(--line);background:#fff;color:var(--coal);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--coal);border-color:var(--coal);color:#fff}
-.try h2{font-size:clamp(40px,5.2vw,76px)}
-@media (max-width:900px){.try{grid-template-columns:1fr}.stage{margin:0 auto;max-width:420px}}
+/* tabla sa terminima */
+.tab{background:var(--bela);padding:clamp(56px,8vw,110px) 0 clamp(50px,6vw,90px)}
+.dani{display:flex;gap:8px;margin:28px -20px 0;padding:4px 20px;overflow-x:auto;scrollbar-width:none}.dani::-webkit-scrollbar{display:none}
+.dani button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:6px;background:transparent;box-shadow:inset 0 0 0 2px #22140d33;font-weight:600;cursor:pointer}
+.dani button[aria-pressed=true]{background:var(--kosa);color:#fff;box-shadow:none}
+.red{display:grid;gap:14px;padding:22px 0;border-top:2px solid var(--kosa)}.red:first-child{margin-top:22px}.red:last-child{border-bottom:2px solid var(--kosa)}
+.red__k{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 14px;align-items:center}
+.red__k img{grid-row:1/3;width:64px;height:64px;object-fit:cover;border-radius:50%;filter:grayscale(1) contrast(1.1)}
+.red__k b{font-size:23px;font-weight:700;letter-spacing:-.02em;align-self:end;line-height:1.1}.red__k span{align-self:start;font-size:16px;color:var(--sivo)}
+.traka{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(62px,1fr);height:64px;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;scroll-snap-type:x proximity}.traka::-webkit-scrollbar{display:none}
+.traka button{position:relative;border:0;padding:0;background:var(--menta);border-left:2px solid var(--bela);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer;scroll-snap-align:start;transition:background-color .15s}
+.traka button:not(:disabled):hover,.traka button.pre{background:var(--menta2)}
+.traka button:disabled{cursor:default;color:transparent;background:repeating-linear-gradient(74deg,#22140d 0 1.5px,transparent 1.5px 5px),repeating-linear-gradient(101deg,#4a2f1f 0 1.5px,transparent 1.5px 7px),#cdb7a8}
+.traka button.kr:disabled{background:repeating-linear-gradient(74deg,#22140d30 0 1.5px,transparent 1.5px 5px),#ece9e4}
+.traka button.iz{color:var(--kosa);background:var(--stub);background-size:51px 51px;animation:stub 2.2s linear infinite;border-left-color:transparent}
+.traka button.iz:first-of-type,.traka button.poc{border-left-color:var(--bela)}
+.traka button.poc span{position:absolute;left:4px;top:50%;transform:translateY(-50%);background:#fff;border-radius:4px;padding:5px 7px;z-index:1}.traka button.iz:not(.poc) span{visibility:hidden}
+@keyframes stub{to{background-position:0 51px}}
+.leg{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;font-size:16px;color:var(--sivo)}.leg span{display:flex;align-items:center;gap:9px}.leg i{width:26px;height:18px;background:var(--menta)}.leg .z{background:repeating-linear-gradient(74deg,#22140d 0 1.5px,transparent 1.5px 5px),#cdb7a8}.leg .v{background:var(--stub)}
+@media(min-width:1000px){.red{grid-template-columns:240px minmax(0,1fr);align-items:center;gap:24px}.traka{grid-auto-columns:minmax(0,1fr);margin:0;padding:0;height:76px;overflow:visible}.traka button{font-size:15px}.dani{margin-inline:0;padding-inline:0}}
 
-/* gallery */
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,260px);gap:12px}
-.gal figure{margin:0;position:relative;overflow:hidden;background:var(--coal);border-radius:4px}
-.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
-.gal figure:nth-child(4){grid-column:span 2}
-.gal img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:transform .6s ease,filter .4s}
-.gal figure:hover img{transform:scale(1.05);filter:grayscale(.2) contrast(1.05)}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-weight:700;font-size:15px}
-.gal figcaption b{display:block;font-family:var(--f-display);font-size:22px;text-transform:uppercase;letter-spacing:.02em}
-@media (max-width:860px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}.gal figure:nth-child(1){grid-column:span 2;grid-row:span 1}.gal figure:nth-child(4){grid-column:span 2}}
+/* potvrda */
+.pot{display:grid;gap:34px;margin-top:clamp(44px,6vw,80px)}
+.pot h3{font-size:clamp(28px,3.4vw,46px);font-weight:750;letter-spacing:-.03em;line-height:1}
+.pot dl{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 26px;font-size:19px}.pot dt{color:var(--sivo)}.pot dd{font-weight:650}
+.pot .uk{font-size:clamp(34px,4vw,52px);letter-spacing:-.03em;line-height:1}
+.pot form{display:grid;gap:14px;align-content:start}
+.pot label{display:grid;gap:6px;font-weight:600}
+.pot input{min-height:56px;padding:0 16px;border:2px solid var(--kosa);border-radius:6px;background:#fff;font-size:18px;width:100%}
+.err{color:#A81B14;font-weight:600;min-height:1.5em}.ok{background:var(--menta);padding:18px 20px;border-radius:6px;font-weight:550}
+@media(min-width:900px){.pot{grid-template-columns:1fr 1fr;gap:80px}}
 
-/* masters */
-.masters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--dline);border:2px solid var(--dline)}
-.master{background:var(--coal);padding:30px;display:grid;gap:14px;align-content:start}
-.ava{width:100%;aspect-ratio:4/3;border-radius:4px;background:var(--coal-2);overflow:hidden}
-.ava img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .4s}
-.master:hover .ava img{filter:grayscale(.15)}
-.master .role{color:var(--red);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.master p{color:var(--dmuted);font-size:15px}
-.master .exp{font-family:var(--f-display);font-size:20px;text-transform:uppercase}
-@media (max-width:860px){.masters{grid-template-columns:1fr}}
+/* kako je kod nas */
+.kod{padding:clamp(56px,8vw,120px) 0;display:grid;gap:clamp(22px,3vw,40px)}
+.kod figure{overflow:hidden}.kod img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply}
+.kod figcaption{padding-top:10px}
+.kod__a{aspect-ratio:4/3}.kod__b{aspect-ratio:4/5}
+.kod p{font-size:20px;margin-top:16px;max-width:32ch}
+@media(min-width:900px){.kod{grid-template-columns:7fr 5fr;align-items:end}.kod__b{grid-row:1/3;grid-column:2;align-self:stretch;aspect-ratio:auto}}
 
-/* booking */
-.book{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:30px;align-items:start}
-.step{display:grid;gap:14px;padding-block:24px;border-top:2px solid var(--coal)}
-.step:first-child{border-top:0;padding-top:0}
-.step-h{display:flex;align-items:baseline;gap:14px}
-.step-h i{font-style:normal;font-family:var(--f-display);font-size:22px;color:var(--red)}
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.svc button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;color:var(--coal);border-radius:6px;padding:12px 14px;cursor:pointer;font-size:15px}
-.svc button small{display:block;color:var(--muted);font-size:13px}
-.svc .box{width:22px;height:22px;border:2px solid var(--coal);border-radius:4px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
-.svc button[aria-pressed="true"]{border-color:var(--coal);background:var(--mist)}
-.svc button[aria-pressed="true"] .box{background:var(--red);border-color:var(--red)}
-.svc .pr{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
-.slot{border:2px solid var(--line);background:#fff;color:var(--coal);border-radius:6px;padding:10px 0;font-weight:800;cursor:pointer;font-variant-numeric:tabular-nums}
-.slot[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
-.slot:disabled{color:#B5B5B5;background:var(--mist);text-decoration:line-through;cursor:not-allowed}
-.summary{position:sticky;top:90px;background:var(--coal);color:#fff;border-radius:8px;padding:24px;display:grid;gap:12px}
-.summary h3{font-size:32px}
-.sr{display:flex;justify-content:space-between;gap:12px;font-size:15px;border-bottom:1px solid var(--dline);padding-bottom:8px}
-.sr span:first-child{color:var(--dmuted)}
-.sr span:last-child{text-align:right;font-weight:700}
-.tot{display:flex;justify-content:space-between;align-items:baseline}
-.tot b{font-family:var(--f-display);font-size:48px;color:var(--red);font-variant-numeric:tabular-nums}
-.summary input{font:inherit;font-size:16px;padding:13px 14px;border-radius:6px;border:0;background:#2A2A2A;color:#fff;width:100%;min-width:0}
-.summary input::placeholder{color:#8E8E8E}
-.err{color:#FF8090;font-weight:700;font-size:14px}
-.ok{background:var(--red);color:#fff;border-radius:6px;padding:12px 14px;font-weight:700}
-@media (max-width:960px){.book{grid-template-columns:1fr}.summary{position:static}}
-@media (max-width:560px){.svc{grid-template-columns:1fr}}
-
-/* loyalty */
-.loyal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.loyal-photo{border-radius:4px;overflow:hidden;aspect-ratio:4/3;margin-top:28px;max-width:520px}
-.loyal-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
-.card6{background:repeating-linear-gradient(-45deg,#fff 0 18px,#FAFAFA 18px 36px);border:2px solid var(--coal);border-radius:14px;padding:clamp(20px,3vw,34px);display:grid;gap:20px;box-shadow:10px 10px 0 var(--blue)}
-.card6 .top{display:flex;justify-content:space-between;align-items:center}
-.card6 .top b{font-family:var(--f-display);font-size:30px;letter-spacing:.06em}
-.stamps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.stamps span{aspect-ratio:1;border-radius:50%;border:2px dashed #A9A9A9;display:grid;place-items:center;font-family:var(--f-display);font-size:18px;color:#A9A9A9}
-.stamps span.on{border:2px solid var(--red);background:var(--red);color:#fff;transform:rotate(-12deg)}
-.stamps span:last-child{border-color:var(--blue);color:var(--blue)}
-.stamps span:last-child.on{background:var(--blue);border-color:var(--blue);color:#fff}
-@media (max-width:860px){.loyal{grid-template-columns:1fr}}
-
-/* prices */
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}
-.pr-row{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--dline)}
-.pr-row span:first-child{font-family:var(--f-display);font-size:22px;text-transform:uppercase}
-.pr-row i{flex:1;border-bottom:2px dotted #4A4A4A;transform:translateY(-6px)}
-.pr-row b{font-variant-numeric:tabular-nums}
-@media (max-width:760px){.prices{grid-template-columns:1fr}}
-
-footer{background:var(--coal);color:var(--dmuted);padding-block:40px;border-top:1px solid var(--dline);font-size:15px}
-.f-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-footer b{color:#fff;display:block}
-footer a{color:#fff}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pole .glass{animation:none}*{transition:none!important}}
+/* kartica */
+.kar{background:var(--koza);padding:clamp(56px,8vw,110px) 0}
+.kar__r{display:grid;gap:30px}
+.kar canvas{width:100%;height:auto;aspect-ratio:6/1.15;display:block}
+.kar__d{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}.kar p{font-size:20px;max-width:38ch}
+.kar__b span{white-space:nowrap}.kar__b{display:flex;align-items:center;gap:18px;font-weight:650;font-size:20px}
+@media(max-width:699px){.kar canvas{aspect-ratio:3/2.1}}
+.pod{background:var(--kosa);color:#fff;padding:54px 0}.pod .o{display:grid;gap:26px}.pod b{display:block;font-size:20px}.pod span,.pod a{color:#e9dcd3}
+@media(min-width:800px){.pod .o{grid-template-columns:repeat(4,1fr)}}
+.pruga{height:18px;background:var(--stub);background-size:51px 51px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
 <link rel="stylesheet" href="../../js/meni.css">
-<style>/* izbor jezika u zaglavlju */
-html header .jezik{--jz-r:0px}@media (max-width:960px){html .menu{display:none}html .nav>.jezik{margin-left:auto}html .nav>.btn{margin-left:0}}@media (max-width:430px){html .nav{gap:8px}html:not([lang="sr-Latn"]) .nav>.btn{display:none}}@media (max-width:374px){html .nav>.btn{display:none}}html .tot{flex-wrap:wrap;gap:0 12px}@media (max-width:374px){html .nav .logo{font-size:23px;gap:8px}html .tot b{font-size:38px}html .summary>*{min-width:0}html .summary .btn{white-space:normal}}html .summary{grid-template-columns:minmax(0,1fr)}@media (max-width:374px){html h2{font-size:38px}}@media (max-width:430px){html .sty b,html .styles b,html .svc button>*{overflow-wrap:anywhere}}</style>
 <script src="../../js/jezik-rano.js" data-sajt="brica"></script>
 <script src="../../js/prelaz.js"></script>
 </head>
 <body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#top"><span class="mini-pole" aria-hidden="true"></span>BRICA</a>
-    <nav class="menu" aria-label="Sekcije"><a href="#try">Proba</a><a href="#place">Salon</a><a href="#masters">Majstori</a><a href="#book">Zakazivanje</a><a href="#prices">Cene</a></nav>
-    <div data-jezik class="kratko"></div><a class="btn btn-red btn-sm" href="#book">Zakaži</a>
-  </div>
-</header>
-
 <main id="top">
-  <section class="hero">
-    <div class="hero-photo" aria-hidden="true"><img src="https://images.unsplash.com/photo-1672642150228-3fcd5826ec26?auto=format&fit=crop&w=1600&q=70" alt="" fetchpriority="high"></div>
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <h1>Čist fade.<br><span class="r">Bez čekanja.</span></h1>
-          <p class="lead">Berbernica u centru Sombora. Isprobajte frizuru na sajtu, izaberite majstora i termin za 30 sekundi i dođite pravo u stolicu.</p>
-          <div class="cta"><a class="btn btn-red" href="#try">Isprobaj frizuru</a><a class="btn btn-w" href="#book">Zakaži online</a></div>
-        </div>
-        <div class="pole" aria-hidden="true"><span class="cap t"></span><span class="glass"></span><span class="cap b"></span></div>
-      </div>
-      <div class="live">
-        <div><b class="r" id="freeToday">0</b><span>slobodnih termina danas</span></div>
-        <div><b>4</b><span>majstora u smeni</span></div>
-        <div><b>40 min</b><span>prosečno šišanje</span></div>
-        <div><b id="nowOpen">10–20</b><span>radno vreme, pon–sub</span></div>
-      </div>
-    </div>
-  </section>
+<section class="vrh"><div class="o">
+  <header class="zag"><span class="zag__m">Venac Radomira Putnika 8</span><nav aria-label="Sekcije"><a href="#sisanje">Šišanja i cene</a><a href="#termini">Termini</a><a href="#salon">Salon</a></nav><div data-jezik class="kratko"></div></header>
+  <div class="glava" id="glava"><canvas id="slovo" role="img" aria-label="Natpis Brica od kose koju možete da ošišate"></canvas>
+    <svg class="masinica" id="masinica" viewBox="0 0 74 176" aria-hidden="true"><defs><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#6b6f73"/><stop offset=".35" stop-color="#f4f6f7"/><stop offset=".7" stop-color="#b9bec2"/><stop offset="1" stop-color="#5c6064"/></linearGradient><linearGradient id="tl" x1="0" x2="1"><stop offset="0" stop-color="#0f0f12"/><stop offset=".4" stop-color="#3b3c43"/><stop offset="1" stop-color="#09090b"/></linearGradient></defs><path d="M9 4h4v8H9zM17 4h4v8h-4zM25 4h4v8h-4zM33 4h4v8h-4zM41 4h4v8h-4zM49 4h4v8h-4zM57 4h4v8h-4z" fill="#8a8f94"/><path d="M6 10h62l-3 15H9z" fill="url(#mt)"/><path d="M10 25h54l3 22-4 74c-1 26-9 50-26 50S12 147 11 121L7 47z" fill="url(#tl)"/><rect x="29" y="58" width="16" height="42" rx="8" fill="#fff"/><path d="M29 70l16-12v10L29 80z" fill="#C9271F"/><path d="M29 90l16-12v10L29 98z" fill="#234A9F"/><circle cx="37" cy="120" r="5" fill="#C9271F"/></svg></div>
+  <div class="vrh__d"><div><h1>Šišanje bez čekanja u centru Sombora</h1><p class="vrh__p">Uzmite mašinicu i pređite preko slova. Onda zakažite svoje šišanje.</p></div>
+  <div class="prvi"><fieldset class="nas"><legend>Nastavak</legend><label><input type="radio" name="nas" value="0" checked><b>0</b></label><label><input type="radio" name="nas" value="3"><b>3</b></label><label><input type="radio" name="nas" value="6"><b>6</b></label><label><input type="radio" name="nas" value="9"><b>9</b></label></fieldset><a class="dug" href="#termini" id="prviD">Zakažite termin</a><p id="prviT">Pogledajte slobodna mesta</p></div></div>
+</div></section>
 
-  <section id="try">
-    <div class="wrap try">
-      <div class="stage" id="stage" role="img" aria-label="Proba frizure">
-        <img class="ph on" data-s="fade" src="https://images.unsplash.com/photo-1578390432942-d323db577792?auto=format&fit=crop&w=900&h=1125&q=70" style="object-position:center 30%" alt="" loading="lazy">
-        <img class="ph" data-s="crop" src="https://images.unsplash.com/photo-1592061631928-0837e75fab3b?auto=format&fit=crop&w=900&h=1125&q=70" style="object-position:center 25%" alt="" loading="lazy">
-        <img class="ph" data-s="undercut" src="https://images.unsplash.com/photo-1456327102063-fb5054efe647?auto=format&fit=crop&w=900&h=1125&q=70" style="object-position:center 30%" alt="" loading="lazy">
-        <img class="ph" data-s="classic" src="https://images.unsplash.com/photo-1588153909116-0769ecca086d?auto=format&fit=crop&w=900&h=1125&q=70" style="object-position:center 30%" alt="" loading="lazy">
-        <img class="ph" data-s="buzz" src="https://images.unsplash.com/photo-1644199161554-f9e84cd64b7b?auto=format&fit=crop&w=900&h=1125&q=70" style="object-position:center 30%" alt="" loading="lazy">
-        <span class="tag" id="stTag">Fade</span>
-        <div class="bd" id="stBeard"><img id="stBeardImg" src="" alt=""></div>
-      </div>
-      <div>
-        <h2>Proba</h2>
-        <p class="muted" style="margin-top:18px;max-width:30em">Izaberite frizuru i bradu, pogledajte na živom primeru kako izgleda i zakažite jednim klikom.</p>
-        <div class="style-list" id="styles"></div>
-        <div class="beards" id="beards"><span>Brada:</span></div>
-        <div class="cta"><a class="btn btn-red" href="#book" id="tryBook">Zakaži fade</a></div>
-      </div>
-    </div>
-  </section>
+<section id="sisanje"><div class="o izb">
+  <div class="izb__s" id="slike" role="img" aria-label="Primer šišanja"></div>
+  <div><h2>Kako da vas ošišamo?</h2><div class="izb__l" id="lista"></div><div class="jz"><div data-valuta></div><p data-kurs></p></div></div>
+</div></section>
 
-  <section id="place" style="padding-bottom:0">
-    <div class="wrap">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px"><h2>Kako je kod nas</h2><p class="muted" style="max-width:24em">Cigla, kožne stolice, topli peškiri i bez žurbe.</p></div>
-      <div class="gal">
-        <figure><img src="https://images.unsplash.com/photo-1634480257305-7f4ca3582e6a?auto=format&fit=crop&w=1200&q=70" alt="Berber šiša mušteriju" loading="lazy"><figcaption><b>Fade za 45 minuta</b>Mašinica, makaze i stilizovanje</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1675599193990-33d71150902b?auto=format&fit=crop&w=700&q=70" alt="Berbernica sa zidom od cigle i stolicom" loading="lazy"><figcaption>Salon sa 4 stolice</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1494873446894-adbfecfc407a?auto=format&fit=crop&w=700&q=70" alt="Berber sređuje bradu mušteriji" loading="lazy"><figcaption>Kontura brade</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1523532931495-f51ebf4bc3a2?auto=format&fit=crop&w=1200&q=70" alt="Berber šiša mušteriju" loading="lazy"><figcaption><b>Majstori sa 5+ godina iskustva</b>Znaju kako kosa treba da legne</figcaption></figure>
-      </div>
-    </div>
-  </section>
+<section class="tab" id="termini"><div class="o">
+  <h2>Slobodna mesta</h2>
+  <div class="dani" id="dani" role="group" aria-label="Dan"></div>
+  <div id="tabla"></div>
+  <p class="leg"><span><i></i>Slobodno</span><span><i class="z"></i>Zauzeto</span><span><i class="v"></i>Vaš termin</span></p>
+  <div class="pot"><div aria-live="polite"><h3>Vaš termin</h3><dl><dt>Usluga</dt><dd id="pU"></dd><dt>Berberin</dt><dd id="pB"></dd><dt>Kada</dt><dd id="pK"></dd><dt>Trajanje</dt><dd id="pT"></dd><dt>Ukupno</dt><dd class="uk" id="pC"></dd></dl></div>
+  <form id="forma" novalidate><label>Ime<input id="fI" autocomplete="name"></label><label>Telefon<input id="fT" type="tel" autocomplete="tel" placeholder="+381 64 000 0000"></label><p class="err" id="fE" role="alert"></p><button class="dug">Zakažite ovaj termin</button><p class="ok" id="fO" hidden>Termin je upisan u demo tablu. Na pravom sajtu berberin bi sada dobio poruku na Viber.</p></form></div>
+</div></section>
 
-  <section class="dark" id="masters">
-    <div class="wrap">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px"><h2>Majstori</h2><p class="muted" style="max-width:24em">Svako ima svoju specijalnost. Ako ne znate koga da izaberete, zakažite kod prvog slobodnog.</p></div>
-      <div class="masters" id="masterList"></div>
-    </div>
-  </section>
+<section id="salon"><div class="o kod">
+  <div><h2>Dve ulice od gužve, bez reda na vratima</h2><p>Tri stolice, topli peškir i kafa. Svako dolazi u svoje vreme, zato niko ne čeka.</p></div>
+  <figure class="kod__b"><img src="https://images.unsplash.com/photo-1634480257305-7f4ca3582e6a?auto=format&amp;fit=crop&amp;w=900&amp;q=72" alt="Berberin šiša mušteriju" loading="lazy" width="900" height="1125"></figure>
+  <figure class="kod__a"><img src="https://images.unsplash.com/photo-1675599193990-33d71150902b?auto=format&amp;fit=crop&amp;w=1200&amp;h=900&amp;q=72" alt="Salon sa berberskom stolicom" loading="lazy" width="1200" height="900"></figure>
+</div></section>
 
-  <section id="book">
-    <div class="wrap">
-      <h2 style="margin-bottom:40px">Zakazivanje u 3 koraka</h2>
-      <div class="book">
-        <div>
-          <div class="step"><div class="step-h"><i>01</i><h3>Usluge</h3></div><div class="svc" id="svc"></div></div>
-          <div class="step"><div class="step-h"><i>02</i><h3>Majstor</h3></div><div class="chips" id="bar"></div></div>
-          <div class="step"><div class="step-h"><i>03</i><h3>Dan i vreme</h3></div><div class="chips" id="days"></div><div class="slots" id="slots"></div></div>
-        </div>
-        <aside class="summary" aria-live="polite">
-          <h3>Vaš termin</h3>
-          <div class="sr"><span>Usluge</span><span id="sSvc">—</span></div>
-          <div class="sr"><span>Majstor</span><span id="sBar">—</span></div>
-          <div class="sr"><span>Kada</span><span id="sTime">—</span></div>
-          <div class="sr"><span>Trajanje</span><span id="sDur">—</span></div>
-          <div class="tot"><span>Ukupno</span><b id="sTot">0 din</b></div>
-          <input id="bName" placeholder="Ime" autocomplete="name" aria-label="Ime">
-          <input id="bPhone" type="tel" placeholder="+381 64 000 0000" autocomplete="tel" aria-label="Telefon">
-          <p class="err" id="bErr" hidden></p>
-          <button class="btn btn-red" type="button" id="bBtn">Potvrdi termin</button>
-          <div class="ok" id="bOk" hidden></div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap loyal">
-      <div><h2>Šesto šišanje na poklon</h2><p class="muted" style="margin-top:18px;max-width:28em">Kartica se puni sama, po broju telefona. Na svakih pet dolazaka šesti je besplatan. Kliknite na dugme i pogledajte kako radi.</p><div class="cta"><button class="btn btn-w" type="button" id="stampBtn">Označi dolazak</button></div><div class="loyal-photo"><img src="https://images.unsplash.com/photo-1621645582931-d1d3e6564943?auto=format&fit=crop&w=900&q=70" alt="Berberska stolica" loading="lazy"></div></div>
-      <div class="card6"><div class="top"><b>BRICA</b><span class="mini-pole" aria-hidden="true"></span></div><div class="stamps" id="stamps" aria-live="polite"></div><p id="stampMsg" style="font-weight:700">Dolazaka: 2 od 5</p></div>
-    </div>
-  </section>
-
-  <section class="dark" id="prices">
-    <div class="wrap">
-      <h2 style="margin-bottom:40px">Cene</h2><div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
-      <div class="prices" id="priceList"></div>
-    </div>
-  </section>
+<section class="kar"><div class="o kar__r"><h2>Šesto šišanje je na nas</h2><canvas id="kartica" role="img" aria-label="Šest polja kartice, po jedno za svaki dolazak"></canvas>
+  <div class="kar__d"><p>Kartica se vodi po broju telefona, ne nosite je sa sobom. Dodirnite dugme i ošišajte sledeće polje.</p><div class="kar__b"><span id="kT" aria-live="polite">Dolazaka: 2 od 6</span><button class="dug" id="kD" type="button">Označite dolazak</button></div></div></div></section>
 </main>
-
-<footer>
-  <div class="wrap f-row">
-    <div><b>Brica</b>Venac Radomira Putnika 8, Sombor, ulaz iz dvorišta</div>
-    <div><b>Radno vreme</b>Pon–Pet 10–20, Sub 9–17</div>
-    <div><b>Kontakt</b>+381 60 000 0101 · @brica.sombor</div>
-    <div><b>Demo projekat</b>Firma je izmišljena · <a href="../../index.html">dizajn: Milan i Arči</a><br>Foto: Unsplash</div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var STYLES=[['fade','Fade','Postepen prelaz od kože do dužine',1200,45],['crop','Crop','Kratka teksturisana sa šiškama',1100,40],['undercut','Andercat','Duga kosa gore, obrijane strane',1300,50],['classic','Klasika','Razdeljak sa strane, makaze',1000,40],['buzz','Na mašinicu','Ista dužina po celoj glavi',700,20]];
-  var BEARDS=[['none','Bez brade',''],['stubble','Strnjika','https://images.unsplash.com/photo-1704572636607-78b65b21b165?auto=format&fit=crop&w=400&h=400&q=70'],['full','Brada','https://images.unsplash.com/photo-1630827020718-3433092696e7?auto=format&fit=crop&w=400&h=400&q=70']];
-  var st={style:'fade',beard:'none'};
-  function drawTry(){[].slice.call(document.querySelectorAll('#stage .ph')).forEach(function(i){i.classList.toggle('on',i.dataset.s===st.style)});
-    var b=BEARDS.filter(function(x){return x[0]===st.beard})[0],bd=document.getElementById('stBeard');if(b[2])document.getElementById('stBeardImg').src=b[2];bd.classList.toggle('on',!!b[2]);
-    document.getElementById('stTag').textContent=STYLES.filter(function(x){return x[0]===st.style})[0][1]+(b[2]?' + '+b[1].toLowerCase():'');
-    var box=document.getElementById('styles');box.innerHTML='';STYLES.forEach(function(s){var el=document.createElement('button');el.type='button';el.className='style';el.setAttribute('aria-pressed',s[0]===st.style);el.innerHTML='<b></b><small></small><span class="p">'+rub(s[3])+'</span>';el.querySelector('b').textContent=s[1];el.querySelector('small').textContent=s[2]+' · '+s[4]+' min';el.onclick=function(){st.style=s[0];drawTry()};box.appendChild(el)});
-    var bb=document.getElementById('beards');[].slice.call(bb.querySelectorAll('button')).forEach(function(x){x.remove()});BEARDS.forEach(function(x){var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=x[1];c.setAttribute('aria-pressed',x[0]===st.beard);c.onclick=function(){st.beard=x[0];drawTry()};bb.appendChild(c)});
-    var s=STYLES.filter(function(x){return x[0]===st.style})[0];document.getElementById('tryBook').textContent='Zakaži: '+s[1].toLowerCase()+(st.beard!=='none'?' i brada':'');
-    document.getElementById('stage').setAttribute('aria-label','Proba: '+s[1]+(st.beard!=='none'?', '+BEARDS.filter(function(x){return x[0]===st.beard})[0][1].toLowerCase():''));
-  }
-  var rub=function(n){return n.toLocaleString('sr-RS')+' din'};
-
-  /* services & booking */
-  var SVC=[['fade','Fade',1200,45],['crop','Crop',1100,40],['undercut','Andercat',1300,50],['classic','Klasika',1000,40],['buzz','Na mašinicu',700,20],['beard','Brada i kontura',700,25],['towel','Brijanje uz topli peškir',900,30],['kids','Dečje šišanje',800,30]];
-  var BAR=[['Bilo ko','Prvi slobodan'],['Marko','Fade i crop',7],['Nikola','Klasika i brada',5],['Stefan','Duga kosa',9]];
-  var DN=['Ned','Pon','Uto','Sre','Čet','Pet','Sub'];
-  var bk={svc:['fade'],bar:0,day:0,slot:null},booked={};
-  function days(){var o=[],d=new Date();d.setHours(0,0,0,0);while(o.length<7){if(d.getDay()!==0)o.push(new Date(d));d.setDate(d.getDate()+1)}return o}
-  var DAYS=days();
-  function isToday(d){return d.toDateString()===new Date().toDateString()}
-  function slots(di,bi){var dt=DAYS[di],sat=dt.getDay()===6,a=sat?9:10,e=sat?17:20,o=[];for(var h=a;h<e;h++)for(var m=0;m<60;m+=30){var t=(h<10?'0':'')+h+':'+(m?'30':'00'),seed=(dt.getDate()*31+h*7+m+bi*13)%9,tk=seed<3||booked[di+'|'+bi+'|'+t];if(isToday(dt)){var n=new Date();if(h<n.getHours()||(h===n.getHours()&&m<=n.getMinutes()))tk=true}o.push([t,!!tk])}return o}
-  function chips(id,items,cb){var b=document.getElementById(id);b.innerHTML='';items.forEach(function(it){var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=it.t;c.setAttribute('aria-pressed',it.on);c.onclick=function(){cb(it.v)};b.appendChild(c)})}
-  function renderBook(){
-    var box=document.getElementById('svc');box.innerHTML='';SVC.forEach(function(s){var on=bk.svc.indexOf(s[0])>-1,b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',on);b.innerHTML='<span class="box">'+(on?'✓':'')+'</span><span><span class="n"></span><small>'+s[3]+' min</small></span><span class="pr">'+rub(s[2])+'</span>';b.querySelector('.n').textContent=s[1];b.onclick=function(){var k=bk.svc.indexOf(s[0]);k>-1?bk.svc.splice(k,1):bk.svc.push(s[0]);renderBook()};box.appendChild(b)});
-    chips('bar',BAR.map(function(b,i){return{t:b[0],v:i,on:i===bk.bar}}),function(v){bk.bar=v;bk.slot=null;renderBook()});
-    chips('days',DAYS.map(function(d,i){return{t:(isToday(d)?'Danas':DN[d.getDay()])+' '+d.getDate(),v:i,on:i===bk.day}}),function(v){bk.day=v;bk.slot=null;renderBook()});
-    var sl=document.getElementById('slots');sl.innerHTML='';var bi=bk.bar||1,any=false;slots(bk.day,bi).forEach(function(s){var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=s[0];b.disabled=s[1];if(!s[1])any=true;b.setAttribute('aria-pressed',bk.slot===s[0]);b.onclick=function(){bk.slot=s[0];renderBook()};sl.appendChild(b)});
-    if(!any){var p=document.createElement('p');p.className='muted';p.style.gridColumn='1/-1';p.textContent='Za ovaj dan nema slobodnih termina. Izaberite drugi dan.';sl.appendChild(p)}
-    var tot=0,dur=0,names=[];bk.svc.forEach(function(id){var s=SVC.filter(function(x){return x[0]===id})[0];tot+=s[2];dur+=s[3];names.push(s[1])});
-    document.getElementById('sSvc').textContent=names.length?names.join(' + '):'—';
-    document.getElementById('sBar').textContent=BAR[bk.bar][0];
-    var d=DAYS[bk.day];document.getElementById('sTime').textContent=bk.slot?(isToday(d)?'Danas':DN[d.getDay()]+' '+d.getDate())+' u '+bk.slot:'—';
-    document.getElementById('sDur').textContent=dur?dur+' min':'—';document.getElementById('sTot').textContent=rub(tot);
-    var fe=document.getElementById('freeToday');if(!isToday(DAYS[0])){fe.textContent='Ned';fe.nextElementSibling.textContent='danas ne radimo, zakazivanje za sutra je otvoreno'}else{var n=0;[1,2,3].forEach(function(b){slots(0,b).forEach(function(s){if(!s[1])n++})});fe.textContent=n}
-  }
-  document.getElementById('bBtn').onclick=function(){var n=document.getElementById('bName').value.trim(),ph=document.getElementById('bPhone').value.replace(/\D/g,''),e=document.getElementById('bErr'),ok=document.getElementById('bOk');
-    var m=!bk.svc.length?'Izaberite bar jednu uslugu.':!bk.slot?'Izaberite vreme.':!n?'Unesite ime.':ph.length<10?'Unesite broj telefona.':'';e.hidden=!m;e.textContent=m;ok.hidden=!!m;if(m)return;
-    booked[bk.day+'|'+(bk.bar||1)+'|'+bk.slot]=true;ok.textContent=n+', čekamo vas u '+bk.slot+'. (Demo: termin nije nigde poslat.)';bk.slot=null;renderBook()};
-  document.getElementById('tryBook').addEventListener('click',function(){bk.svc=[st.style];if(st.beard!=='none')bk.svc.push('beard');renderBook()});
-
-  /* masters */
-  var ml=document.getElementById('masterList');[['Marko','Fade i crop','7 godina za stolicom. Najčistiji prelazi u gradu.','1553521041-d168abd31de3'],['Nikola','Klasika i brada','5 godina. Brijač, topli peškir i savršena kontura.','1627100232173-acf3733f02bc'],['Stefan','Duga kosa','9 godina. Andercat, feniranje i sve duže od pet centimetara.','1587776535733-b4c80a99ef82']].forEach(function(m,i){
-    var el=document.createElement('div');el.className='master';
-    el.innerHTML='<div class="ava"><img src="https://images.unsplash.com/photo-'+m[3]+'?auto=format&fit=crop&w=700&h=525&q=70" alt="" loading="lazy"></div><span class="role"></span><h3></h3><p></p>';
-    el.querySelector('.role').textContent=m[1];el.querySelector('h3').textContent=m[0];el.querySelector('p').textContent=m[2];ml.appendChild(el)});
-
-  /* loyalty */
-  var visits=2;function drawStamps(){var s=document.getElementById('stamps');s.innerHTML='';for(var i=1;i<=6;i++){var e=document.createElement('span');e.textContent=i===6?'★':i;if(i<=visits)e.className='on';s.appendChild(e)}
-    document.getElementById('stampMsg').textContent=visits>=6?'Šesto šišanje je besplatno! Kartica kreće ispočetka.':visits===5?'Sledeće šišanje na poklon':'Dolazaka: '+visits+' od 5';
-    document.getElementById('stampBtn').textContent=visits>=6?'Kreni ispočetka':'Označi dolazak'}
-  document.getElementById('stampBtn').onclick=function(){visits=visits>=6?0:visits+1;drawStamps()};
-
-  /* prices */
-  var pl=document.getElementById('priceList');SVC.forEach(function(s){var r=document.createElement('div');r.className='pr-row';r.innerHTML='<span></span><i></i><b>'+rub(s[2])+'</b>';r.firstChild.textContent=s[1];pl.appendChild(r)});
-
-  drawTry();renderBook();drawStamps();
-})();
-</script>
-<!-- Milan i Arči: nazad na portfolio -->
+<div class="pruga" aria-hidden="true"></div>
+<footer class="pod"><div class="o"><div><b>Brica</b><span>Venac Radomira Putnika 8, Sombor, ulaz iz dvorišta</span></div><div><b>Radno vreme</b><span>Pon–Pet 10–20, Sub 9–17</span></div><div><b>Kontakt</b><span>+381 60 000 0101</span></div><div><b>Demo projekat</b><a href="../../index.html">dizajn: Milan i Arči</a><br><span>Foto: Unsplash</span></div></div></footer>
+<script src="kosa.js"></script>
+<script src="brica.js"></script>
 <div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
 <script>window.JZ_CENE={}</script>
 <script src="prevodi.js"></script>

@@ -126,9 +126,9 @@ const pocetna = (P, j) => {
   });
 };
 export const DANI = j => `var RV=${JSON.stringify(RADNO.map(r => [r.dani, r.od, r.do]))},EN=${j},DN=EN?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['nedelja','ponedeljak','utorak','sreda','četvrtak','petak','subota'];
-function dani(){var o=[],s=new Date();for(var i=0;i<8&&o.length<7;i++){var d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i);if(vremena(d).length)o.push(d)}return o}
-function imeDana(d,k){var s=new Date();s.setHours(0,0,0,0);var r=Math.round((d-s)/864e5);var n=r===0?(EN?'Today':'Danas'):r===1?(EN?'Tomorrow':'Sutra'):DN[d.getDay()];n=n.charAt(0).toUpperCase()+n.slice(1);return k?n:n+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'}
-function vremena(d){var r=RV.filter(function(a){return a[0].indexOf(d.getDay())>-1})[0],o=[],s=new Date(),g=d.toDateString()===s.toDateString()?s.getHours()+s.getMinutes()/60+.5:0;for(var h=r[1]+1;h<=r[2]-1.5;h+=.5)if(h>=g)o.push(Math.floor(h)+'.'+(h%1?'30':'00'));return o}`;
+function dani(){var o=[],s=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Belgrade'}));for(var i=0;i<8&&o.length<7;i++){var d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i);if(vremena(d).length)o.push(d)}return o}
+function imeDana(d,k){var s=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Belgrade'}));s.setHours(0,0,0,0);var r=Math.round((d-s)/864e5);var n=r===0?(EN?'Today':'Danas'):r===1?(EN?'Tomorrow':'Sutra'):DN[d.getDay()];n=n.charAt(0).toUpperCase()+n.slice(1);return k?n:n+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'}
+function vremena(d){var r=RV.filter(function(a){return a[0].indexOf(d.getDay())>-1})[0],o=[],s=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Belgrade'})),g=d.toDateString()===s.toDateString()?s.getHours()+s.getMinutes()/60+.5:0;for(var h=r[1]+1;h<=r[2]-1.5;h+=.5)if(h>=g)o.push(Math.floor(h)+'.'+(h%1?'30':'00'));return o}`;
 const brzoJs = j => `${DANI(j)}
 (function(){var a=document.getElementById('b-dan'),b=document.getElementById('b-vreme'),L=dani();a.innerHTML=L.map(function(d,i){return '<option value="'+i+'">'+imeDana(d)+'</option>'}).join('');function v(){var l=vremena(L[a.value]);b.innerHTML=l.map(function(x){return '<option>'+x+'</option>'}).join('');if(l.indexOf('18.00')>-1)b.value='18.00'}a.onchange=v;v()})();`;
 const pocetnaJs = j => brzoJs(j) + `

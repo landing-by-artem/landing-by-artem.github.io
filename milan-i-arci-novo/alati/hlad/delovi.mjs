@@ -24,7 +24,7 @@ export const demo = (paket, cena, dub, j = 0) => j
   ? `<p class="demo"><a href="${dub}../../index.html#paketi">Milan i Arči</a>: demo for an invented café, package <b>${paket}</b>, ${cena} RSD</p>`
   : `<p class="demo"><a href="${dub}../../index.html#paketi">Milan i Arči</a>: demo za izmišljeni kafić, paket <b>${paket}</b>, ${cena} din</p>`;
 /* stanje „otvoreno“, današnji red i deo dana */
-export const SAT = `(function(){var R=${JSON.stringify(RADNO.map(r => [r.dani, r.od, r.do]))},D=new Date(),d=D.getDay(),h=D.getHours()+D.getMinutes()/60,en=document.documentElement.lang==='en',r=R.filter(function(a){return a[0].indexOf(d)>-1})[0],o=h>=r[1]&&h<r[2],s=R.filter(function(a){return a[0].indexOf((d+1)%7)>-1})[0];
+export const SAT = `(function(){var R=${JSON.stringify(RADNO.map(r => [r.dani, r.od, r.do]))},D=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Belgrade'})),d=D.getDay(),h=D.getHours()+D.getMinutes()/60,en=document.documentElement.lang==='en',r=R.filter(function(a){return a[0].indexOf(d)>-1})[0],o=h>=r[1]&&h<r[2],s=R.filter(function(a){return a[0].indexOf((d+1)%7)>-1})[0];
 document.querySelectorAll('[data-stanje]').forEach(function(e){e.className='stanje'+(o?'':' ne');e.lastChild.textContent=o?(en?'Open until '+r[2]:'Otvoreno do '+r[2]+' h'):(h<r[1]?(en?'Opens at '+r[1]:'Otvaramo u '+r[1]+' h'):(en?'Opens tomorrow at '+s[1]:'Otvaramo sutra u '+s[1]+' h'))});
 document.querySelectorAll('[data-dani]').forEach(function(e){if(e.dataset.dani.split(',').indexOf(''+d)>-1)e.setAttribute('aria-current','date')});
 var p=h>=5&&h<12?'jutro':h>=12&&h<18?'podne':'vece';document.documentElement.dataset.deo=p;document.querySelectorAll('[data-deo-dana="'+p+'"]').forEach(function(e){e.classList.add('sada')})})();`;

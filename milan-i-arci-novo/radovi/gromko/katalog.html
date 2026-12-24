@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="sr-Latn">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10,17 +10,15 @@
 <meta name="apple-mobile-web-app-title" content="Glasno">
 <title>Katalog — GLASNO</title>
 <meta name="description" content="Demo sajt: katalog ulične odeće GLASNO sa filterima i sortiranjem.">
-<link rel="stylesheet" href="../../fonts/s/rubik-mono-one.css"><link rel="stylesheet" href="../../fonts/s/rubik.css">
+<link rel="stylesheet" href="../../fonts/s/roboto-flex-wdth.css">
 <link rel="stylesheet" href="gromko.css">
 <script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
 <link rel="stylesheet" href="../../js/meni.css">
-<style>/* izbor jezika u zaglavlju */
-html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (max-width:1100px){html .menu{order:3;width:100%;min-width:0;margin:0 0 10px;overflow-x:auto;flex-wrap:nowrap}html .menu a{white-space:nowrap}html .nav>.jezik{margin-left:auto}html .nav>.cart-link{margin-left:0}}@media (max-width:430px){html .nav{gap:6px 8px}html .nav .logo{font-size:20px}html .cart-link{padding:7px 11px;font-size:14px;gap:6px}}@media (max-width:480px){html[lang^="sk"] .hero h1{font-size:min(44px,10vw)}}</style>
+<style>/* izbor jezika u zaglavlju */html header .jezik{--jz-r:99px}@media(max-width:374px){html .cart-link{padding:0 13px}}</style>
 <script src="../../js/jezik-rano.js" data-sajt="gromko"></script>
 <script src="../../js/prelaz.js"></script>
 </head>
 <body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
-<div class="topbar">Besplatna dostava od 7.000 din · Probaš pre plaćanja</div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="index.html">GLASNO</a>
@@ -36,16 +34,15 @@ html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (ma
 </header>
 
 <main>
-  <div class="page-head"><div class="wrap"><span class="sticker">Drop br. 7</span><h1 style="margin-top:16px" id="title">Katalog</h1></div></div>
-  <div class="marquee" aria-hidden="true"><div class="track"><span>Šijemo u malim serijama</span><span>Probaš pre plaćanja</span><span>Povrat 14 dana</span><span>Šijemo u malim serijama</span><span>Probaš pre plaćanja</span><span>Povrat 14 dana</span></div></div>
-  <section>
+  <div class="page-head"><div class="wrap"><h1 id="title">Ceo katalog</h1></div></div>
+  <section class="kat">
     <div class="wrap">
       <div class="jz-cene"><div data-valuta></div><p data-kurs></p></div>
       <div class="filters">
         <div class="chips" id="chips" role="group" aria-label="Kategorija"></div>
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="count" id="count"></span>
           <label for="sort" class="count">Sortiranje</label>
-          <select class="sel" id="sort"><option value="pop">Popularno</option><option value="cheap">Prvo jeftinije</option><option value="exp">Prvo skuplje</option></select>
+          <select class="sel" id="sort"><option value="glas">Prvo najglasnije</option><option value="pop">Popularno</option><option value="cheap">Prvo jeftinije</option><option value="exp">Prvo skuplje</option></select>
         </div>
       </div>
       <div class="grid" id="grid"></div>
@@ -53,14 +50,14 @@ html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (ma
   </section>
 </main>
 
-<footer><div class="wrap"><span>GLASNO · ulična odeća</span><span>Demo projekat · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+<footer><div class="wrap"><span>Glasno, ulična odeća iz Novog Sada</span><span>Demo projekat, dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
 <script src="gromko.js"></script>
 <script>
 (function(){
-  var q=new URLSearchParams(location.search),cat=q.get('cat')||'',sort='pop';
+  var q=new URLSearchParams(location.search),cat=q.get('cat')||'',sort='glas';
   if(!G.CATS[cat])cat='';
   function render(){
-    var list=G.P.filter(function(p){return !cat||p.cat===cat}).sort(function(a,b){return sort==='cheap'?a.price-b.price:sort==='exp'?b.price-a.price:b.pop-a.pop});
+    var list=G.P.filter(function(p){return !cat||p.cat===cat}).sort(function(a,b){return sort==='cheap'?a.price-b.price:sort==='exp'?b.price-a.price:sort==='glas'?b.glas-a.glas:b.pop-a.pop});
     var g=document.getElementById('grid');g.innerHTML='';list.forEach(function(p){g.appendChild(G.card(p))});
     var n=list.length;document.getElementById('count').textContent=n+' '+(n===1?'proizvod':n<5?'proizvoda':'proizvoda');
     document.getElementById('title').textContent=cat?G.CATS[cat]:'Ceo katalog';

@@ -27,13 +27,17 @@ Dnevnik rada za Klod kod Artjoma i kod Milana. Pročitaj ceo fajl, nađi prvu st
 - [x] Kvadrat: 3D kuća koja se zida blok po blok i menja mere sa kalkulatorom.
 - [x] Naboj: naslovi u jednoj boji, bez etiketa. Svih 5 radova: lokalni fontovi, prelaz sa početne.
 - [x] Svi demoi: dugme „Svi radovi“ više ne pokriva dugmad sajta, sada je u traci na vrhu. Fontovi više ne idu sa Google-a.
-- [x] Pregledači bez WebGL-a dobijaju slike iz iste 3D scene (Kvadrat, Hlad Maks). Snima ih `alati/rezervne-slike.py`; pokreni ponovo ako se menja model.
-- [x] Kopija za pregled: https://landing-by-artem.github.io/milan-i-arci-novo/ (folder `milan-i-arci-novo` u nalogu landing-by-artem).
 - [x] Bršljan, Kutijica, Zrno: izbačene izmišljene ocene i utisci.
 
+- [x] Pregledači bez WebGL-a dobijaju slike iz iste 3D scene (Kvadrat, Hlad Maks). Snima ih `alati/rezervne-slike.py`; pokreni ponovo ako se menja model.
+- [x] Kopija za pregled: https://landing-by-artem.github.io/milan-i-arci-novo/ (folder `milan-i-arci-novo` u nalogu landing-by-artem).
+- [x] Brica od nule: ime od kose koju posetilac šiša (`radovi/brica/kosa.js`), lista šišanja = cenovnik, tabla slobodnih mesta za tri berberina, kartica od šest pramenova.
+- [x] Glasno od nule: jačina zvuka pojačava slova i boju i naduvava duks (16 kadrova). Svih 8 proizvoda u svim bojama je 3D odeća, pravi je `alati/odeca/sve.py` (Blender tkanina pod pritiskom). Nova boja ili proizvod: dopuni `vrste()` u `odeca.py` i listu `P` u `sve.py`.
+- [x] Početna posle tuđeg pregleda: paketi krenu od toga šta gost dobija, tabela ima samo razlike, u Maks paketu piše šta je u ceni a šta posebno košta, dodata pitanja pred odluku. „Otvoreno sada“ i termini rade po beogradskom vremenu.
+- [x] 3D na početnoj se na slabom telefonu učitava tek na dodir (do tada slika).
+
 ## Sledeće
-- [ ] Brica: hero sa pravim 3D stubom i mirnijom tipografijom; pregledati sve sekcije na telefonu.
-- [ ] Glasno: prave fotografije ili 3D duks umesto crteža; proveriti sve 4 strane.
+- [ ] Artjom i Milan da potvrde: nema mesečnih troškova i hosting je u ceni; koliko košta izmena menija posle objave; „oko 7 dana“ su kalendarski ili radni dani; u Maks ide kartica od 6.000 (ne ona sa fotografisanjem) i L stalak.
 - [x] Nebo: prvi ekran posvetljen, soba se sada vidi, naslov ostaje čitljiv.
 - [ ] Bršljan, Bistrina, Kutijica, Zrno, Etar, Staza, Polok (lista „za svoju struku“): i dalje liče jedan na drugi. Jedan po jedan, svaki sa svojom idejom i rasporedom.
 - [ ] Skinuti slike za Hlad lokalno: `FOTO=1 node alati/hlad/gradi.mjs` (treba mreža do images.unsplash.com).

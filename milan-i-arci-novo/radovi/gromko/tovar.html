@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="sr-Latn">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10,17 +10,15 @@
 <meta name="apple-mobile-web-app-title" content="Glasno">
 <title>Proizvod — GLASNO</title>
 <meta name="description" content="Demo sajt: stranica proizvoda sa izborom boje, veličine i predlogom prema visini i težini.">
-<link rel="stylesheet" href="../../fonts/s/rubik-mono-one.css"><link rel="stylesheet" href="../../fonts/s/rubik.css">
+<link rel="stylesheet" href="../../fonts/s/roboto-flex-wdth.css">
 <link rel="stylesheet" href="gromko.css">
 <script>if(self!==top)document.documentElement.classList.add("embed")</script><style>html.embed,html.embed *{scrollbar-width:none}html.embed ::-webkit-scrollbar{display:none}</style>
 <link rel="stylesheet" href="../../js/meni.css">
-<style>/* izbor jezika u zaglavlju */
-html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (max-width:1100px){html .menu{order:3;width:100%;min-width:0;margin:0 0 10px;overflow-x:auto;flex-wrap:nowrap}html .menu a{white-space:nowrap}html .nav>.jezik{margin-left:auto}html .nav>.cart-link{margin-left:0}}@media (max-width:430px){html .nav{gap:6px 8px}html .nav .logo{font-size:20px}html .cart-link{padding:7px 11px;font-size:14px;gap:6px}}@media (max-width:480px){html[lang^="sk"] .hero h1{font-size:min(44px,10vw)}}</style>
+<style>/* izbor jezika u zaglavlju */html header .jezik{--jz-r:99px}@media(max-width:374px){html .cart-link{padding:0 13px}}</style>
 <script src="../../js/jezik-rano.js" data-sajt="gromko"></script>
 <script src="../../js/prelaz.js"></script>
 </head>
 <body><div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000"><a href="../../index.html#radovi" style="color:#fff;font-weight:700;text-underline-offset:3px;margin-right:12px;white-space:nowrap">Svi radovi</a>Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div>
-<div class="topbar">Besplatna dostava od 7.000 din · Probaš pre plaćanja</div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="index.html">GLASNO</a>
@@ -47,7 +45,7 @@ html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (ma
         <h1 id="name">Proizvod</h1>
         <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="price" id="price"></span><s id="old" class="count"></s></div>
         <p id="desc" style="font-weight:500"></p>
-        <div class="opt"><span>Boja: <b id="colorName" style="text-transform:none;letter-spacing:0"></b></span><div class="swatches" id="swatches"></div></div>
+        <div class="opt"><span>Boja: <b id="colorName" style="font-weight:450"></b></span><div class="swatches" id="swatches"></div></div>
         <div class="opt"><span>Veličina</span><div class="chips" id="sizes" role="group" aria-label="Veličina"></div></div>
         <details class="helper" id="helper">
           <summary>Nađi veličinu po visini i težini</summary>
@@ -62,21 +60,21 @@ html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (ma
         </details>
         <div class="stock"><span id="stockTxt"></span><div class="stock-bar" aria-hidden="true"><i id="stockBar"></i></div></div>
         <p class="err" id="err" hidden></p>
-        <div class="cta-row" style="margin-top:0"><button class="btn btn-pink" type="button" id="add">U korpu</button><a class="btn btn-white" href="korzina.html">Idi u korpu</a></div>
+        <div class="cta-row" style="margin-top:0"><button class="btn" type="button" id="add">U korpu</button><a class="btn btn-obr" href="korzina.html">Idi u korpu</a></div>
       </div>
     </div>
   </div>
 
-  <section>
+  <section class="puna">
     <div class="wrap">
-      <div class="sec-head"><div><span class="sticker">Uz ovo se nosi</span><h2 style="margin-top:14px">Složi autfit</h2></div></div>
+      <div class="sec-head"><div><h2>Složi autfit</h2></div></div>
       <div class="grid" id="more"></div>
     </div>
   </section>
 </main>
 
-<div class="toast" id="toast" role="status"><span id="toastTxt">Dodato</span><a href="korzina.html">U korpu →</a></div>
-<footer><div class="wrap"><span>GLASNO · ulična odeća</span><span>Demo projekat · dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
+<div class="toast" id="toast" role="status"><span id="toastTxt">Dodato</span><a href="korzina.html">U korpu</a></div>
+<footer><div class="wrap"><span>Glasno, ulična odeća iz Novog Sada</span><span>Demo projekat, dizajn i izrada: <a href="../../index.html">Milan i Arči</a></span></div></footer>
 <script src="gromko.js"></script>
 <script>
 (function(){
@@ -90,16 +88,16 @@ html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (ma
   var cr=document.getElementById('crCat');cr.textContent=G.CATS[p.cat];cr.href='katalog.html?cat='+p.cat;
   document.getElementById('price').textContent=G.rub(p.price);
   document.getElementById('old').textContent=p.old?G.rub(p.old):'';
-  document.getElementById('desc').textContent=p.desc;
+  document.getElementById('desc').textContent=p.desc;document.getElementById('desc').insertAdjacentHTML('afterend',G.merac(p));
   if(p.cat==='acc')document.getElementById('helper').hidden=true;
   var stockLeft=p.stock;
   function stockFor(ci){return Math.max(1,stockLeft-ci*2)}
   function render(){
     var col=p.colors[st.ci];
-    var mp=document.getElementById('mainPic');mp.style.background=G.bg(p,st.ci);mp.innerHTML=(p.tag?'<span class="tag'+(p.tag==='Malo'?' pink':'')+'">'+p.tag+'</span>':'')+G.svg(p,col[1]);
+    var mp=document.getElementById('mainPic');mp.style.background=G.bg(p,st.ci);var k0=p.id+st.ci;if(mp.dataset.k!==k0){var prvi=!mp.dataset.k;mp.dataset.k=k0;mp.innerHTML=(p.tag?'<span class="tag">'+p.tag+'</span>':'')+G.slika(p,st.ci,1);if(!prvi)mp.querySelector('img').className='pop'}
     document.getElementById('colorName').textContent=col[0];
     var th=document.getElementById('thumbs');th.innerHTML='';
-    p.colors.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.style.background=G.bg(p,i);b.setAttribute('aria-pressed',i===st.ci);b.setAttribute('aria-label',c[0]);b.innerHTML=G.svg(p,c[1]);b.onclick=function(){st.ci=i;render()};th.appendChild(b)});
+    p.colors.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.style.background=G.bg(p,i);b.setAttribute('aria-pressed',i===st.ci);b.setAttribute('aria-label',c[0]);b.innerHTML=G.slika(p,i,1).replace(/alt="[^"]*"/,'alt=""');b.onclick=function(){st.ci=i;render()};th.appendChild(b)});
     var sw=document.getElementById('swatches');sw.innerHTML='';
     p.colors.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='swatch';b.style.background=c[1];b.setAttribute('aria-pressed',i===st.ci);b.setAttribute('aria-label',c[0]);b.onclick=function(){st.ci=i;render()};sw.appendChild(b)});
     var sz=document.getElementById('sizes');sz.innerHTML='';
@@ -110,8 +108,7 @@ html header .jezik{--jz-r:999px}html .jezik .jezik__b{font-weight:700}@media (ma
   function isOut(i){return p.stock<8&&SIZES.length>1&&(i===0||i===SIZES.length-1)}
   function rec(){
     var h=+document.getElementById('hH').value,w=+document.getElementById('hW').value,fit=+document.getElementById('hFit').value;
-    var i=w<55?0:w<65?1:w<76?2:w<88?3:w<100?4:5;if(h>188)i++;if(h<160)i--;if(p.type==='tee'||p.type==='hoodie')i-=0;i+=fit;
-    i=Math.max(0,Math.min(5,i));var s=SIZES[i];
+    var i=G.velicina(h,w,fit);var s=SIZES[i];
     var el=document.getElementById('rec');
     if(!h||!w){el.textContent='Unesi visinu i težinu.';return}
     if(isOut(i)){el.textContent='Odgovara ti '+s+', ali ta veličina je rasprodata. Piši nam u DM i javićemo kad stigne.';return}
