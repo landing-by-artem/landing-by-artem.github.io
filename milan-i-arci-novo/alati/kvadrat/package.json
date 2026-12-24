@@ -1,1 +1,0 @@
-{ "private": true, "type": "module", "scripts": { "build": "esbuild kuca.js --bundle --minify --format=iife --global-name=Kuca --outfile=../../radovi/kvadrat/kuca.js" }, "devDependencies": { "esbuild": "^0.25.0", "three": "0.188.0" } }
