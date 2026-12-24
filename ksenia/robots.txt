@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kseniyapodgornaya.ru/sitemap.xml
-Host: https://kseniyapodgornaya.ru
+Sitemap: https://kseniyapodgornaya.github.io/sitemap.xml
