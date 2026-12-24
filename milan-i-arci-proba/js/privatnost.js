@@ -249,13 +249,7 @@
  "При бронировании тура сайт просит указать имя и номер телефона, а также выбранные тур, дату и число участников.",
  "Keď si rezervujete túru, web žiada meno a telefónne číslo spolu s túrou, dátumom a počtom cestujúcich, ktoré si vyberiete.",
  "Când rezervați un tur, site-ul cere numele și numărul de telefon, împreună cu turul, data și numărul de călători alese."],
-"Kada se prijavite, sajt traži ime, broj za Viber, glavni cilj i paket koji izaberete.":[
- "When you sign up, the website asks for your name, Viber number, main goal and the package you choose.",
- "Jelentkezéskor az oldal nevet, Viber-számot, fő célt és a választott csomagot kéri.",
- "Wenn Sie sich anmelden, fragt die Website nach Name, Viber-Nummer, Hauptziel und dem gewählten Paket.",
- "При регистрации сайт просит указать имя, номер Viber, главную цель и выбранный пакет.",
- "Keď sa prihlásite, web žiada meno, číslo na Viber, hlavný cieľ a balík, ktorý si vyberiete.",
- "Când vă înscrieți, site-ul cere numele, numărul de Viber, obiectivul principal și pachetul ales."],
+"Kada pošaljete upit, sajt traži ime, broj telefona, cilj i članarinu koju izaberete.":["When you send an enquiry, the website asks for your name, phone number, goal and the membership you choose.","Érdeklődés küldésekor az oldal a nevét, telefonszámát, célját és a kiválasztott bérletet kéri.","Wenn Sie eine Anfrage senden, fragt die Website nach Name, Telefonnummer, Ziel und gewählter Mitgliedschaft.","Когда вы отправляете заявку, сайт запрашивает имя, номер телефона, цель и выбранный абонемент.","Keď pošlete dopyt, web si vyžiada meno, telefónne číslo, cieľ a členstvo, ktoré si vyberiete.","Când trimiteți o cerere, site-ul vă solicită numele, numărul de telefon, scopul și abonamentul ales."],
 "Kada poručujete, sajt traži ime i broj telefona, uz proizvode i način dostave. Visina i težina služe samo da se predloži veličina.":[
  "When you order, the website asks for your name and phone number, along with the products and delivery method. Height and weight are used only to suggest a size.",
  "Rendeléskor az oldal nevet és telefonszámot kér, a termékek és a szállítási mód mellett. A magasság és a testsúly csak a méretajánláshoz kell.",

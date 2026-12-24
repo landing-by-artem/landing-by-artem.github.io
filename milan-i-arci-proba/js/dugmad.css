@@ -1,0 +1,74 @@
+/* dugmad za obe glavne strane: ispunjena, bez okvira; glavno crno, sporedno sivo */
+:root{--siva:rgba(60,58,50,.09);--siva-h:rgba(60,58,50,.15);--lako:cubic-bezier(.25,.1,.25,1)}
+.btn,.tab,.tb2 button,.filter button,.seg label,.links a{-webkit-tap-highlight-color:transparent}
+
+/* glavno i sporedno dugme */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 26px;border:0;border-radius:980px;font:500 17px/1.2 Onest,sans-serif;letter-spacing:-.012em;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .2s var(--lako),transform .2s var(--lako)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--ink{background:var(--ink);color:#fff}
+.btn--ink:hover{background:#333336}
+.btn--line{background:var(--siva);color:var(--ink)}
+.btn--line:hover{background:var(--siva-h)}
+.btn:active{transform:scale(.97)}
+.btn--ink:active{background:#000}
+
+/* veze u zaglavlju i uz pakete */
+.top a.k{font-weight:500;font-size:15px;text-decoration:none;padding:8px 0;transition:color .2s var(--lako)}
+.top a.k:hover{color:#6B6862}
+.paket__h a{display:inline-flex;align-items:center;gap:5px;padding-right:4px;color:var(--ink);text-decoration:none}
+.paket__h a::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1.7px 1.7px 0 0;transform:rotate(45deg);transition:transform .2s var(--lako)}
+.paket__h a:hover{text-decoration:underline}
+.paket__h a:hover::after{transform:translateX(2px) rotate(45deg)}
+
+/* kartice za četiri dela sajta: izabrana ima crni okvir */
+.tabs{margin-top:24px}
+.tab{display:grid;gap:10px;align-content:start;text-align:left;padding:18px 18px 20px;border:0;border-radius:18px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;cursor:pointer;transition:background-color .2s var(--lako),box-shadow .2s var(--lako),transform .2s var(--lako)}
+.tab:hover{box-shadow:inset 0 0 0 1px #A3A099}
+.tab:active{transform:scale(.98)}
+.tab svg{width:28px;height:28px}
+.tab b{font:500 clamp(15px,2vw,20px)/1.15 Unbounded,sans-serif;letter-spacing:-.01em}
+.tab small{color:var(--muted);font-size:14px;line-height:1.3}
+.tab[aria-selected="true"]{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:620px){.tab{padding:14px 12px 16px;gap:8px}.tab small{display:none}.tab svg{width:24px;height:24px}}
+@media(max-width:480px){.tab{padding:14px 9px 16px}.tab b{font-size:13px}}
+@media(max-width:350px){.tab b{font-size:11.5px}}
+
+/* traka sa odeljcima i izbor oblika ili boje: siva podloga, izabrano je belo */
+.tb2{position:sticky;top:0;z-index:5;display:flex;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;transition:opacity .2s,visibility .2s}
+.tb2::-webkit-scrollbar{display:none}
+.tb2.off{opacity:0;visibility:hidden}
+.tb2 button{flex:none;min-height:44px;padding:0 18px;border:4px solid transparent;border-width:4px 0;background:linear-gradient(var(--siva),var(--siva)) border-box;color:var(--ink);font:500 15px/1 Onest,sans-serif;cursor:pointer;position:relative;isolation:isolate}
+.tb2 button:first-child{border-radius:980px 0 0 980px}
+.tb2 button:last-child{border-radius:0 980px 980px 0}
+.tb2 button::before{content:"";position:absolute;z-index:-1;inset:0 4px;border-radius:980px;transition:background-color .2s var(--lako),box-shadow .2s var(--lako)}
+.tb2 button:hover::before{background:rgba(255,255,255,.45)}
+.tb2 button[aria-selected="true"]::before{background:#fff;box-shadow:0 1px 2px rgba(20,20,20,.1),0 3px 8px rgba(20,20,20,.1)}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;justify-self:start;max-width:100%;padding:3px;border-radius:980px;background:var(--siva)}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:42px;padding:4px 20px;border-radius:980px;font-weight:500;font-size:15px;line-height:1.2;text-align:center;cursor:pointer;transition:background-color .2s var(--lako),box-shadow .2s var(--lako)}
+.seg label:hover{background:rgba(255,255,255,.45)}
+.seg label:has(input:checked){background:#fff;box-shadow:0 1px 2px rgba(20,20,20,.1),0 3px 8px rgba(20,20,20,.1)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+
+/* filter po oblastima */
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 30px}
+.filter button{min-height:44px;padding:0 18px;border:0;border-radius:980px;background:var(--siva);color:var(--ink);font:500 15px/1 Onest,sans-serif;letter-spacing:-.005em;cursor:pointer;transition:background-color .2s var(--lako),color .2s var(--lako),transform .2s var(--lako)}
+.filter button:hover{background:var(--siva-h)}
+.filter button:active{transform:scale(.97)}
+.filter button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* kontakt */
+.links a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;padding:10px 22px;border-radius:18px;background:rgba(58,58,61,.72);text-decoration:none;font-weight:500;transition:background-color .2s var(--lako),transform .2s var(--lako)}
+.links a:hover{background:rgba(78,78,82,.8)}
+.links a:active{transform:scale(.985)}
+.links small{color:#B9B7B1}
+
+/* izbor valute */
+.valuta{--jz-r:980px}
+.valuta .jezik__b{background:var(--siva);box-shadow:none}
+
+/* fokus sa tastature */
+:is(.btn,.tab,.filter button,.paket__h a,.top a.k):focus-visible,.seg label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.tb2 button:focus-visible{outline:0}
+.tb2 button:focus-visible::before{outline:3px solid var(--ink);outline-offset:-3px}
+.links a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.btn:active,.tab:active,.filter button:active,.links a:active{transform:none}}
