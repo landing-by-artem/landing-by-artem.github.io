@@ -3,71 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pločica za elektronski meni, 3D</title>
+<title>Elektronski meni na stolu, 3D</title>
 <meta name="robots" content="noindex">
+<link rel="modulepreload" href="three.js">
 <style>
-@font-face{font-family:Forum;font-weight:400;font-display:swap;src:url(../radovi/tri-bodosa/fonts/forum-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:Forum;font-weight:400;font-display:swap;src:url(../radovi/tri-bodosa/fonts/forum-latin-ext.woff2);unicode-range:U+0100-02FF}
-@font-face{font-family:Commissioner;font-weight:100 900;font-display:swap;src:url(../radovi/tri-bodosa/fonts/commissioner-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:Commissioner;font-weight:100 900;font-display:swap;src:url(../radovi/tri-bodosa/fonts/commissioner-latin-ext.woff2);unicode-range:U+0100-02FF}
-html{--drvo:url(sto-svetli.webp);--kant:#d9b98e;--pod:#efe7d3;--slova:#0f2a20;--sitno:#4d5b50;--znak:#7d5716;--strela:#b98328;--ivica:#f6fbfb}
-html.tamna{--drvo:url(sto-tamni.webp);--kant:#8a6a55;--pod:#0f2a20;--slova:#efe7d3;--sitno:#b9cdbf;--znak:#d9ae62;--strela:#d9ae62;--ivica:#9fc0b8}
 html,body{margin:0;height:100%;background:transparent;overflow:hidden}
-#st{position:relative;width:100%;height:100%;overflow:hidden;perspective:1500px;touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+#st{position:relative;width:100%;height:100%;overflow:hidden;touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none;background:#cdb894 center/cover}
+.tamna #st{background-color:#6f5b4a}
 #st:active{cursor:grabbing}
-#st:focus-visible{box-shadow:inset 0 0 0 2px #141414;border-radius:20px}
-#rig,#pl{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-#pl{left:0;top:0}
-#rig>.d{position:absolute;background:var(--drvo)}
-/* ploča stola: ivica je 18px ispod pločice, ćošak 70px desno od nje */
-.gore{left:-911px;top:-732px;width:1100px;height:900px;overflow:hidden}
-.kant{background-blend-mode:multiply!important;background-color:var(--kant)!important}
-.nap{left:-911px;top:168px;width:1100px;height:34px;transform-origin:0 0;transform:rotateX(-90deg)}
-.des{left:189px;top:-732px;width:34px;height:900px;transform-origin:0 0;transform:rotateY(90deg)}
-.sen{position:absolute;left:792px;top:582px;width:238px;height:300px;border-radius:22px;box-shadow:0 2px 5px #0009,5px 11px 20px 2px #0006}
-.sl{position:absolute;left:-119px;top:-150px;width:238px;height:300px;box-sizing:border-box;border-radius:22px;border:2px solid var(--ivica);opacity:.62}
-.lice{position:absolute;left:-119px;top:-150px;width:476px;height:600px;border-radius:44px;overflow:hidden;transform-origin:0 0;transform:translateZ(10px) scale(.5);background:var(--pod);box-shadow:inset 0 0 0 4px var(--ivica)}
-.m{width:397px;height:500px;position:relative;transform:scale(1.2);transform-origin:0 0;font-family:Commissioner,system-ui,sans-serif;color:var(--slova)}
-.ime{position:absolute;left:0;right:0;top:21px;display:flex;justify-content:center;align-items:center;gap:11px;font:400 34px/1 Forum,Georgia,serif}
-.ime svg{width:50px;height:36px;fill:none;stroke:var(--znak);stroke-width:2.2;stroke-linecap:round}
-.nal{position:absolute;left:71px;top:74px;width:255px;height:255px;box-sizing:border-box;padding:20px;background:#fff;border-radius:18px;box-shadow:0 1px 2px #0004,0 4px 10px -3px #0006}
-.nal svg{display:block;width:100%;height:100%}
-.str{position:absolute;left:172px;top:337px;width:150px;height:122px;fill:none;stroke:var(--strela);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.tx{position:absolute;left:36px;bottom:24px}
-.tx b{display:block;font-weight:800;font-size:42px;line-height:1.02;letter-spacing:-.035em}
-.tx span{display:block;margin-top:10px;font-weight:500;font-size:18px;line-height:1.2;color:var(--sitno)}
-.sjaj{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#fff0 34%,#ffffff42 47%,#ffffff14 53%,#fff0 64%);background-size:260% 100%}
+#st:focus-visible{box-shadow:inset 0 0 0 3px #141414}
+/* slika stoji dok se 3D ne učita i ostaje ako telefon nema WebGL */
+#st{background-image:url(scena-svetla.webp)}.tamna #st{background-image:url(scena-tamna.webp)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s}
+canvas.ima{opacity:1}
 </style>
 <script>if(/[?&]v=night/.test(location.search))document.documentElement.className='tamna'</script>
 </head>
 <body>
-<div id="st" tabindex="0" role="img" aria-label="3D model pločice sa QR kodom, zalepljene na ivicu stola. Prevucite da je okrenete.">
-<div id="rig">
-<div class="d gore"><div class="sen"></div></div><div class="d kant nap"></div><div class="d kant des"></div>
-<div id="pl"><i class="sl" style="transform:translateZ(1px)"></i><i class="sl" style="transform:translateZ(2px)"></i><i class="sl" style="transform:translateZ(3px)"></i><i class="sl" style="transform:translateZ(4px)"></i><i class="sl" style="transform:translateZ(5px)"></i><i class="sl" style="transform:translateZ(6px)"></i><i class="sl" style="transform:translateZ(7px)"></i><i class="sl" style="transform:translateZ(8px)"></i><i class="sl" style="transform:translateZ(9px)"></i>
-<div class="lice"><div class="m">
-<div class="ime"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M3 21a9 9 0 0 1 11.5-8.6M45 21a9 9 0 0 0-11.5-8.6M3 21h9M36 21h9M12 21a12 12 0 0 1 24 0zM24 21v11M9 21v11M39 21v11M24 21v-6M24 18l4-3M24 19l-4-3"/></svg>Tri bođoša</div>
-<div class="nal"><svg role="img" aria-label="QR kod koji otvara meni" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#0f2a20" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM13 0h1v1h-1zM16 0h6v1h-6zM23 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h2v1h-2zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM13 2h2v1h-2zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h3v1h-3zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h4v1h-4zM13 3h2v1h-2zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM12 4h6v1h-6zM19 4h3v1h-3zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM14 5h1v1h-1zM16 5h5v1h-5zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM11 7h2v1h-2zM16 7h4v1h-4zM22 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h3v1h-3zM16 8h3v1h-3zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h2v1h-2zM0 9h1v1h-1zM2 9h4v1h-4zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h4v1h-4zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM2 10h3v1h-3zM6 10h2v1h-2zM9 10h1v1h-1zM11 10h1v1h-1zM17 10h2v1h-2zM21 10h9v1h-9zM31 10h2v1h-2zM1 11h1v1h-1zM5 11h1v1h-1zM8 11h2v1h-2zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM18 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM0 12h1v1h-1zM6 12h1v1h-1zM8 12h2v1h-2zM16 12h2v1h-2zM19 12h1v1h-1zM22 12h1v1h-1zM24 12h2v1h-2zM28 12h2v1h-2zM0 13h1v1h-1zM2 13h2v1h-2zM5 13h1v1h-1zM7 13h4v1h-4zM13 13h4v1h-4zM19 13h1v1h-1zM21 13h2v1h-2zM24 13h2v1h-2zM27 13h1v1h-1zM31 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h2v1h-2zM9 14h3v1h-3zM14 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM26 14h2v1h-2zM0 15h3v1h-3zM4 15h1v1h-1zM8 15h2v1h-2zM11 15h2v1h-2zM15 15h1v1h-1zM19 15h1v1h-1zM21 15h6v1h-6zM28 15h3v1h-3zM5 16h3v1h-3zM10 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM20 16h2v1h-2zM23 16h1v1h-1zM25 16h2v1h-2zM28 16h3v1h-3zM1 17h2v1h-2zM4 17h2v1h-2zM7 17h1v1h-1zM14 17h3v1h-3zM18 17h1v1h-1zM20 17h1v1h-1zM22 17h5v1h-5zM28 17h2v1h-2zM31 17h2v1h-2zM0 18h1v1h-1zM5 18h4v1h-4zM11 18h5v1h-5zM20 18h1v1h-1zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM0 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM14 19h2v1h-2zM17 19h4v1h-4zM22 19h3v1h-3zM28 19h1v1h-1zM0 20h2v1h-2zM4 20h5v1h-5zM10 20h1v1h-1zM14 20h1v1h-1zM16 20h6v1h-6zM23 20h1v1h-1zM29 20h3v1h-3zM0 21h6v1h-6zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM23 21h1v1h-1zM26 21h2v1h-2zM29 21h1v1h-1zM32 21h1v1h-1zM2 22h1v1h-1zM4 22h4v1h-4zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h4v1h-4zM27 22h1v1h-1zM30 22h3v1h-3zM1 23h1v1h-1zM4 23h2v1h-2zM7 23h2v1h-2zM10 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM24 23h1v1h-1zM29 23h1v1h-1zM31 23h2v1h-2zM0 24h1v1h-1zM3 24h5v1h-5zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM17 24h1v1h-1zM22 24h8v1h-8zM31 24h2v1h-2zM8 25h1v1h-1zM11 25h2v1h-2zM15 25h2v1h-2zM19 25h1v1h-1zM23 25h2v1h-2zM28 25h2v1h-2zM31 25h1v1h-1zM0 26h7v1h-7zM8 26h2v1h-2zM12 26h1v1h-1zM17 26h3v1h-3zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM15 27h2v1h-2zM18 27h2v1h-2zM21 27h4v1h-4zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM10 28h2v1h-2zM18 28h1v1h-1zM21 28h1v1h-1zM23 28h6v1h-6zM30 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM11 29h3v1h-3zM15 29h3v1h-3zM20 29h1v1h-1zM22 29h2v1h-2zM27 29h1v1h-1zM29 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h5v1h-5zM15 30h2v1h-2zM18 30h1v1h-1zM20 30h2v1h-2zM26 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM14 31h1v1h-1zM17 31h1v1h-1zM22 31h3v1h-3zM27 31h2v1h-2zM32 31h1v1h-1zM0 32h7v1h-7zM8 32h1v1h-1zM10 32h3v1h-3zM14 32h2v1h-2zM17 32h2v1h-2zM20 32h2v1h-2zM28 32h1v1h-1zM30 32h1v1h-1z"/></svg></div>
-<svg class="str" viewBox="0 0 160 130" aria-hidden="true"><path d="M8 110C78 124 128 92 122 18"/><path d="M98 40C108 33 116 24 122 12C128 24 137 32 149 37"/></svg>
-<div class="tx"><b>Elektronski<br>meni</b><span>Uperite kameru telefona u kod</span></div>
-</div><div class="sjaj"></div></div></div>
-</div>
-</div>
-<script>
-{
-const st=document.getElementById('st'),rig=document.getElementById('rig'),sj=document.querySelector('.sjaj');
-const tamna=document.documentElement.className==='tamna';
-let nag=46,ug=tamna?24:-24,k=1,drag=false,mis=false,px=0,py=0;
-const N=n=>Math.max(0,Math.min(76,n));
-const crtaj=()=>{rig.style.transform='scale('+k+') rotateX('+nag+'deg) rotateZ('+ug+'deg)';
- const o=((ug%360)+540)%360-180;sj.style.backgroundPosition=(50+o*1.1+(nag-50)*.9)+'% 0';};
-const mere=()=>{k=Math.max(.7,Math.min(1.45,st.clientHeight/400,st.clientWidth/385));crtaj();};
-new ResizeObserver(mere).observe(st);
-st.addEventListener('pointerdown',e=>{drag=true;mis=e.pointerType==='mouse';px=e.clientX;py=e.clientY;try{st.setPointerCapture(e.pointerId)}catch(x){}});
-st.addEventListener('pointermove',e=>{if(!drag)return;ug-=(e.clientX-px)*.5;if(mis)nag=N(nag-(e.clientY-py)*.3);px=e.clientX;py=e.clientY;crtaj();});
-for(const t of ['pointerup','pointercancel'])st.addEventListener(t,()=>{drag=false;});
-st.addEventListener('keydown',e=>{const m={ArrowLeft:[0,12],ArrowRight:[0,-12],ArrowUp:[8,0],ArrowDown:[-8,0]}[e.key];if(!m)return;e.preventDefault();nag=N(nag+m[0]);ug+=m[1];crtaj();});
-mere();
+<div id="st" tabindex="0" role="img" aria-label="3D model stola: pločica sa QR kodom za meni na ivici i stalak za recenzije u sredini. Prevucite da okrenete."></div>
+<script type="module">
+/* Sve mere su u centimetrima, y ide nagore. Slike: plocica-*.webp (meni), recenzije-*.webp (stalak), sto-*.webp, pod-*.webp. */
+import * as T from './three.js';
+const st=document.getElementById('st'),P=new URLSearchParams(location.search);
+const mirno=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VISINA=66,STO=54,PL={w:9.6,h:12.1,d:.4,x:14};          // visina i širina stola; pločica i njen pomak od sredine
+const BOJE={svetla:{pod:'pod-svetli',sto:'sto-svetli',magla:'#cbb591',kant:'#b1824d',noga:'#2b2c2e',ivica:'#fbfdfc'},
+            tamna:{pod:'pod-tamni',sto:'sto-tamni',magla:'#4e4035',kant:'#46301f',noga:'#17181a',ivica:'#a8cdc3'}};
+let r;try{r=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'})}catch(e){}
+if(r)start();
+function start(){
+r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1;
+r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;st.appendChild(r.domElement);
+const S=new T.Scene(),K=new T.PerspectiveCamera(26,1,5,1400);
+S.fog=new T.Fog('#fff',380,950);
+const pm=new T.PMREMGenerator(r);S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;S.environmentIntensity=.42;
+S.add(new T.HemisphereLight('#fff6e8','#8a6f52',.8));
+const sun=new T.DirectionalLight('#fff1dc',2.5);sun.position.set(-95,215,85);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-95,right:95,top:95,bottom:-95,near:40,far:420});sun.shadow.radius=5;sun.shadow.bias=-.0004;sun.shadow.normalBias=.06;sun.shadow.intensity=.72;S.add(sun);
+
+const uc=new T.TextureLoader(),kes={};let ceka=0,spremno=false;
+function slika(ime,rep){const id=ime+(rep||'');if(kes[id])return kes[id];ceka++;
+  const t=uc.load(ime+'.webp',()=>{ceka--;if(!ceka){spremno=true;crtaj()}},undefined,()=>{ceka--});
+  t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());
+  if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep)}return kes[id]=t}
+const M=(o)=>new T.MeshStandardMaterial(o);
+const mPod=M({roughness:.62}),mSto=M({roughness:.5}),mKant=M({roughness:.6}),mNoga=M({metalness:.55,roughness:.42}),
+ mPloc=M({roughness:.24}),mIvica=M({roughness:.15,transparent:true,opacity:.86}),mRec=M({roughness:.24}),
+ mAkril=M({color:'#dff1f5',roughness:.06,transparent:true,opacity:.36,depthWrite:false}),mRub=M({color:'#cfe8ee',roughness:.1});
+function dodaj(g,m,x,y,z,baca=true){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=baca;o.receiveShadow=true;S.add(o);return o}
+function oblo(w,h,R){const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+R,y);s.lineTo(x+w-R,y);s.absarc(x+w-R,y+R,R,-Math.PI/2,0);s.lineTo(x+w,y+h-R);s.absarc(x+w-R,y+h-R,R,0,Math.PI/2);s.lineTo(x+R,y+h);s.absarc(x+R,y+h-R,R,Math.PI/2,Math.PI);s.lineTo(x,y+R);s.absarc(x+R,y+R,R,Math.PI,1.5*Math.PI);return s}
+function uv(g,w,h){const p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);return g}
+
+// pod
+const pod=dodaj(new T.PlaneGeometry(1800,1800),mPod,0,0,0,false);pod.rotation.x=-Math.PI/2;
+// sto: ploča, stub i okrugla stopa
+const pl=new T.ExtrudeGeometry(oblo(STO,STO,3),{depth:2.6,bevelEnabled:true,bevelSize:.3,bevelThickness:.3,bevelSegments:3,curveSegments:10});
+const sto=dodaj(pl,[mSto,mKant],0,VISINA-2.9,0);sto.rotation.x=-Math.PI/2;
+const V=(a)=>a.map(([x,y])=>new T.Vector2(x,y));
+dodaj(new T.LatheGeometry(V([[0,0],[19,0],[19.6,.5],[19.6,1.1],[18.8,1.7],[8,2.8],[4.6,4],[3.2,6.2],[2.8,10],[2.8,VISINA-9],[3.8,VISINA-6],[9,VISINA-3.6],[9,VISINA-3],[0,VISINA-3]]),56),mNoga,0,0,0);
+// pločica za meni, zalepljena uz prednju ivicu
+const lez=(o)=>{o.rotation.x=-Math.PI/2;return o},pz=STO/2-PL.h/2-1.1;
+lez(dodaj(new T.ExtrudeGeometry(oblo(PL.w,PL.h,.9),{depth:PL.d,bevelEnabled:false,curveSegments:10}),mIvica,PL.x,VISINA+.01,pz));
+lez(dodaj(uv(new T.ShapeGeometry(oblo(PL.w-.12,PL.h-.12,.84),10),PL.w,PL.h),mPloc,PL.x,VISINA+PL.d+.03,pz,false));
+// T stalak za recenzije na sredini, A6, vidi se sa obe strane
+const sy=VISINA+1.1,A6=[10.5,14.8];
+const osn=dodaj(new T.BoxGeometry(12,1.6,5),mAkril,0,VISINA+.82,0);osn.renderOrder=2;
+dodaj(new T.BoxGeometry(A6[0]+.1,A6[1]+.1,.4),mRub,0,sy+A6[1]/2,0);
+for(const s of[1,-1]){const o=dodaj(new T.PlaneGeometry(...A6),mRec,0,sy+A6[1]/2,.215*s,false);if(s<0)o.rotation.y=Math.PI}
+
+function boja(b){const c=BOJE[b];document.documentElement.className=b==='tamna'?'tamna':'';
+  mPod.map=slika(c.pod,18);mSto.map=slika(c.sto,1/58);mSto.map.offset.set(.5,.5);mKant.color.set(c.kant);mNoga.color.set(c.noga);mIvica.color.set(c.ivica);
+  mPloc.map=slika('plocica-'+b);mRec.map=slika('recenzije-'+b);S.fog.color.set(c.magla);S.background=new T.Color(c.magla);
+  S.environmentIntensity=b==='tamna'?.34:.3;sun.intensity=b==='tamna'?2.5:1.75;
+  for(const m of[mPod,mSto,mKant,mPloc,mRec])m.needsUpdate=true;crtaj()}
+
+// pogled: ugao oko stola, nagib, meta i širina koja mora da stane u kadar
+const POG={sto:{u:.36,n:.44,m:[0,38.5,0],s:78,v:94},blizu:{u:.3,n:.86,m:[PL.x-1,VISINA+1,pz-1],s:19,v:19}};
+let c=null,cilj=null,raf=0;
+const kopija=p=>({...p,m:[...p.m]});
+function kamera(){const t=Math.tan(K.fov*Math.PI/360),d=Math.max(c.v/2/t,c.s/2/(t*K.aspect));
+  K.position.set(c.m[0]+d*Math.cos(c.n)*Math.sin(c.u),c.m[1]+d*Math.sin(c.n),c.m[2]+d*Math.cos(c.n)*Math.cos(c.u));K.lookAt(...c.m)}
+function slikaj(){raf=0;
+  if(cilj){let kraj=true;const h=(a,b)=>{const n=a+(b-a)*(mirno?1:.13);if(Math.abs(b-n)>.002)kraj=false;return n};
+    for(const k of['u','n','s','v'])c[k]=h(c[k],cilj[k]);c.m=c.m.map((x,i)=>h(x,cilj.m[i]));if(kraj)cilj=null;else raf=requestAnimationFrame(slikaj)}
+  kamera();r.render(S,K);if(spremno)r.domElement.classList.add('ima')}
+function crtaj(){if(!raf)raf=requestAnimationFrame(slikaj)}
+function pogled(p){cilj=kopija(POG[p]);const o=2*Math.PI;cilj.u+=Math.round((c.u-cilj.u)/o)*o;crtaj()}
+function okreni(du,dn){if(cilj){c=kopija({...c,s:cilj.s,v:cilj.v,m:cilj.m});cilj=null}c.u+=du;c.n=Math.max(.3,Math.min(1.45,c.n+dn));crtaj()}
+
+c=kopija(POG[P.get('p')==='blizu'?'blizu':'sto']);boja(P.get('v')==='night'?'tamna':'svetla');
+new ResizeObserver(()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.setSize(w,h,false);K.aspect=w/h;K.updateProjectionMatrix();crtaj()}).observe(st);
+let vuce=false,mis=false,px=0,py=0;
+st.addEventListener('pointerdown',e=>{vuce=true;mis=e.pointerType==='mouse';px=e.clientX;py=e.clientY;try{st.setPointerCapture(e.pointerId)}catch(x){}});
+st.addEventListener('pointermove',e=>{if(!vuce)return;okreni(-(e.clientX-px)*.008,mis?(e.clientY-py)*.005:0);px=e.clientX;py=e.clientY});
+for(const t of['pointerup','pointercancel'])st.addEventListener(t,()=>{vuce=false});
+st.addEventListener('keydown',e=>{const m={ArrowLeft:[.2,0],ArrowRight:[-.2,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(!m)return;e.preventDefault();okreni(...m)});
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(BOJE[e.data.boja])boja(e.data.boja);if(POG[e.data.pogled])pogled(e.data.pogled)});
 }
 </script>
 </body>

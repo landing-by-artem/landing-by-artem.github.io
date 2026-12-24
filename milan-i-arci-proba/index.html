@@ -247,7 +247,7 @@ body{overflow-x:clip}
 .stand figcaption span{color:var(--muted);font-size:15px}
 .stand--dark{background:#17191D;color:#ECEBE7}
 .stand--dark figcaption span{color:#A9A6A0}
-#meni .stand figcaption{padding-top:18px}
+.scena iframe{height:clamp(470px,62vw,720px)}
 .mcta{display:flex;flex-wrap:wrap;gap:10px;align-self:center}@media(max-width:560px){.mcta .btn{width:100%}}
 .hint{margin:16px 0 0;color:var(--muted);font-size:15px;display:flex;gap:8px;align-items:center}
 .hint svg{width:18px;height:18px;flex:none}
@@ -918,17 +918,12 @@ body{overflow-x:clip}
       <h2>Gost skenira kod i otvara vaš meni</h2>
       <p>Akrilna pločica sa QR kodom zalepljena je na ivicu stola, pa se ne pomera i ne nestaje. Gost uperi kameru telefona i meni se otvara odmah, bez aplikacije. Pločica nosi vaš logotip, u svetloj ili tamnoj boji.</p>
     </div>
-    <div class="stands">
-      <figure class="stand">
-        <iframe src="nfc/meni.html?v=day" title="3D model pločice za meni, svetla boja" loading="lazy"></iframe>
-        <figcaption><b>Svetla boja</b><span>Krem podloga, zelena slova.</span></figcaption>
-      </figure>
-      <figure class="stand stand--dark">
-        <iframe src="nfc/meni.html?v=night" title="3D model pločice za meni, tamna boja" loading="lazy"></iframe>
-        <figcaption><b>Tamna boja</b><span>Zelena podloga, zlatna strelica.</span></figcaption>
-      </figure>
+    <div class="stbar">
+      <div class="seg" role="radiogroup" aria-label="Boja"><label><input type="radio" name="mBoja" value="svetla" checked>Svetla</label><label><input type="radio" name="mBoja" value="tamna">Tamna</label></div>
+      <div class="seg" role="radiogroup" aria-label="Pogled"><label><input type="radio" name="mPogled" value="sto" checked>Ceo sto</label><label><input type="radio" name="mPogled" value="blizu">Meni izbliza</label></div>
     </div>
-    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7"/><path d="M18 2v4h-4M6 22v-4h4"/></svg><span>Prevucite prstom ili mišem da okrenete sto i pločicu. Kod radi, probajte ga telefonom.</span></p>
+    <div class="stand scena"><iframe id="mScena" src="nfc/meni.html" title="3D model stola sa pločicom za meni i stalkom za recenzije" loading="lazy"></iframe></div>
+    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7"/><path d="M18 2v4h-4M6 22v-4h4"/></svg><span>Prevucite prstom ili mišem da okrenete sto. Izbliza možete i da skenirate kod, radi.</span></p>
     <ul class="mlist">
       <li><b>Kod ostaje isti</b><span>Kad se promeni jelo ili cena, menja se stranica, a pločice ostaju na stolovima.</span></li>
       <li><b>Više jezika</b><span>Gost iz inostranstva čita meni na svom jeziku.</span></li>
@@ -941,7 +936,7 @@ body{overflow-x:clip}
       </div>
       <div class="mcta"><a class="btn btn--ink" id="mUpit" href="https://wa.me/381621892689?text=Zdravo%21%20Zanima%20me%20elektronski%20meni%20sa%20QR%20kodom.">Pošaljite upit na WhatsApp</a><a class="btn btn--line" href="https://milan-i-arci.github.io/radovi/tri-bodosa-pro/meni.html">Pogledajte primer menija</a></div>
     </div>
-    <p class="note"><b>Demo.</b> Restoran Tri bođoša je izmišljen, a pločica pokazuje kako bi izgledala za vaš lokal.</p>
+    <p class="note"><b>Demo.</b> Restoran Tri bođoša je izmišljen, a pločica pokazuje kako bi izgledala za vaš lokal. Karta na stalku: © OpenStreetMap contributors.</p>
   </section>
   </div>
 
@@ -1099,6 +1094,10 @@ function setShape(sh,from){shape=sh==='t'?'t':'l';
 [].forEach.call(frames,function(fr){fr.addEventListener('load',function(){try{fr.contentWindow.postMessage({shape:shape},location.origin)}catch(e){}})});
 [].forEach.call(document.querySelectorAll('input[name=vOblik]'),function(r){r.addEventListener('change',function(){if(r.checked)setShape(r.value,'v')})});
 ['oL','oT'].forEach(function(id){var o=document.getElementById(id);if(o)o.addEventListener('change',function(){if(o.checked)setShape(id==='oT'?'t':'l','o')})});
+/* elektronski meni: boja i pogled u 3D sceni */
+var ms=document.getElementById('mScena');
+function mPosalji(){var o={};['mBoja','mPogled'].forEach(function(n){var x=document.querySelector('input[name='+n+']:checked');o[n==='mBoja'?'boja':'pogled']=x.value});try{ms.contentWindow.postMessage(o,location.origin)}catch(e){}}
+if(ms){ms.addEventListener('load',mPosalji);[].forEach.call(document.querySelectorAll('input[name=mBoja],input[name=mPogled]'),function(x){x.addEventListener('change',mPosalji)})}
 var mu=document.getElementById('mUpit');if(mu)mu.addEventListener('click',function(){mu.href='https://wa.me/381621892689?text='+encodeURIComponent((window.prevedi||function(x){return x})('Zdravo! Zanima me elektronski meni sa QR kodom.'))});
 })();
 </script>
