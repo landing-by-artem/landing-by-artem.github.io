@@ -19,4 +19,8 @@ html:not([lang^=sr]) .ui-btn{font-size:9px}
 .cval{display:flex;justify-content:flex-end;margin:-8px 0 16px}
 .sec__head+.cval{margin-top:-20px}
 .kurs{color:var(--muted);opacity:.85}
+/* uzan ekran: veza „Sajtovi“ se sklanja kad red ne staje, ista kartica stoji odmah ispod */
+@media(max-width:480px){html:not([lang^=sr]) .top__nav a[href="#sajtovi"]{display:none}}
+@media(max-width:370px){.top__nav a[href="#sajtovi"]{display:none}}
+@media(max-width:340px){.top__nav{gap:8px}}
 html:not([lang^=sr]) .logo .fallback{font-size:clamp(28px,8.6vw,108px)}

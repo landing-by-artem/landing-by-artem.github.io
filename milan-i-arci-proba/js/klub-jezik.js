@@ -6,3 +6,5 @@
   x={sr:'sr',en:'en',hu:'hu',de:'de',ru:'ru',ro:'ro',sk:'cs'}[x];
   if(x&&L.getItem('aks-jezik-v')!==v){L.setItem('aks-lang',x);L.setItem('aks-jezik-v',v)}
 }catch(e){}})();
+/* Veza „Zaštita podataka“ u meniju samo otvara postojeći prozor: bez ovoga bi sajt uz to i skrolovao, kao za ostale veze u meniju. */
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.menu-priv')){e.preventDefault();e.stopImmediatePropagation()}});
