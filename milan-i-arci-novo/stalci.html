@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NFC stalci za ocene na Google mapama — Svrati</title>
+<meta name="description" content="Akrilni stalak za šank ili sto, sa NFC čipom i QR kodom. Gost prisloni telefon i otvori mu se stranica za ocenu.">
+<meta property="og:title" content="NFC stalci za ocene na Google mapama — Svrati">
+<meta property="og:description" content="Akrilni stalak za šank ili sto, sa NFC čipom i QR kodom. Gost prisloni telefon i otvori mu se stranica za ocenu.">
+<meta property="og:image" content="https://landing-by-artem.github.io/milan-i-arci-novo/img/og.jpg">
+<meta property="og:url" content="https://landing-by-artem.github.io/milan-i-arci-novo/stalci.html">
+<meta name="theme-color" content="#ECEBE7">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="js/osnova.css">
+<link rel="stylesheet" href="js/meni.css">
+<link rel="stylesheet" href="js/pocetna.css">
+<link rel="stylesheet" href="js/jezik.css">
+<link rel="stylesheet" href="js/strane.css">
+<script src="js/prelaz.js"></script>
+<script src="js/jezik-rano.js"></script>
+</head>
+<body class="s-stalci">
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+<header class="zag" id="zag">
+  <div class="zag__u">
+    <a class="zag__ime" href="index.html">Svrati</a>
+    <nav class="zag__n" id="meni" aria-label="Glavni meni"><a href="sajtovi.html">Sajtovi</a><a href="radovi.html">Radovi</a><a href="mape.html">Mape</a><a href="stalci.html" aria-current="page">Stalci</a><a href="kontakt.html">Pišite nam</a></nav>
+    <div data-jezik></div>
+    <button class="zag__m" type="button" aria-expanded="false" aria-controls="meni"><span>Meni</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+<main class="wrap" id="sadrzaj">
+  <section class="glava glava--stalak"><div class="glava__u"><div class="glava__t"><h1>Gost prisloni telefon i ostavi ocenu</h1><p>Akrilni stalak za šank ili sto, sa NFC čipom i QR kodom. Gost prisloni telefon uz stalak i otvara mu se stranica za ocenu vašeg lokala na Google mapama. Pravimo ga sa vašim logotipom, u dnevnoj ili noćnoj verziji.</p><div class="glava__d"><a class="btn btn--ink" href="#naruci">Naručite stalak</a></div></div><div class="glava__s"><img src="img/novo/maketa-stalak.webp" srcset="img/novo/maketa-stalak-t.webp 760w, img/novo/maketa-stalak.webp 1200w" sizes="(max-width:899px) 100vw, 760px" width="1200" height="840" alt="" fetchpriority="high"></div></div></section>
+  <section class="sec" id="stalci">
+    <div class="stbar">
+      <div class="seg" role="radiogroup" aria-label="Oblik stalka"><label><input type="radio" name="vOblik" value="l" checked>L, za šank</label><label><input type="radio" name="vOblik" value="t">T, za sto</label></div>
+    </div>
+    <div class="stands">
+      <figure class="stand">
+        <iframe src="nfc/model.html?v=day&amp;r=3" title="3D model stalka, dnevna verzija" data-v="dnevna verzija" loading="lazy"></iframe>
+        <figcaption><b>Dnevna verzija</b><span>Svetla mapa grada, za šank i baštu.</span></figcaption>
+      </figure>
+      <figure class="stand stand--dark">
+        <iframe src="nfc/model.html?v=night&amp;r=3" title="3D model stalka, noćna verzija" data-v="noćna verzija" loading="lazy"></iframe>
+        <figcaption><b>Noćna verzija</b><span>Tamna mapa, za barove i večernje lokale.</span></figcaption>
+      </figure>
+    </div>
+    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7"/><path d="M18 2v4h-4M6 22v-4h4"/></svg><span id="stHint">Prevucite stalak prstom ili mišem da ga okrenete. Pozadi je NFC nalepnica.</span></p>
+    <ul class="mlist">
+      <li><b>Radi na svakom telefonu</b><span>NFC za novije telefone, QR kod za sve ostale. Bez aplikacije.</span></li>
+      <li><b>Vaš logo i boje</b><span>Mapa vašeg grada, vaš logotip na vrhu, dnevna ili noćna verzija.</span></li>
+      <li><b>A6 format, L ili T oblik</b><span>L stalak za šank, T stalak za sto koji se vidi sa obe strane.</span></li>
+    </ul>
+
+    <p class="note"><b>Demo.</b> Kafić Lastavica je izmišljen, a stalak pokazuje kako bi izgledao za vaš lokal. Svaka sličnost sa stvarnim lokalima je slučajna.</p>
+    <div class="ord" id="naruci">
+      <div>
+        <h3>Naručite stalak</h3>
+        <p>Popunite formu i poruka se otvara u WhatsApp-u, spremna za slanje. L stalak je 2.500 din, T stalak 3.000 din, sa dizajnom, NFC čipom i QR kodom. U paketu Maks jedan stalak je uključen.</p>
+        <div class="price"><b id="stPrice">2.500 din</b><span id="stPriceTxt">L stalak, sa dizajnom, NFC čipom i QR kodom</span><div data-valuta></div></div>
+        <p data-kurs></p>
+      </div>
+      <form id="ordForm" novalidate>
+        <label for="oLokal">Naziv lokala<input type="text" id="oLokal" name="lokal" autocomplete="organization" placeholder="npr. Kafić Ugao"></label>
+        <fieldset><legend>Verzija</legend><div class="seg"><label><input type="radio" name="verzija" id="oDan" value="dnevna" checked>Dnevna</label><label><input type="radio" name="verzija" id="oNoc" value="noćna">Noćna</label></div></fieldset>
+        <fieldset><legend>Oblik</legend><div class="seg"><label><input type="radio" name="oblik" id="oL" value="L (za šank)" checked>L, za šank</label><label><input type="radio" name="oblik" id="oT" value="T (za sto)">T, za sto</label></div></fieldset>
+        <label for="oKom">Broj stalaka<input type="number" id="oKom" name="kom" min="1" max="50" step="1" value="1" inputmode="numeric"></label>
+        <p class="ord__sum" id="ordSum" aria-live="polite">Ukupno: <b>2.500 din</b></p>
+        <p class="ord__err" id="ordErr" aria-live="polite" aria-atomic="true"></p>
+        <button class="btn btn--ink" type="submit">Pošaljite upit na WhatsApp</button>
+        <span class="pkc__r">Viber: +381 62 189 2689</span>
+      </form>
+    </div>
+  </section>
+  <section class="dalje"><h2>Uz to ide i</h2><div class="dalje__u"><a class="dalje__a glava--sajt" href="sajtovi.html"><div><h3>Sajt</h3><p>Gost na telefonu nađe meni, cene i rezerviše sto.</p></div><img src="img/novo/maketa-sajt-t.webp" width="760" height="532" alt="" loading="lazy"></a><a class="dalje__a glava--mape" href="mape.html"><div><h3>Mape</h3><p>Ko u blizini traži kafić, vidi vaše slike, meni i radno vreme.</p></div><img src="img/novo/maketa-mape-t.webp" width="760" height="532" alt="" loading="lazy"></a></div></section>
+  <section class="kraj" id="kontakt"><div class="kraj__u"><div><h2>Pišite nam</h2><p>Odgovaramo istog dana. Pošaljite ime lokala i napišite šta vam treba: sajt, mape ili stalak.</p></div><div class="veze"><a href="viber://chat?number=%2B381621892689"><b>Viber</b><span>+381 62 189 2689</span></a><a href="https://wa.me/381621892689"><b>WhatsApp</b><span>+381 62 189 2689</span></a><a href="mailto:web.automatizacija@gmail.com"><b>Email</b><span>web.automatizacija@gmail.com</span></a></div></div></section>
+</main>
+<footer class="wrap"><span>Svrati, Sombor</span><span>Fotografije u primerima: Unsplash</span></footer>
+<script src="js/strana.js"></script>
+<script src="js/stalci.js"></script>
+<script src="js/prevodi.js"></script>
+<script src="js/jezik.js"></script>
+</body>
+</html>

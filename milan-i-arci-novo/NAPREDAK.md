@@ -39,8 +39,11 @@ Dnevnik rada za Klod kod Artjoma i kod Milana. Pročitaj ceo fajl, nađi prvu st
 
 - [x] Cene posle objave (potvrdio Artjom 24. 12.): održavanje 3.000 din mesečno ili 30.000 godišnje, izmena 1.500, samo hosting 5.000 godišnje. Domen, hosting i izmene nisu u ceni paketa.
 - [x] Početna po Artjomovoj primedbi (24. 12.): prvo izbor usluge (Sajt, Mape, Stalak), pa samo ta usluga ispod; cene su uvek na kraju, posle primera. Na prvom ekranu i u traci demo sajtova Hlad nema cena. Kafić u 3D pokazuje izabranu uslugu: kuća, plan sa iglom, sto sa stalkom i telefonom (`usluge()` u `alati/maketa/maketa.js`, kadrovi u `js/pocetna.js`, rezervne slike `alati/slike-zaglavlja.py`). Veze `#sajtovi`, `#mape`, `#stalci`, `#paketi`, `#cene-mape`, `#naruci` otvaraju pravu uslugu.
+- [x] Više strana (24. 12.): početna, Sajtovi, Radovi, Mape, Stalci, Pišite nam. **Strane se ne menjaju ručno**: sadržaj je u `alati/strane/`, a pravi ih `node alati/strane/gradi.mjs`. Izgled: `js/strane.css`. Stare veze `#mape`, `#stalci`, `#paketi` sa početne vode na prave strane.
+- [x] Imena Milan i Arči su sklonjena. Radno ime je **Svrati** (predlog, još nije potvrđen). Novo ime svuda: `python3 alati/ime.py NovoIme`, pa `python3 alati/og.py` (uz server na 8124).
 
 ## Sledeće
+- [ ] Artjom i Milan biraju ime, pa kupovina .rs domena. 24. 12. su bili slobodni: svrati.rs, punlokal.rs, natpis.rs, nauglu.rs, prvisto.rs. Posle kupovine promeniti adresu u `alati/strane/gradi.mjs` (ADR) i dodati fajl `CNAME`.
 - [ ] Odluke Artjoma i Milana: „oko 7 dana“ su kalendarski ili radni dani; u Maks ide kartica od 6.000 i L stalak.
 - [ ] Na živom sajtu (`main`) i dalje piše „Sve ostalo je u ceni paketa“ ispod cena. Ispraviti odmah, ne čekati objavu.
 - [x] Nebo: prvi ekran posvetljen, soba se sada vidi, naslov ostaje čitljiv.

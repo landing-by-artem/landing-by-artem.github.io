@@ -544,8 +544,8 @@ setMode('dostava');renderCart();
 
 /* rating bars */
 const R=[[5,41],[4,4],[3,1],[2,0],[1,0]];
-document.getElementById('bars').innerHTML=R.map(([s,c])=>`<div><span>${s}★</span><i><b style="width:${c/155*100}%"></b></i><span>${c}</span></div>`).join('');
+(document.getElementById('bars')||{}).innerHTML=R.map(([s,c])=>`<div><span>${s}★</span><i><b style="width:${c/155*100}%"></b></i><span>${c}</span></div>`).join('');
 }
 </script>
-<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div></body>
+<div style="background:#141414;color:#f2f2f2;font:500 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;text-align:center;position:relative;z-index:2147483000">Demo sajt iz portfolija Svrati. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.</div></body>
 </html>

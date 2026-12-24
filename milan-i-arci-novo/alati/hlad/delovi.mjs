@@ -21,8 +21,8 @@ export function stavke(d, j = 0, dod = () => '') {
 }
 export const radno = (j = 0) => RADNO.map(r => `<tr data-dani="${r.dani}"><th scope="row">${T(r.d, j)}</th><td>${r.od}–${r.do} ${j ? '' : 'h'}</td></tr>`).join('');
 export const demo = (paket, cena, dub, j = 0) => j
-  ? `<p class="demo"><a href="${dub}../../index.html#tri">Milan i Arči</a>: demo for an invented café, package <b>${paket}</b></p>`
-  : `<p class="demo"><a href="${dub}../../index.html#tri">Milan i Arči</a>: demo za izmišljeni kafić, paket <b>${paket}</b></p>`;
+  ? `<p class="demo"><a href="${dub}../../sajtovi.html#tri">Svrati</a>: demo for an invented café, package <b>${paket}</b></p>`
+  : `<p class="demo"><a href="${dub}../../sajtovi.html#tri">Svrati</a>: demo za izmišljeni kafić, paket <b>${paket}</b></p>`;
 /* stanje „otvoreno“, današnji red i deo dana */
 export const SAT = `(function(){var R=${JSON.stringify(RADNO.map(r => [r.dani, r.od, r.do]))},D=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Belgrade'})),d=D.getDay(),h=D.getHours()+D.getMinutes()/60,en=document.documentElement.lang==='en',r=R.filter(function(a){return a[0].indexOf(d)>-1})[0],o=h>=r[1]&&h<r[2],s=R.filter(function(a){return a[0].indexOf((d+1)%7)>-1})[0];
 document.querySelectorAll('[data-stanje]').forEach(function(e){e.className='stanje'+(o?'':' ne');e.lastChild.textContent=o?(en?'Open until '+r[2]:'Otvoreno do '+r[2]+' h'):(h<r[1]?(en?'Opens at '+r[1]:'Otvaramo u '+r[1]+' h'):(en?'Opens tomorrow at '+s[1]:'Otvaramo sutra u '+s[1]+' h'))});

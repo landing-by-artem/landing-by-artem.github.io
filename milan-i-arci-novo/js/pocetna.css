@@ -2,8 +2,8 @@
 .top{position:relative;z-index:3;transition:color .5s}
 body.tamno .top{color:#fff}
 body.tamno .top .jezik>button{color:#fff}
-.h3d{--p:#B4C4F8;--i:#141414;--hh:clamp(660px,100svh,1080px);position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-64px;padding:64px max(20px,calc(50vw - 640px)) 0;height:var(--hh);background:var(--p);color:var(--i);transition:background-color .7s,color .5s;overflow:hidden;isolation:isolate}
-.h3d[data-p="mape"]{--p:#ECEBE7}.h3d[data-p="stalak"]{--p:#1B2778;--i:#fff}
+.h3d{--p:#B4C4F8;--i:#141414;--hh:clamp(660px,100svh,1080px);position:relative;width:100vw;margin-left:calc(50% - 50vw);padding:64px max(20px,calc(50vw - 640px)) 0;height:var(--hh);background:var(--p);color:var(--i);transition:background-color .7s,color .5s;overflow:hidden;isolation:isolate}
+.h3d[data-p="mape"]{--p:#CBE0BC}.h3d[data-p="stalak"]{--p:#1B2778;--i:#fff}
 .h3d .logo{position:absolute;z-index:0;left:50%;top:70px;width:min(1180px,calc(100vw - 40px));transform:translateX(-50%);margin:0}
 .h3d[data-p="stalak"] .logo{z-index:2}
 .h3d__m{position:absolute;z-index:1;left:50%;bottom:-4%;width:min(1080px,116svh,74vw);aspect-ratio:10/7;transform:translateX(-50%);touch-action:pan-y;cursor:grab}
@@ -41,16 +41,6 @@ body.tamno .top .jezik>button{color:#fff}
  html:not([lang^="sr"]) .usl b{font:600 clamp(15px,4.2vw,20px)/1 Onest,sans-serif;letter-spacing:-.01em}html:not([lang^="sr"]) .usl label{padding-inline:8px}
  .h3d__o{min-height:3em}.h3d__c{gap:12px}
 }
-/* izbor usluge ostaje pri ruci dok se skroluje */
-.deo[hidden]{display:none}
-.traka{position:sticky;top:0;z-index:6;width:100vw;margin-left:calc(50% - 50vw);background:var(--bg);border-bottom:1px solid #bfbcb4}
-.traka__u{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:clamp(16px,3vw,34px)}
-.traka a{display:flex;align-items:center;min-height:56px;font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 transparent;transition:box-shadow .2s;white-space:nowrap}
-.traka a:hover{box-shadow:inset 0 -2px var(--ink)}.traka a[aria-current]{box-shadow:inset 0 -5px #FFD02B}
-.traka__c{margin-left:auto;font-weight:500!important}
-.deo,.deo [id],#kontakt{scroll-margin-top:57px}
-#cene-mape,#naruci{scroll-margin-top:84px!important}
-.deo>.sec:first-child{border-top:0!important;margin-top:0!important}
 .sec--tri{border-top:0}.sec--tri .upo__h{margin-top:0}.upo__h h2{font-size:clamp(30px,5.2vw,64px)}
 .cene-h{margin:clamp(64px,8vw,112px) 0 28px;border-top:3px solid var(--ink);padding-top:26px}.cene-h h2{font-size:clamp(28px,4vw,48px)}
 .ord .price{margin-top:24px}

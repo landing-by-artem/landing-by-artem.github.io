@@ -125,7 +125,7 @@ window.PREVODI={
 "Kontakt":["Contact","Kapcsolat","Kontakt","Контакты","Kontakt","Contact"],
 "Demo projekat":["Demo project","Bemutató projekt","Demo-Projekt","Демопроект","Ukážkový projekt","Proiect demonstrativ"],
 "Firma je izmišljena ·":["The business is fictional ·","A cég kitalált ·","Die Firma ist erfunden ·","Компания вымышлена ·","Firma je vymyslená ·","Firma este fictivă ·"],
-"dizajn: Milan i Arči":["design: Milan and Archie","dizájn: Milán és Arcsi","Design: Milan und Archie","дизайн: Милан и Арчи","dizajn: Milan a Arči","design: Milan și Arci"],
+"dizajn: Svrati":["design: Svrati","dizájn: Svrati","Design: Svrati","дизайн: Svrati","dizajn: Svrati","design: Svrati"],
 "Foto: Unsplash":["Photos: Unsplash","Fotó: Unsplash","Fotos: Unsplash","Фото: Unsplash","Foto: Unsplash","Foto: Unsplash"],
 "Šesto šišanje je besplatno! Kartica kreće ispočetka.":["The sixth haircut is free! The card starts over.","A hatodik hajvágás ingyenes! A kártya újraindul.","Der sechste Schnitt ist gratis! Die Karte beginnt von vorn.","Шестая стрижка бесплатно! Карта начинается заново.","Šieste strihanie je zadarmo! Karta začína odznova.","A șasea tunsoare e gratuită! Cardul o ia de la capăt."],
 "danas ne radimo, zakazivanje za sutra je otvoreno":["closed today, booking for tomorrow is open","ma zárva vagyunk, holnapra lehet foglalni","heute geschlossen, Termine für morgen sind offen","сегодня не работаем, запись на завтра открыта","dnes nepracujeme, rezervácia na zajtra je otvorená","azi nu lucrăm, programările pentru mâine sunt deschise"],

@@ -15,10 +15,10 @@ var VALUTE=[['RSD','din'],['EUR','€'],['USD','$'],['GBP','£'],['HUF','Ft'],['
 var RED=['en','hu','de','ru','sk','ro'],HTML={},NAZIV={},ZNAK={};
 JEZICI.forEach(function(j){HTML[j[0]]=j[2];NAZIV[j[0]]=j[1];ZNAK[j[0]]=j[3]});
 var ZAJ={
-"Milan i Arči":["Milan and Archie","Milán és Arcsi","Milan und Archie","Милан и Арчи","Milan a Arči","Milan și Arci"],
+"Svrati":["Svrati","Svrati","Svrati","Svrati","Svrati","Svrati"],
 "Svi radovi":["All projects","Összes munkánk","Alle Projekte","Все работы","Všetky práce","Toate lucrările"],
-"Nazad na Milan i Arči — svi radovi":["Back to Milan and Archie — all projects","Vissza: Milán és Arcsi — összes munkánk","Zurück zu Milan und Archie — alle Projekte","Назад: Милан и Арчи — все работы","Späť na Milan a Arči — všetky práce","Înapoi la Milan și Arci — toate lucrările"],
-"Demo sajt iz portfolija Milan i Arči. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.":["Demo website from the Milan and Archie portfolio. The business, names, addresses and phone numbers are fictional; any resemblance to real people or businesses is coincidental.","Bemutató weboldal Milán és Arcsi portfóliójából. A cég, a nevek, a címek és a telefonszámok kitaláltak; bármilyen hasonlóság valós személyekkel vagy cégekkel a véletlen műve.","Demo-Website aus dem Portfolio von Milan und Archie. Firma, Namen, Adressen und Telefonnummern sind frei erfunden; jede Ähnlichkeit mit realen Personen oder Unternehmen ist zufällig.","Демосайт из портфолио «Милан и Арчи». Компания, имена, адреса и номера вымышлены; любое сходство с реальными людьми и компаниями случайно.","Ukážkový web z portfólia Milan a Arči. Firma, mená, adresy a telefónne čísla sú vymyslené; akákoľvek podobnosť so skutočnými osobami a firmami je náhodná.","Site demonstrativ din portofoliul Milan și Arci. Firma, numele, adresele și numerele de telefon sunt fictive; orice asemănare cu persoane sau firme reale este întâmplătoare."],
+"Nazad na Svrati — svi radovi":["Back to Svrati — all projects","Vissza: Svrati — összes munkánk","Zurück zu Svrati — alle Projekte","Назад: Svrati — все работы","Späť na Svrati — všetky práce","Înapoi la Svrati — toate lucrările"],
+"Demo sajt iz portfolija Svrati. Firma, imena, adrese i brojevi su izmišljeni; svaka sličnost sa stvarnim osobama i firmama je slučajna.":["Demo website from the Svrati portfolio. The business, names, addresses and phone numbers are fictional; any resemblance to real people or businesses is coincidental.","Bemutató weboldal Svrati portfóliójából. A cég, a nevek, a címek és a telefonszámok kitaláltak; bármilyen hasonlóság valós személyekkel vagy cégekkel a véletlen műve.","Demo-Website aus dem Portfolio von Svrati. Firma, Namen, Adressen und Telefonnummern sind frei erfunden; jede Ähnlichkeit mit realen Personen oder Unternehmen ist zufällig.","Демосайт из портфолио «Svrati». Компания, имена, адреса и номера вымышлены; любое сходство с реальными людьми и компаниями случайно.","Ukážkový web z portfólia Svrati. Firma, mená, adresy a telefónne čísla sú vymyslené; akákoľvek podobnosť so skutočnými osobami a firmami je náhodná.","Site demonstrativ din portofoliul Svrati. Firma, numele, adresele și numerele de telefon sunt fictive; orice asemănare cu persoane sau firme reale este întâmplătoare."],
 "Izaberite jezik":["Choose language","Nyelv kiválasztása","Sprache wählen","Выберите язык","Vyberte jazyk","Alegeți limba"],
 "Izaberite valutu":["Choose currency","Pénznem kiválasztása","Währung wählen","Выберите валюту","Vyberte menu","Alegeți moneda"],
 "Valuta":["Currency","Pénznem","Währung","Валюта","Mena","Moneda"],
@@ -271,7 +271,7 @@ function primeni(){
   try{document.dispatchEvent(new CustomEvent('jezik',{detail:{jezik:lang,valuta:val}}))}catch(e){}
 }
 window.prevedi=function(s){return cur(tr(s),true)};
-window.brend=function(){return lang==='sr'?'Milan i Arči':ui('Milan i Arči')};
+window.brend=function(){return lang==='sr'?'Svrati':ui('Svrati')};
 ucitajKurs();primeni();
 /* povratak na stranu i drugi otvoreni tabovi */
 function proveri(){var l=JZ.jezik(),v=ima?JZ.valuta()||BAZA:BAZA;if((HTML[l]?l:'sr')!==lang||v!==val)primeni()}

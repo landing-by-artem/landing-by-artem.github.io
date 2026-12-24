@@ -1,21 +1,14 @@
 (function(){
 /* ---- izbor usluge: sajt = kuća, mape = plan i igla, stalak = sto uveče ---- */
 var h=document.getElementById('top'),pl=document.getElementById('platno'),m=document.getElementById('maketa'),mir=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var USL={sajt:{deo:'sajtovi',cena:'paketi'},mape:{deo:'mape',cena:'cene-mape'},stalak:{deo:'stalci',cena:'naruci'}},DEO=[].slice.call(document.querySelectorAll('[data-deo]')),p='sajt';
+var STRANA={sajt:'sajtovi.html',mape:'mape.html',stalak:'stalci.html'},p='sajt';
 /* kadrovi: r = kuća se podiže, sat = svetlo, v = igla, t = telefon uz stalak */
 var STANJA={sajt:{r:1,sat:15,v:0,t:0,az:28,el:24,d:49,tx:-.2,ty:2.2,tz:-.2,f:26,o:1},mape:{r:0,sat:15,v:1,t:0,az:28,el:36,d:49,tx:-.2,ty:2.4,tz:-.2,f:26,o:1},stalak:{r:1,sat:21,v:0,t:1,az:34,el:13,d:5.6,tx:1.8,ty:1.42,tz:3.55,f:26,o:0}};
 var A=null,T=null,pom=0,zpom=0,vidi=true,raf=0,dodir=false,zv=0,KLJUC=['el','d','tx','ty','tz','az','f','o'];
 function postavi(v){p=v;h.dataset.p=v;pom=zpom=0;document.body.classList.toggle('tamno',v==='stalak');
-  document.getElementById('hOtvori').href='#'+USL[v].deo;document.getElementById('trCena').href='#'+USL[v].cena;
-  DEO.forEach(function(d){d.hidden=d.dataset.deo!==v});
-  [].forEach.call(document.querySelectorAll('.traka [data-za]'),function(a){if(a.dataset.za===v)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  document.getElementById('hOtvori').href=STRANA[v];
   var i=h.querySelector('[name=usl][value="'+v+'"]');if(i)i.checked=true;if(A&&mir)odmah()}
 [].forEach.call(h.querySelectorAll('[name=usl]'),function(i){i.addEventListener('change',function(){dodir=true;kreni();postavi(i.value)})});
-/* svaka veza ka nekom delu strane prvo otvori uslugu u kojoj je taj deo */
-function nadji(id){var e=id&&document.getElementById(id),d=e&&e.closest('[data-deo]');return d&&d.dataset.deo}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var u=nadji(a.getAttribute('href').slice(1));if(u&&u!==p){dodir=true;postavi(u)}});
-function izAdrese(){var id=location.hash.slice(1);if(id==='sta')id='sajtovi';var u=nadji(id);if(!u)return;if(u!==p)postavi(u);document.getElementById(id).scrollIntoView({behavior:'instant'})}
-addEventListener('hashchange',function(){var u=nadji(location.hash.slice(1));if(u&&u!==p)izAdrese()});
 /* platno je preko celog zaglavlja, a maketa mora da legne tačno na sliku ispod nje */
 function kam(){var H=pl.clientHeight||1,b=m.offsetHeight||H,u=innerWidth>=900,k=u?1+(H/b-1)*T.o:1,py=u?((m.offsetTop+b/2)-H/2)/H*T.o:0;
   A.kamera({az:T.az+pom,el:T.el,d:T.d*(u?1:.86),tx:T.tx,ty:T.ty,tz:T.tz,fov:2*Math.atan(Math.tan(T.f*Math.PI/360)*k)*180/Math.PI,pomY:py,fiksno:u?1:0})}
@@ -43,11 +36,4 @@ function kreni(){if(krenuo)return;krenuo=1;ucitaj()}
 h.addEventListener('pointerdown',kreni,{once:true});
 if(!slab){var ceka=function(){window.requestIdleCallback?requestIdleCallback(kreni,{timeout:2500}):setTimeout(kreni,900)};if(document.readyState==='complete')ceka();else addEventListener('load',ceka)}
 postavi('sajt');
-/* ---- telefon ---- */
-var tel=document.getElementById('tel'),o=document.getElementById('telO'),B=[].slice.call(document.querySelectorAll('.tab [data-u]'));
-function idi(u,k){tel.dataset.src=u;if(tel.src||idi.vidi)tel.src=u;o.href=u;B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.u===u&&b.dataset.k===k)});var i=document.querySelector('[name=tp][value='+k+']');if(i)i.checked=true}
-B.forEach(function(b){b.addEventListener('click',function(){idi(b.dataset.u,b.dataset.k);if(innerWidth<900)document.querySelector('.tel').scrollIntoView({behavior:mir?'auto':'smooth',block:'center'})})});
-[].forEach.call(document.querySelectorAll('[name=tp]'),function(i){i.addEventListener('change',function(){idi('radovi/hlad/'+i.value+'/index.html',i.value)})});
-new IntersectionObserver(function(l,io){if(l[0].isIntersecting){idi.vidi=1;tel.src=tel.dataset.src;io.disconnect()}},{rootMargin:'300px'}).observe(tel);
-izAdrese();
 })();
