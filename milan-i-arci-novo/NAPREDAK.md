@@ -36,8 +36,10 @@ Dnevnik rada za Klod kod Artjoma i kod Milana. Pročitaj ceo fajl, nađi prvu st
 - [x] Početna posle tuđeg pregleda: paketi krenu od toga šta gost dobija, tabela ima samo razlike, u Maks paketu piše šta je u ceni a šta posebno košta, dodata pitanja pred odluku. „Otvoreno sada“ i termini rade po beogradskom vremenu.
 - [x] 3D na početnoj se na slabom telefonu učitava tek na dodir (do tada slika).
 
+- [x] Cene posle objave (potvrdio Artjom 24. 12.): održavanje 3.000 din mesečno ili 30.000 godišnje, izmena 1.500, samo hosting 5.000 godišnje. Domen, hosting i izmene nisu u ceni paketa.
+
 ## Sledeće
-- [ ] Odluke Artjoma i Milana: cena održavanja i pojedinačne izmene (domen, hosting i izmene posle objave **nisu** u ceni paketa, to je potvrđeno 24. 12.); „oko 7 dana“ su kalendarski ili radni dani; u Maks ide kartica od 6.000 i L stalak.
+- [ ] Odluke Artjoma i Milana: „oko 7 dana“ su kalendarski ili radni dani; u Maks ide kartica od 6.000 i L stalak.
 - [ ] Na živom sajtu (`main`) i dalje piše „Sve ostalo je u ceni paketa“ ispod cena. Ispraviti odmah, ne čekati objavu.
 - [x] Nebo: prvi ekran posvetljen, soba se sada vidi, naslov ostaje čitljiv.
 - [ ] Bršljan, Bistrina, Kutijica, Zrno, Etar, Staza, Polok (lista „za svoju struku“): i dalje liče jedan na drugi. Jedan po jedan, svaki sa svojom idejom i rasporedom.
