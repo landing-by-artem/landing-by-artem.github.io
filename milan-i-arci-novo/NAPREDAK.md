@@ -37,7 +37,8 @@ Dnevnik rada za Klod kod Artjoma i kod Milana. Pročitaj ceo fajl, nađi prvu st
 - [x] 3D na početnoj se na slabom telefonu učitava tek na dodir (do tada slika).
 
 ## Sledeće
-- [ ] Artjom i Milan da potvrde: nema mesečnih troškova i hosting je u ceni; koliko košta izmena menija posle objave; „oko 7 dana“ su kalendarski ili radni dani; u Maks ide kartica od 6.000 (ne ona sa fotografisanjem) i L stalak.
+- [ ] Odluke Artjoma i Milana: cena održavanja i pojedinačne izmene (domen, hosting i izmene posle objave **nisu** u ceni paketa, to je potvrđeno 24. 12.); „oko 7 dana“ su kalendarski ili radni dani; u Maks ide kartica od 6.000 i L stalak.
+- [ ] Na živom sajtu (`main`) i dalje piše „Sve ostalo je u ceni paketa“ ispod cena. Ispraviti odmah, ne čekati objavu.
 - [x] Nebo: prvi ekran posvetljen, soba se sada vidi, naslov ostaje čitljiv.
 - [ ] Bršljan, Bistrina, Kutijica, Zrno, Etar, Staza, Polok (lista „za svoju struku“): i dalje liče jedan na drugi. Jedan po jedan, svaki sa svojom idejom i rasporedom.
 - [ ] Skinuti slike za Hlad lokalno: `FOTO=1 node alati/hlad/gradi.mjs` (treba mreža do images.unsplash.com).
