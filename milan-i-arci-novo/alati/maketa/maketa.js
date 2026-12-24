@@ -129,6 +129,49 @@ export async function napravi(canvas, o = {}) {
   pg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3));
   const sjaj = new THREE.Points(pg, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(cv), size: 1.15, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); S.add(sjaj);
 
+  /* početna strana: igla sa mape i stalak za ocene na stolu (o.usluge) */
+  let igla = null, stalak = null, telefon = null;
+  if (o.usluge) {
+    const crv = new THREE.MeshLambertMaterial({ color: '#E8432D', emissive: '#E8432D', emissiveIntensity: .28 }), tk2 = [];
+    for (let i = 0; i <= 40; i++) { const t = i / 40, a = -Math.PI / 2 + t * Math.PI; tk2.push(a < -.42 ? null : new THREE.Vector2(Math.cos(a) * 1.55, 3.9 + Math.sin(a) * 1.55)) }
+    const prof = [new THREE.Vector2(0, 0), new THREE.Vector2(.1, .06), ...tk2.filter(Boolean)]; prof[prof.length - 1].x = 0;
+    igla = new THREE.Group(); const telo = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), crv); telo.castShadow = true; igla.add(telo);
+    const oko = new THREE.Mesh(new THREE.SphereGeometry(.86, 40, 24), new THREE.MeshLambertMaterial({ color: '#fff', emissive: '#fff', emissiveIntensity: .35 })); oko.position.set(0, 3.98, 1.02); oko.scale.z = .7; igla.add(oko);
+    igla.position.set(.1, 40, -1.2); igla.visible = false; S.add(igla);
+
+    const slika = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t };
+    const zvezda = (x, cx, cy, r, b) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; x[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * q, cy + Math.sin(a) * q) } x.closePath(); x.fillStyle = b; x.fill() };
+    const pun = (x, a, b, w, h, r, c) => { x.beginPath(); x.roundRect(a, b, w, h, r); x.fillStyle = c; x.fill() };
+    const kart = slika(620, 874, (x, w, h) => {
+      x.fillStyle = '#FFF8E6'; x.fillRect(0, 0, w, h); x.fillStyle = '#F2E3BE'; x.fillRect(0, 0, w, 430);
+      x.strokeStyle = '#fff'; x.lineCap = 'round'; for (const [a, b, c, d, l] of [[-20, 120, 640, 70, 34], [-20, 330, 640, 280, 34], [150, -20, 210, 450, 30], [430, -20, 470, 450, 30], [-20, 230, 640, 190, 14], [310, -20, 330, 450, 14]]) { x.lineWidth = l; x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke() }
+      x.strokeStyle = '#9DB8F5'; x.lineWidth = 46; x.beginPath(); x.moveTo(-20, 420); x.bezierCurveTo(200, 330, 380, 470, 640, 360); x.stroke();
+      x.fillStyle = '#E8432D'; x.beginPath(); x.arc(320, 170, 74, Math.PI * .86, Math.PI * .14); x.quadraticCurveTo(372, 248, 320, 316); x.quadraticCurveTo(268, 248, 252, 200); x.fill(); x.beginPath(); x.arc(320, 170, 28, 0, 7); x.fillStyle = '#fff'; x.fill();
+      x.fillStyle = '#16226B'; x.fillRect(0, 430, w, h - 430); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '900 104px Unbounded,sans-serif'; x.fillText('HLAD', w / 2, 566);
+      for (let i = 0; i < 5; i++) zvezda(x, 110 + i * 100, 646, 42, '#FFD02B');
+      x.strokeStyle = '#fff'; x.lineWidth = 11; for (const r of [26, 52, 78]) { x.beginPath(); x.arc(w / 2 - 38, 782, r, -.85, .85); x.stroke() }
+    });
+    const ekran = pune => slika(360, 740, (x, w, h) => {
+      x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#FFD02B'; x.fillRect(0, 0, w, 250); x.fillStyle = '#16226B'; x.textAlign = 'center'; x.font = '900 66px Unbounded,sans-serif'; x.fillText('HLAD', w / 2, 158);
+      for (let i = 0; i < 5; i++) zvezda(x, 52 + i * 64, 350, 30, i < pune ? '#F5A300' : '#D9DBE4');
+      pun(x, 30, 430, 300, 20, 10, '#E4E6EE'); pun(x, 30, 470, 250, 20, 10, '#E4E6EE'); pun(x, 30, 510, 280, 20, 10, '#E4E6EE'); pun(x, 30, 610, 300, 78, 39, pune ? '#1F35B8' : '#D9DBE4'); });
+    const ek = [0, 1, 2, 3, 4, 5].map(ekran);
+    stalak = new THREE.Group(); stalak.position.set(1.6, .815, 3.5); stalak.rotation.y = .46; stalak.scale.setScalar(1.3); stalak.visible = false; S.add(stalak);
+    const akril = new THREE.MeshLambertMaterial({ color: '#cfe3ff', transparent: true, opacity: .55 }), nosac = new THREE.Group();
+    const osn = new THREE.Mesh(new THREE.BoxGeometry(.56, .025, .34), akril); osn.position.set(0, .013, .1); stalak.add(osn);
+    const ledja = new THREE.Mesh(new THREE.BoxGeometry(.56, .79, .02), akril), lice = new THREE.Mesh(new THREE.PlaneGeometry(.53, .747), new THREE.MeshBasicMaterial({ map: kart })); ledja.position.y = lice.position.y = .4; lice.position.z = .014; nosac.add(ledja, lice); nosac.rotation.x = -.2; stalak.add(nosac);
+    telefon = new THREE.Group(); const ob = new THREE.Shape(), rr = .06, tw = .19, th = .39; ob.moveTo(-tw + rr, -th); ob.lineTo(tw - rr, -th); ob.quadraticCurveTo(tw, -th, tw, -th + rr); ob.lineTo(tw, th - rr); ob.quadraticCurveTo(tw, th, tw - rr, th); ob.lineTo(-tw + rr, th); ob.quadraticCurveTo(-tw, th, -tw, th - rr); ob.lineTo(-tw, -th + rr); ob.quadraticCurveTo(-tw, -th, -tw + rr, -th);
+    const kut = new THREE.Mesh(new THREE.ExtrudeGeometry(ob, { depth: .03, bevelEnabled: true, bevelSize: .008, bevelThickness: .008, bevelSegments: 2 }), new THREE.MeshLambertMaterial({ color: '#0d0f1c' })); kut.position.z = -.04;
+    const ekr = new THREE.Mesh(new THREE.PlaneGeometry(.35, .72), new THREE.MeshBasicMaterial({ map: ek[0] })); ekr.position.z = .001; telefon.add(kut, ekr); telefon.scale.setScalar(.84); telefon.ekran = i => { ekr.material.map = ek[i] }; stalak.add(telefon);
+  }
+  /* v: 0 = igla je visoko van kadra, 1 = zabodena; t: 0 = telefon daleko, 1 = uz stalak; z: broj zvezdica */
+  function usluge(v, t, z, ms = 0) {
+    if (!igla) return; igla.visible = v > .002; const p = 1 - v, sk = v < .72 ? Math.pow(1 - v / .72, 2) * 16 : Math.sin((v - .72) / .28 * Math.PI) * .7;
+    igla.position.y = .1 + sk + (v === 1 ? Math.max(0, Math.sin(ms * 1.6)) * .22 : 0); igla.rotation.y = st.az * Math.PI / 180 + p * 5; igla.scale.setScalar(1.18);
+    stalak.visible = t > .002; const u = Math.min(1, Math.max(0, t));
+    telefon.position.set(.53 + (1 - u) * 1.1, .4 + (1 - u) * .5, .2 + (1 - u) * .7); telefon.rotation.set(-.16, -.2 - (1 - u) * .7, -.09 - (1 - u) * .3); telefon.ekran(z | 0);
+  }
+
   const st = { h: 10, rast: 1, az: 24, el: 24, d: 47, tx: -.2, ty: 2.6, tz: -.2, fov: 26, px: 0, py: 0, pomX: 0, pomY: 0 };
   let W = 0, H = 0, senkaTreba = true;
   function pravac(h) {
@@ -169,7 +212,7 @@ export async function napravi(canvas, o = {}) {
   let ide = false, raf = 0; const mirno = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const petlja = ms => { if (!ide) return; crtaj(ms / 1000); raf = requestAnimationFrame(petlja) };
   const A = {
-    st, crtaj, mirno, R, S, uHladu,
+    st, crtaj, mirno, R, S, uHladu, usluge,
     /* tačka scene -> piksel na platnu */
     mesto(x, y, z) { velicina(); kadar(); K.updateMatrixWorld(); const p = new THREE.Vector3(x, y, z).project(K); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H] },
     sat(h) { if (Math.abs(h - st.h) > .001) { st.h = h; svetlo() } return A },

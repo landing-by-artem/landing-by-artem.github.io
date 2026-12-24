@@ -7,6 +7,7 @@ Dnevnik rada za Klod kod Artjoma i kod Milana. Pročitaj ceo fajl, nađi prvu st
 ## Pravila
 - Grana je `novi-sajt`. **Na `main` ništa ne ide dok Artjom ili Milan ne kažu „objavi“**: `main` je živi sajt.
 - Tekst na sajtu je srpski, latinica. Sa Artjomom se razgovara na ruskom.
+- **Cene uvek idu na kraj**, posle primera (Artjom).
 - Cene: Osnovni 20.000, Pro 30.000, Maks 45.000 din. Kartica na mapama 6.000 i 10.000. Stalak L 2.500, T 3.000.
 - U portfoliju su samo izmišljene firme. Bez izmišljenih ocena, recenzija i broja pratilaca.
 - Protiv „nejroslopa“: bez jedne obojene ili kurzivne reči u naslovu, bez etiketa velikim slovima iznad naslova, bez kartica svuda, bez tamne teme sa jednom neonskom bojom ako za to nema razloga. Svaki sajt mora da ima svoju ideju, a ne samo svoju boju.
@@ -37,6 +38,7 @@ Dnevnik rada za Klod kod Artjoma i kod Milana. Pročitaj ceo fajl, nađi prvu st
 - [x] 3D na početnoj se na slabom telefonu učitava tek na dodir (do tada slika).
 
 - [x] Cene posle objave (potvrdio Artjom 24. 12.): održavanje 3.000 din mesečno ili 30.000 godišnje, izmena 1.500, samo hosting 5.000 godišnje. Domen, hosting i izmene nisu u ceni paketa.
+- [x] Početna po Artjomovoj primedbi (24. 12.): prvo izbor usluge (Sajt, Mape, Stalak), pa samo ta usluga ispod; cene su uvek na kraju, posle primera. Na prvom ekranu i u traci demo sajtova Hlad nema cena. Kafić u 3D pokazuje izabranu uslugu: kuća, plan sa iglom, sto sa stalkom i telefonom (`usluge()` u `alati/maketa/maketa.js`, kadrovi u `js/pocetna.js`, rezervne slike `alati/slike-zaglavlja.py`). Veze `#sajtovi`, `#mape`, `#stalci`, `#paketi`, `#cene-mape`, `#naruci` otvaraju pravu uslugu.
 
 ## Sledeće
 - [ ] Odluke Artjoma i Milana: „oko 7 dana“ su kalendarski ili radni dani; u Maks ide kartica od 6.000 i L stalak.
