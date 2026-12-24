@@ -3,7 +3,7 @@ import base64,io
 from PIL import Image
 from playwright.sync_api import sync_playwright
 B="http://127.0.0.1:8124/"
-K={"sajt":dict(k=dict(az=28,el=24,d=49,tx=-.2,ty=2.2,tz=-.2,fov=26,fiksno=1),r=1,h=15,u=[0,0,0]),"mape":dict(k=dict(az=28,el=36,d=49,tx=-.2,ty=2.4,tz=-.2,fov=26,fiksno=1),r=0,h=15,u=[1,0,0]),"stalak":dict(k=dict(az=34,el=13,d=5.6,tx=1.8,ty=1.42,tz=3.55,fov=26,fiksno=1),r=1,h=21,u=[0,1,5])}
+K={"sajt":dict(k=dict(az=28,el=24,d=49,tx=-.2,ty=2.2,tz=-.2,fov=26,fiksno=1),r=1,h=15,u=[0,0,0]),"mape":dict(k=dict(az=28,el=36,d=49,tx=-.2,ty=2.4,tz=-.2,fov=26,fiksno=1),r=0,h=15,u=[1,0,0]),"qr":dict(k=dict(az=24,el=33,d=50,tx=0,ty=1.6,tz=.6,fov=26,fiksno=1),r=1,h=13,u=[0,0,0,0,1]),"stalak":dict(k=dict(az=34,el=13,d=5.6,tx=1.8,ty=1.42,tz=3.55,fov=26,fiksno=1),r=1,h=21,u=[0,1,5])}
 with sync_playwright() as p:
     b=p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"])
     pg=b.new_page(viewport={"width":1200,"height":840},device_scale_factor=2);pg.goto(B+"nfc/model.html",wait_until="domcontentloaded")

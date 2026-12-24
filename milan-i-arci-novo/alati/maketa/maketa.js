@@ -164,9 +164,24 @@ export async function napravi(canvas, o = {}) {
     const kut = new THREE.Mesh(new THREE.ExtrudeGeometry(ob, { depth: .03, bevelEnabled: true, bevelSize: .008, bevelThickness: .008, bevelSegments: 2 }), new THREE.MeshLambertMaterial({ color: '#0d0f1c' })); kut.position.z = -.04;
     const ekr = new THREE.Mesh(new THREE.PlaneGeometry(.35, .72), new THREE.MeshBasicMaterial({ map: ek[0] })); ekr.position.z = .001; telefon.add(kut, ekr); telefon.scale.setScalar(.84); telefon.ekran = i => { ekr.material.map = ek[i] }; stalak.add(telefon);
   }
+  /* QR meni: tablica sa kodom na svakom stolu, uvećana da se vidi iz daljine */
+  const tablice = [];
+  if (o.usluge) {
+    const c = document.createElement('canvas'); c.width = 420; c.height = 560; const x = c.getContext('2d'), n = 21, u = 320 / n;
+    x.fillStyle = '#FFF8E6'; x.fillRect(0, 0, 420, 560); x.fillStyle = '#16226B'; let r = 7;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { r = (r * 1103515245 + 12345) % 2147483648; const ug = (i < 8 && j < 8) || (i < 8 && j > n - 9) || (i > n - 9 && j < 8); if (!ug && r / 2147483648 > .5) x.fillRect(50 + j * u, 46 + i * u, u + .5, u + .5) }
+    for (const [i, j] of [[0, 0], [0, n - 7], [n - 7, 0]]) { x.fillStyle = '#16226B'; x.fillRect(50 + j * u, 46 + i * u, 7 * u, 7 * u); x.fillStyle = '#FFF8E6'; x.fillRect(50 + (j + 1) * u, 46 + (i + 1) * u, 5 * u, 5 * u); x.fillStyle = '#16226B'; x.fillRect(50 + (j + 2) * u, 46 + (i + 2) * u, 3 * u, 3 * u) }
+    x.fillRect(0, 410, 420, 150); x.fillStyle = '#FFD02B'; x.textAlign = 'center'; x.font = '900 84px Unbounded,sans-serif'; x.fillText('HLAD', 210, 514);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const li = new THREE.MeshBasicMaterial({ map: t }), te = new THREE.MeshLambertMaterial({ color: '#dfe6f7' });
+    for (const [a, b] of [[-4.6, -5], [-1.9, -4.4], [1.7, -3.6], [4.6, -4.6], [-1.6, -1], [1.6, -.2], [4.2, -1.3]]) {
+      const g = new THREE.Group(), k = new THREE.Mesh(new THREE.BoxGeometry(.75, 1, .07), te), f = new THREE.Mesh(new THREE.PlaneGeometry(.7, .933), li), f2 = f.clone();
+      k.position.y = .5; k.castShadow = true; f.position.set(0, .5, .037); f2.position.set(0, .5, -.037); f2.rotation.y = Math.PI; g.add(k, f, f2); g.position.set(a, .81, -b); g.visible = false; S.add(g); tablice.push(g) }
+  }
+  function meni(q, ms) { tablice.forEach((g, i) => { const t = Math.min(1, Math.max(0, (q - i * .09) / .46)), e = t ? 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2) : 0; g.visible = t > 0; g.scale.setScalar(Math.max(.001, e) * 1.5); g.rotation.y = st.az * Math.PI / 180 + (1 - t) * 2.4 }) }
   /* v: 0 = igla je visoko van kadra, 1 = zabodena; t: 0 = telefon daleko, 1 = uz stalak; z: broj zvezdica */
-  function usluge(v, t, z, ms = 0) {
-    if (!igla) return; igla.visible = v > .002; const p = 1 - v, sk = v < .72 ? Math.pow(1 - v / .72, 2) * 16 : Math.sin((v - .72) / .28 * Math.PI) * .7;
+  function usluge(v, t, z, ms = 0, q = 0) {
+    if (!igla) return; meni(q, ms); igla.visible = v > .002; const p = 1 - v, sk = v < .72 ? Math.pow(1 - v / .72, 2) * 16 : Math.sin((v - .72) / .28 * Math.PI) * .7;
     igla.position.y = .1 + sk + (v === 1 ? Math.max(0, Math.sin(ms * 1.6)) * .22 : 0); igla.rotation.y = st.az * Math.PI / 180 + p * 5; igla.scale.setScalar(1.18);
     stalak.visible = t > .002; const u = Math.min(1, Math.max(0, t));
     telefon.position.set(.53 + (1 - u) * 1.1, .4 + (1 - u) * .5, .2 + (1 - u) * .7); telefon.rotation.set(-.16, -.2 - (1 - u) * .7, -.09 - (1 - u) * .3); telefon.ekran(z | 0);

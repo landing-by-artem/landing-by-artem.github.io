@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR meni za kafiće i restorane — Svrati</title>
+<meta name="description" content="Stalak sa QR kodom na svakom stolu i meni čije cene menjate sami. Što više stolova, to jeftiniji stalak.">
+<meta property="og:title" content="QR meni za kafiće i restorane — Svrati">
+<meta property="og:description" content="Stalak sa QR kodom na svakom stolu i meni čije cene menjate sami. Što više stolova, to jeftiniji stalak.">
+<meta property="og:image" content="https://landing-by-artem.github.io/milan-i-arci-novo/img/og.jpg">
+<meta property="og:url" content="https://landing-by-artem.github.io/milan-i-arci-novo/qr-meni.html">
+<meta name="theme-color" content="#ECEBE7">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="js/osnova.css">
+<link rel="stylesheet" href="js/meni.css">
+<link rel="stylesheet" href="js/pocetna.css">
+<link rel="stylesheet" href="js/jezik.css">
+<link rel="stylesheet" href="js/strane.css">
+<script src="js/prelaz.js"></script>
+<script src="js/jezik-rano.js"></script>
+</head>
+<body class="s-qr-meni">
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+<header class="zag" id="zag">
+  <div class="zag__u">
+    <a class="zag__ime" href="index.html">Svrati</a>
+    <nav class="zag__n" id="meni" aria-label="Glavni meni"><a href="sajtovi.html">Sajtovi</a><a href="radovi.html">Radovi</a><a href="mape.html">Mape</a><a href="qr-meni.html" aria-current="page">QR meni</a><a href="stalci.html">Stalci</a><a href="kontakt.html">Pišite nam</a></nav>
+    <div data-jezik></div>
+    <button class="zag__m" type="button" aria-expanded="false" aria-controls="meni"><span>Meni</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+<main class="wrap" id="sadrzaj">
+  <section class="glava glava--qr"><div class="glava__u"><div class="glava__t"><h1>Gost skenira kod i vidi vaš meni</h1><p>Stalak sa kodom stoji na svakom stolu. Kad promenite cenu, promeni se u svim telefonima, a stalci ostaju isti.</p><div class="glava__d"><a class="btn btn--ink" href="#proba">Isprobajte meni</a><a class="tiho" href="#cene-qr">Cene</a></div></div><div class="glava__s"><img src="img/novo/maketa-qr.webp" srcset="img/novo/maketa-qr-t.webp 760w, img/novo/maketa-qr.webp 1200w" sizes="(max-width:899px) 100vw, 760px" width="1200" height="840" alt="" fetchpriority="high"></div></div></section>
+  <section class="sec sec--tri" id="proba">
+    <div class="upo__h"><h2>Isprobajte odmah</h2><p>Skenirajte kod telefonom, kao gost. Onda promenite cenu u tabeli, kao vlasnik, i gledajte šta se desi u meniju.</p></div>
+    <div class="qp">
+      <figure class="qp__s">
+        <div class="ploca"><div id="qrKod" class="ploca__k"></div><b>HLAD</b></div>
+        <figcaption><b>Stalak na stolu</b><span class="qp__v">Skenirajte ga telefonom, kod stvarno radi.</span><a class="btn qp__m" href="qr/index.html">Otvorite meni kao gost</a></figcaption>
+      </figure>
+      <figure class="qp__t">
+        <div class="tel__i"><iframe id="qrTel" src="qr/index.html" title="Meni kafića Hlad u telefonu" loading="lazy"></iframe></div>
+      </figure>
+      <div class="qp__c">
+        <h3>Vaša tabela</h3>
+        <p>Upišite novu cenu.</p>
+        <table id="qrTab"><thead><tr><th scope="col">Naziv</th><th scope="col">Cena, din</th></tr></thead><tbody></tbody></table>
+        <p class="qp__n">U probi se cena menja odmah. Kod vas je gosti vide za nekoliko minuta, bez novog koda i bez štampanja stalaka.</p>
+      </div>
+    </div>
+    <ul class="mlist">
+      <li><b>Cene menjate sami</b><span>Dobijate tabelu koju otvarate na telefonu. Promenite broj i gotovo, ne zovete nas.</span></li>
+      <li><b>Bez aplikacije</b><span>Gost uperi kameru i meni se otvori. Drugi jezik je na jedan dodir.</span></li>
+      <li><b>I na papiru</b><span>Isti cenovnik odštampate na A4, sa istim cenama kao na telefonu.</span></li>
+    </ul>
+    <p class="note"><b>Šta kaže zakon.</b> Cenovnik mora da stoji na stolu ili da ga gost dobije pre porudžbine. QR kod je dozvoljen, ali ako gost traži papir, morate da mu ga pokažete. Zato uz meni ide i verzija za štampu. (Zakon o zaštiti potrošača, član 10)</p>
+    <div class="cene-h" id="cene-qr"><h2>Što više stolova, to jeftiniji stalak</h2></div>
+    <div class="qc">
+      <div class="qc__l">
+        <div class="qc__v"><h3>Stalak za sto</h3><div data-valuta></div></div>
+        <p>Pleksiglas, oko 8 × 10 cm, sa vašim logom i kodom. Stoji sam, ništa se ne lepi na sto.</p>
+        <table class="qc__t"><thead><tr><th scope="col">Komada</th><th scope="col">Cena po komadu</th></tr></thead><tbody><tr data-od="1"><th scope="row">1–9</th><td>1.000 din</td></tr><tr data-od="10"><th scope="row">10–19</th><td>850 din</td></tr><tr data-od="20"><th scope="row">20–49</th><td>700 din</td></tr><tr data-od="50"><th scope="row">50 i više</th><td>600 din</td></tr></tbody></table>
+        <h3>Meni na telefonu</h3>
+        <p class="price"><b>9.000 din</b><span>plaćate jednom</span></p>
+        <p>Do 80 stavki, srpski i još jedan jezik, tabela za cene i verzija za štampu. Ako već imate naš sajt, meni je na njemu i ovo ne plaćate.</p>
+        <p>Hosting je 5.000 din godišnje, a uz održavanje sajta ga ne plaćate posebno.</p>
+        <p data-kurs></p>
+      </div>
+      <form class="kon qc__f" id="qrForma" novalidate>
+        <h3>Izračunajte za svoj lokal</h3>
+        <label for="qKom">Koliko stolova imate?</label>
+        <div class="qc__k"><input type="range" id="qKlizac" min="1" max="60" value="12" aria-label="Broj stolova"><input type="number" id="qKom" min="1" max="300" value="12" inputmode="numeric"></div>
+        <button type="button" class="qc__h" id="qSavet" hidden></button>
+        <label class="qc__i"><input type="checkbox" id="qSajt"><span>Već imam vaš sajt</span></label>
+        <dl class="qc__r"><div><dt>Stalci</dt><dd id="qS"></dd></div><div id="qMr"><dt>Meni na telefonu</dt><dd id="qM"></dd></div><div class="qc__u"><dt>Ukupno</dt><dd id="qU"></dd></div></dl>
+        <label>Naziv lokala<input type="text" id="qLokal" autocomplete="organization" placeholder="npr. Kafić Ugao"></label>
+        <p class="ord__err" id="qErr" aria-live="polite"></p>
+        <button class="btn btn--ink" type="submit">Pošaljite upit na WhatsApp</button>
+      </form>
+    </div>
+    <p class="note"><b>Demo.</b> Kafić Hlad je izmišljen, a kod vodi na probni meni.</p>
+  </section>
+  <section class="dalje"><h2>Uz to ide i</h2><div class="dalje__u"><a class="dalje__a glava--sajt" href="sajtovi.html"><div><h3>Sajt</h3><p>Gost na telefonu nađe meni, cene i rezerviše sto.</p></div><img src="img/novo/maketa-sajt-t.webp" width="760" height="532" alt="" loading="lazy"></a><a class="dalje__a glava--mape" href="mape.html"><div><h3>Mape</h3><p>Ko u blizini traži kafić, vidi vaše slike, meni i radno vreme.</p></div><img src="img/novo/maketa-mape-t.webp" width="760" height="532" alt="" loading="lazy"></a><a class="dalje__a glava--stalak" href="stalci.html"><div><h3>Stalak</h3><p>Gost prisloni telefon i odmah može da ostavi ocenu.</p></div><img src="img/novo/maketa-stalak-t.webp" width="760" height="532" alt="" loading="lazy"></a></div></section>
+  <section class="kraj" id="kontakt"><div class="kraj__u"><div><h2>Pišite nam</h2><p>Odgovaramo istog dana. Pošaljite ime lokala i napišite šta vam treba: sajt, mape, QR meni ili stalak.</p></div><div class="veze"><a href="viber://chat?number=%2B381621892689"><b>Viber</b><span>+381 62 189 2689</span></a><a href="https://wa.me/381621892689"><b>WhatsApp</b><span>+381 62 189 2689</span></a><a href="mailto:web.automatizacija@gmail.com"><b>Email</b><span>web.automatizacija@gmail.com</span></a></div></div></section>
+</main>
+<footer class="wrap"><span>Svrati, Sombor</span><span>Fotografije u primerima: Unsplash</span></footer>
+<script src="js/strana.js"></script>
+<script src="js/qrkod.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/prevodi.js"></script>
+<script src="js/jezik.js"></script>
+</body>
+</html>

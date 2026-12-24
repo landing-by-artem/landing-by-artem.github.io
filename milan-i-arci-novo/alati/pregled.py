@@ -4,7 +4,7 @@ N,ADR=sys.argv[1],sys.argv[2];ima={os.path.relpath(os.path.join(d,f),N) for d,_,
 sve=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')[:-1]
 OK=('js/','fonts/','img/novo/','alati/','nfc/')+tuple('radovi/%s/'%r for r in 'hlad zaryad kvadrat gromko nebo brica brsljan bistrina kutijica zrno etar tropa polok'.split())
 for f in sve:
-    if not(f in ima or f.startswith(OK) or f in('sajtovi.html','radovi.html','mape.html','stalci.html','kontakt.html')) or f.endswith('.blend') : continue
+    if not(f in ima or f.startswith(OK) or f in('sajtovi.html','radovi.html','mape.html','stalci.html','kontakt.html','qr-meni.html') or f.startswith('qr/')) or f.endswith('.blend') : continue
     c=os.path.join(N,f);os.makedirs(os.path.dirname(c) or '.',exist_ok=True)
     if f.endswith('.html'):
         s=open(f,encoding='utf-8').read()

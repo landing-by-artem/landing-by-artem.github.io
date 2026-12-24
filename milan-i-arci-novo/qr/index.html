@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hlad, cenovnik</title>
+<meta name="description" content="Cenovnik izmišljenog kafića Hlad. Primer QR menija.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFD02B">
+<link rel="preload" href="../fonts/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Unbounded;font-weight:900;font-display:swap;src:url(../fonts/unbounded-latin-900-normal.woff2)}
+@font-face{font-family:Unbounded;font-weight:500;font-display:swap;src:url(../fonts/unbounded-latin-500-normal.woff2);unicode-range:U+0-FF}
+@font-face{font-family:Unbounded;font-weight:500;font-display:swap;src:url(../fonts/unbounded-latin-ext-500-normal.woff2);unicode-range:U+100-2FF}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(../fonts/onest-latin-400-normal.woff2);unicode-range:U+0-FF,U+2000-206F}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(../fonts/onest-latin-ext-400-normal.woff2);unicode-range:U+100-2FF}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../fonts/onest-latin-600-normal.woff2);unicode-range:U+0-FF,U+2000-206F}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../fonts/onest-latin-ext-600-normal.woff2);unicode-range:U+100-2FF}
+*{box-sizing:border-box}
+:root{--z:#FFD02B;--t:#16226B}
+html{scroll-behavior:smooth;scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF8E6;color:var(--t);font:400 17px/1.45 Onest,system-ui,sans-serif}
+.k{max-width:640px;margin:0 auto;padding:0 20px}
+header{background:var(--z);padding:18px 0 22px}
+header .k{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{margin:0;font:900 clamp(50px,16.4vw,104px)/.9 Unbounded,sans-serif;letter-spacing:-.05em}
+.j{display:flex;border:2px solid var(--t);border-radius:10px;overflow:hidden;flex:none}
+.j button{all:unset;box-sizing:border-box;min-width:46px;height:42px;text-align:center;font-weight:600;font-size:15px;cursor:pointer}
+.j button[aria-pressed=true]{background:var(--t);color:var(--z)}.j button:focus-visible{outline:3px solid var(--t);outline-offset:-5px}.j button[aria-pressed=true]:focus-visible{outline-color:var(--z)}
+nav{position:sticky;top:0;z-index:2;background:var(--t)}
+nav .k{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:16px 0 13px;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--z);border-color:var(--z)}
+nav a:focus-visible{outline:3px solid var(--z);outline-offset:-3px}
+section{padding:34px 0 6px}
+h2{margin:0 0 8px;font:500 30px/1.1 Unbounded,sans-serif;letter-spacing:-.03em}
+dl{margin:0}dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:14px 0;border-bottom:1px solid #16226b2e;transition:background-color .9s,box-shadow .9s}
+dt{font-weight:600;font-size:18px}dd{margin:0}.o{grid-row:2;font-size:16px;color:#4A5387}.c{grid-column:2;grid-row:1;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.novo{background:var(--z);box-shadow:-10px 0 var(--z),10px 0 var(--z);transition:none!important}
+footer{padding:34px 0 44px;font-size:15px;color:#4A5387}
+footer p{margin:0 0 10px}
+.s{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:50px;padding:0 20px;margin-bottom:18px;border:2px solid var(--t);border-radius:10px;color:var(--t);font-weight:600;font-size:16px;cursor:pointer}.s:hover{background:var(--t);color:var(--z)}.s:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+footer a{color:var(--t);font-weight:600}
+.g{padding:40px 0}
+.u .s,.u .nz{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:14mm 16mm}body{background:#fff;color:#000;font-size:11pt}nav,.j,.s,.nz{display:none!important}header{background:none;padding:0 0 4mm;border-bottom:1.5pt solid #000}h1{font-size:40pt}.k{max-width:none;padding:0}section{padding:4mm 0 0;break-inside:avoid}h2{font-size:15pt;margin:0 0 1mm}dl>div{padding:.9mm 0;border-color:#bbb}dt,.c{font-size:11.5pt}.o{font-size:10pt;color:#333}footer{padding:6mm 0 0;font-size:9.5pt;color:#333}}
+</style>
+</head>
+<body>
+<header><div class="k"><h1>HLAD</h1><div class="j" role="group" aria-label="Jezik"><button type="button" data-l="0" aria-pressed="true" lang="sr">SR</button><button type="button" data-l="1" aria-pressed="false" lang="en">EN</button></div></div></header>
+<nav aria-label="Grupe"><div class="k" id="n"></div></nav>
+<main class="k" id="m"></main>
+<footer class="k"><button class="s" type="button" id="p"></button><p id="f"></p><p class="nz"><a href="../qr-meni.html">Svrati</a>: <span id="d"></span></p></footer>
+<script src="meni.js"></script>
+</body>
+</html>
