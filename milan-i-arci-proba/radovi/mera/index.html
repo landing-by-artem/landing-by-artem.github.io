@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="sr-Latn"><head><meta charset="utf-8">
+<title>Meni restorana Mera</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Meni restorana Mera na 12 jezika i pisama.">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0c0b'/%3E%3Cpath d='M7 24V9l9 11 9-11v15' fill='none' stroke='%23e2b765' stroke-width='2.500'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&family=Commissioner:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sf:Cormorant,"Noto Serif SC","Noto Naskh Arabic",Georgia,serif;color-scheme:dark;--bg:#0e0c0b;--fg:#eee8e0;--dim:#c3b9ad;--gold:linear-gradient(100deg,#d9a94e,#fff3cf 38%,#f0cd80 58%,#c8943a);--g:#f0cd80;--line:#2d2825;--e:cubic-bezier(.65,0,.12,1);--o:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scrollbar-color:#3a3430 var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.55 Commissioner,"Noto Sans SC","Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+/* кнопки: капсулы, под пальцем мягко сжимаются и пружинят обратно (.pr ставит скрипт) */
+:root{--sp:cubic-bezier(.3,1.7,.5,1);--gb:linear-gradient(#f8e2a8,#e2b765 52%,#cb9743);--dk:#1d1611;--hl:inset 0 0 0 1px #e2b7658c;--gl:#1d161199;--sh:0 10px 30px #000a}
+@supports(transition-timing-function:linear(0,1)){:root{--sp:linear(0,.34 7%,.84 16%,1.09 25%,1.14 31%,1.07 42%,.985 56%,.98 66%,1.004 82%,1)}}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:not(#cover),#cover .go{transition:scale .65s var(--sp),filter .35s,background-color .3s,color .4s}
+button.pr:not(#cover),#cover.pr .go{scale:.94;filter:brightness(.86);transition:scale .13s ease-out,filter .1s,background-color .1s,color .4s}
+button.d.pr{scale:.972}.ic.pr,.x.pr,.q button.pr{scale:.86!important}
+.glass{background:var(--gl);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--hl)}
+h1,h2,h3,.n{font-family:var(--sf);font-weight:300;margin:0;line-height:1.02;font-variant-numeric:lining-nums;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
+:lang(ar) :is(h1,h2,h3){line-height:1.4}:lang(zh) :is(h1,h2,h3){line-height:1.2}
+p{margin:0}img{display:block;width:100%;height:100%;object-fit:cover;background:#171311}
+[hidden]{display:none!important}
+/* обложка */
+#cover{background:var(--bg);position:fixed;inset:0;z-index:20;overflow:hidden;width:100%;display:block}
+#cover .ph{position:absolute;inset:0;overflow:hidden}
+#cover img{animation:drift 16s ease-out both}
+#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e0c0b55,#0e0c0b00 35%,#0e0c0b00 60%,#0e0c0bd9)}
+#cover .tx{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:15svh 20px max(34px,env(safe-area-inset-bottom,0px));text-align:center}
+#cover h1{font-size:clamp(92px,28vw,210px);font-weight:400;letter-spacing:-.02em;line-height:1;margin:-.1em 0 -.06em;padding:0 .04em}
+#cover small{display:block;font-size:16px;margin-top:6px}
+#cover .go{font-size:18px;font-weight:500;min-height:56px;padding:0 34px;display:flex;align-items:center;border-radius:28px;background:var(--gb);color:#1c1206;box-shadow:inset 0 1px 0 #fff8,var(--sh)}
+#cover h1,#cover small,#cover .go{animation:up 1.4s var(--o) .25s both}#cover small{animation-delay:.45s}#cover .go{animation-delay:.8s}
+@keyframes drift{from{transform:scale(1.14)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* золото: нити рисуются, надпись выезжает из-под них */
+.au{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.th{position:absolute;left:0;width:100%;pointer-events:none;overflow:visible}
+.th path{fill:none;stroke-dasharray:1;animation:draw 1.9s var(--e) both;animation-delay:calc(var(--i)*70ms + var(--w,0s))}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#cth{top:0;height:100%;z-index:1}#tth path{animation:none;stroke-dasharray:none}
+#ttl{position:relative;height:150px;display:grid;place-items:start center;padding-top:8px;overflow:hidden;text-align:center}
+#ttl .th{top:0;height:100%}
+#ttl h2{position:relative;overflow:hidden;padding:4px 14px 12px;font-size:clamp(46px,13.6vw,74px);font-weight:400;white-space:nowrap}
+#ttl h2 span{display:block;padding:.04em .06em .16em;}.first #tt{animation:rise 1.2s var(--o) .6s both}
+@keyframes rise{from{transform:translateY(112%)}to{transform:none}}
+.first nav button{animation:up .9s var(--o) both;animation-delay:calc(1.05s + var(--i)*.12s)}
+/* шапка */
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+.hd{display:flex;align-items:center;gap:16px;padding:10px 20px 0}.hd h2{flex:1}
+li small{display:block;color:var(--dim);font-size:14px;line-height:1.3;margin-top:3px}
+.lg{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:22px;font-size:15px;font-weight:400;white-space:nowrap}.lg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3}
+#lc{position:fixed;z-index:21;top:max(16px,env(safe-area-inset-top,0px));inset-inline-end:16px;animation:up 1.2s var(--o) .7s both}
+#langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}#langs button{min-height:54px;border-top:1px solid var(--line);font-size:18px;display:flex;justify-content:space-between;align-items:center}#langs button[aria-pressed=true]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--g)}#langs button[aria-pressed=true]{color:var(--g)}
+.hd h2{font-size:33px;font-weight:500;padding-bottom:3px}.hd .au{flex:none;margin-inline-end:auto}
+nav{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 10px}nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:48px;padding:0 10px;font-weight:400;color:var(--dim);position:relative}
+nav button::after{content:"";position:absolute;left:10px;right:10px;bottom:9px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
+nav button[aria-pressed=true]{color:var(--g)}nav button[aria-pressed=true]::after{transform:none}
+/* сетка */
+#menu{padding:0 20px 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}
+.d{display:flex;flex-direction:column;gap:12px;width:100%}
+.d .ph{overflow:hidden;aspect-ratio:4/5;width:100%}
+.d img{transition:transform 1.2s var(--o)}
+@media(hover:hover){.d:hover img{transform:scale(1.045)}}
+.d h3{font-size:24px;font-weight:400}.d .n{font-size:21px;color:var(--dim);margin-top:4px}
+.d:first-child{grid-column:1/-1}.d:first-child .ph{margin-inline:-20px;width:calc(100% + 40px);aspect-ratio:1/1.06}
+.d:first-child h3{font-size:clamp(38px,11vw,52px);font-weight:300}.d:first-child .n{font-size:26px}
+.d.wide{grid-column:1/-1}.d.wide .ph{aspect-ratio:3/2}
+footer{padding:22px 20px 110px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin:0 20px;padding-inline:0}
+/* верх фото растворяется в фоне, низ с чёткой границей */
+.d .ph{position:relative}.d .ph::after{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(var(--bg) 3%,#0e0c0bb8 34%,#0e0c0b4d 68%,#0e0c0b00);pointer-events:none}.d:first-child .ph::after{height:42%}
+/* блюдо */
+#dish{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+#dish .ph{height:52svh;flex:none;position:relative;overflow:hidden;touch-action:pan-y}
+#dish .tx{padding:24px 20px 104px;display:grid;gap:14px;align-content:start}
+#dish h2{font-size:clamp(42px,12.4vw,76px)}
+#dish .p{font-size:17px;max-width:44ch}
+dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;font-size:15px}dt{color:var(--dim)}dd{margin:0}
+#dish .tx>*{animation:up .9s var(--o) both}#dish .tx>:nth-child(1){animation-delay:.22s}#dish .tx>:nth-child(2){animation-delay:.3s}#dish .tx>:nth-child(3){animation-delay:.38s}
+.ic{position:absolute;z-index:2;width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+.ic svg,.x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#shut{top:14px;inset-inline-end:14px}#prev{left:14px;bottom:14px}#next{right:14px;bottom:14px}
+.act{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:26px 20px max(16px,env(safe-area-inset-bottom,0px));background:linear-gradient(#0e0c0b00,#0e0c0b 34%)}
+.act button{width:100%;min-height:58px;border-radius:29px;background:var(--gb);color:#1c1206;font-weight:500;padding:0 26px;display:flex;justify-content:space-between;align-items:center;box-shadow:inset 0 1px 0 #fff8,var(--sh)}#al{display:block}.act .n{font-size:25px;font-weight:500}
+/* список гостя */
+#bar{position:fixed;z-index:6;left:20px;right:20px;bottom:max(16px,env(safe-area-inset-bottom,0px));min-height:58px;border-radius:29px;padding:0 26px;background:var(--dk);box-shadow:var(--hl),var(--sh);font-weight:500;display:flex;justify-content:space-between;align-items:center}
+#bar#bar{transition:transform .7s var(--o),visibility .7s,scale .65s var(--sp),filter .35s}#bar#bar.pr{transition:scale .13s ease-out,filter .1s}
+#bar .n{font-size:25px;font-weight:500;color:var(--g)}#bar.off{transform:translateY(110px);visibility:hidden}
+dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:90svh;background:#17110d;color:var(--fg);border-radius:30px 30px 0 0;box-shadow:inset 0 1px 0 #e2b76566}
+dialog[open]{animation:sheet .7s var(--o)}dialog::backdrop{background:#000a;animation:fade .5s}
+@keyframes sheet{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
+dialog>div{padding:26px 20px 24px;display:grid;gap:16px}dialog h2{font-size:42px;color:var(--g);padding-inline-end:52px}dialog p{color:var(--dim)}
+.x{position:absolute;top:16px;inset-inline-end:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#2c221a}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto 96px;gap:4px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+li b{font:400 21px/1.1 var(--sf)}li .n{font-size:21px;text-align:end;white-space:nowrap}
+.q{display:flex;align-items:center;background:#2c221a;border-radius:22px}.q button{width:44px;height:44px;border-radius:50%;text-align:center;font-size:23px;line-height:1;color:var(--g)}.q button.pr{background:#e2b76533}.q i{font-style:normal;min-width:16px;text-align:center}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e2b76573;padding-top:14px}.sum .n{font-size:36px;color:var(--g)}
+#clear{min-height:48px;padding:0 24px;border-radius:24px;background:#2c221a;justify-self:start}
+/* переходы */
+::view-transition{background:var(--bg)}
+::view-transition-group(*){animation-duration:.85s;animation-timing-function:var(--e)}
+::view-transition-old(root),::view-transition-new(root),::view-transition-old(menu),::view-transition-new(menu){animation-duration:.5s}
+::view-transition-group(ph){z-index:3}
+::view-transition-old(ph),::view-transition-new(ph){width:100%;height:100%;object-fit:cover;overflow:clip}
+/* имена только на время смены категории, иначе меню просвечивает сквозь блюдо */
+/* плашка списка живёт отдельным слоем поверх страниц: при листании стоит на месте, в блюде становится кнопкой */
+.lst #bar#bar{transition:none}.lst #bar:not(.off),.lst:not(.cat) #add{view-transition-name:bar}
+::view-transition-group(bar){z-index:4;background:var(--dk);border-radius:29px;box-shadow:var(--sh)}
+::view-transition-old(bar),::view-transition-new(bar){mix-blend-mode:normal;height:100%;width:100%;object-fit:none;overflow:clip;border-radius:29px}
+::view-transition-old(bar){animation:barOut .22s linear both}::view-transition-new(bar){animation:barIn .3s .24s linear both}
+.cat::view-transition-group(bar),.cat::view-transition-new(bar){animation:none}.cat::view-transition-old(bar){display:none}
+@keyframes barOut{to{opacity:0}}@keyframes barIn{from{opacity:0}}
+.cat header{view-transition-name:head}.cat #main{view-transition-name:menu}
+/* пролистывание: обе страницы едут вместе, золотая линия продолжается через стык */
+.cat::view-transition-group(menu),.cat::view-transition-group(head){animation:none}
+.cat::view-transition-old(menu),.open::view-transition-old(root){animation:pgOut 1s cubic-bezier(.72,0,.2,1) both;mix-blend-mode:normal}
+.cat::view-transition-new(menu),.open::view-transition-new(root){animation:pgIn 1s cubic-bezier(.72,0,.2,1) both;mix-blend-mode:normal}
+@keyframes pgOut{from{transform:translate(0,var(--sy,0px))}to{transform:translate(calc(var(--d)*-100%),var(--sy,0px))}}
+@keyframes pgIn{from{transform:translateX(calc(var(--d)*100%))}to{transform:none}}
+/* соседнее блюдо: новое фото открывается шторкой поверх старого */
+.step::view-transition-old(ph){animation:.85s var(--e) both pOut;mix-blend-mode:normal}
+.step::view-transition-new(ph){animation:.85s var(--e) both pIn;mix-blend-mode:normal}
+@keyframes pOut{to{transform:translateX(calc(var(--d)*-22%));filter:brightness(.4)}}
+@keyframes pIn{from{clip-path:inset(0 calc((1 - var(--d))*50%) 0 calc((1 + var(--d))*50%));transform:translateX(calc(var(--d)*14%))}to{clip-path:inset(0);transform:none}}
+@media(min-width:900px){
+ .hd{padding:22px 48px 0;max-width:1440px;margin:auto}.hd h2{font-size:42px}nav{padding:0 38px 8px;max-width:1440px;margin:auto}
+ #menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px;padding:0 48px 50px;max-width:1440px;margin:auto;align-items:stretch}
+ .d .ph,.d:first-child .ph,.d.wide .ph{margin:0;width:100%;aspect-ratio:auto;flex:1;min-height:250px}
+ .d img{position:absolute;inset:0}
+ #menu{grid-template-rows:repeat(2,minmax(0,1fr));height:max(560px,calc(100vh - 302px))}
+ .d,.d:first-child{height:100%}.d .ph,.d:first-child .ph,.d.wide .ph{min-height:0}
+ .d:first-child{grid-column:span 2;grid-row:span 2}.d.wide{grid-column:span 2}.d:nth-child(2):nth-last-child(2),.d:nth-child(2):nth-last-child(2)~.d{grid-row:span 2}
+ .d:first-child h3{font-size:58px}
+ #cover .ph{left:42%}#cover .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0c0b,#0e0c0b00 42%)}
+ #cover .tx{right:50%;align-items:flex-start;text-align:left;padding:36vh 0 12vh 7vw}#cover h1{font-size:min(17vw,40vh)}#cover small{font-size:20px;margin-top:40px}
+ footer{margin:0 auto;max-width:1344px}
+ #dish{flex-direction:row;overflow:hidden}#dish .ph{width:58%;height:100%}#dish .tx{flex:1;align-content:center;padding:60px 5vw 130px;gap:22px;overflow-y:auto}
+ .act{inset-inline-start:58%;padding:26px 5vw 40px}#shut{position:fixed;top:24px;inset-inline-end:24px}#prev{left:24px;bottom:24px}#next{right:24px;bottom:24px}
+ #bar{inset-inline:auto 48px;width:380px}
+ dialog{border-radius:30px 0 0 30px;margin:0 0 0 auto;width:480px;height:100vh;max-height:none}dialog>div{padding:40px}@keyframes sheet{from{transform:translateX(100%)}}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<button id="cover" dir="ltr"><span class="ph"><img src="img/beef.jpg" alt="" style="object-position:62% 60%"></span>
+ <svg class="th" id="cth" aria-hidden="true"></svg>
+ <span class="tx"><span><h1 class="brand au">Mera</h1><small data-t="sub"></small></span><span class="go" data-t="open"></span></span></button>
+<button class="lg glass" id="lc" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 2.6 4.3 5.900 4.300 9.500S15 18.900 12 21.500c-3-2.600-4.300-5.900-4.300-9.500S9 5.100 12 2.500"/></svg><span></span></button>
+<div id="page">
+<header><div class="hd"><h2 class="brand au">Mera</h2><button class="lg glass" id="lm" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 2.6 4.3 5.900 4.300 9.500S15 18.900 12 21.500c-3-2.600-4.300-5.900-4.300-9.500S9 5.100 12 2.500"/></svg><span></span></button></div><nav id="cats"></nav></header>
+<main id="main"><div id="ttl"><svg class="th" id="tth" aria-hidden="true"></svg><h2><span class="au" id="tt"></span></h2></div><div id="menu"></div><footer data-t="foot"></footer></main>
+</div>
+<section id="dish" role="dialog" aria-modal="true" aria-labelledby="dn" hidden>
+ <div class="ph" id="dph" dir="ltr"><img id="di" alt=""><button class="ic glass" id="prev" data-l="prev"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><button class="ic glass" id="next" data-l="next"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+ <button class="ic glass" id="shut" data-l="back"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ <div class="tx" id="dt"></div>
+ <div class="act"><button id="add"><span id="al"></span><span class="n" id="dp"></span></button></div>
+</section>
+<button id="bar" class="off"><span id="cnt"></span><span class="n" id="tot"></span></button>
+<dialog id="dlg" aria-labelledby="lh"><div><h2 id="lh" data-t="list"></h2><button class="x" id="lx" data-l="close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button><p data-t="show"></p><ul id="rows"></ul><div class="sum"><span data-t="sum"></span><span class="n" id="sum"></span></div><button id="clear" data-t="clear"></button></div></dialog>
+<dialog id="ldlg" aria-labelledby="ll"><div><h2 id="ll" data-t="pick"></h2><button class="x" id="lq" data-l="close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div id="langs"></div></div></dialog>
+<script src="i18n.js"></script>
+<script>{
+// ── Содержимое меню правится здесь. pos — какая часть фото видна при обрезке ──
+const CATS=['new','hot','cold','sweet','bar'];   // названия и описания лежат в i18n.js
+const MENU=[
+ {id:'beef',cat:'hot',isNew:1,price:3400,w:'260 g',al:'mustard',pos:'62% 66%'},
+ {id:'salmon',cat:'hot',price:2600,w:'290 g',al:'fish',pos:'46% 50%'},
+ {id:'vongole',cat:'hot',price:1950,w:'340 g',al:'molluscs gluten sulphites',pos:'50% 50%'},
+ {id:'ramen',cat:'hot',price:1450,w:'480 g',al:'gluten egg soy sesame',pos:'50% 60%'},
+ {id:'stew',cat:'hot',price:1150,w:'380 g',al:'celery',pos:'40% 28%'},
+ {id:'tuna',cat:'cold',isNew:1,price:1850,w:'240 g',al:'fish soy',pos:'56% 50%'},
+ {id:'sushi',cat:'cold',price:2900,w:'280 g',al:'fish crustaceans soy',pos:'50% 50%'},
+ {id:'salad',cat:'cold',price:1100,w:'230 g',al:'milk nuts',pos:'50% 45%'},
+ {id:'choc',cat:'sweet',isNew:1,price:790,w:'150 g',al:'gluten milk egg',pos:'50% 82%'},
+ {id:'raspberry',cat:'sweet',price:750,w:'160 g',al:'gluten milk egg',pos:'55% 50%'},
+ {id:'icecream',cat:'sweet',price:690,w:'190 g',al:'gluten milk egg',pos:'50% 72%'},
+ {id:'berry',cat:'bar',isNew:1,price:990,w:'220 ml, 14%',al:'',pos:'40% 50%'},
+ {id:'oldf',cat:'bar',price:1100,w:'120 ml, 30%',al:'',pos:'50% 60%'},
+ {id:'spritz',cat:'bar',price:890,w:'250 ml, 9%',al:'sulphites',pos:'50% 45%'},
+ {id:'wine',cat:'bar',price:650,w:'150 ml, 13%',al:'sulphites',pos:'46% 55%'}
+];
+// ──────────────────────────────────────────────────────────────────
+// ── Язык: сербский по умолчанию, выбор гостя запоминается ──
+const LOC={sr:'sr-Latn-RS','sr-Cyrl':'sr-Cyrl-RS',ar:'ar-u-nu-latn',fr:'de',ru:'ru-RU'},HTML={sr:'sr-Latn',zh:'zh-Hans'};
+let lang='sr',L=LANGS.sr,chosen=false;
+const phone=(()=>{for(const x of navigator.languages||[navigator.language||'']){const k=x.toLowerCase();if(/^(hr|bs|sh|cnr)/.test(k))return'sr';const f=Object.keys(LANGS).find(l=>l===k.slice(0,2));if(f)return f}return'en'})();
+const $=i=>document.getElementById(i),R=document.documentElement,by=Object.fromEntries(MENU.map(d=>[d.id,d])),rub=n=>`<bdi dir="ltr">${n.toLocaleString(LOC[lang]||lang,{useGrouping:'always'})} RSD</bdi>`;
+const NEW=['tuna','beef','choc','berry'],isCat=k=>CATS.includes(k),items=c=>c==='new'?NEW.map(i=>by[i]):MENU.filter(d=>d.cat===c),calm=matchMedia('(prefers-reduced-motion:reduce)');
+MENU.forEach((d,i)=>d.i=i);
+const nm=(d,l=L)=>l.d[d.i][0],fill=(k,n)=>L[k].replace('{n}',n),unit=w=>/^(ru|sr-C)/.test(lang)?w.replace(' g',' г').replace(' ml',' мл'):lang==='ar'?w.replace(' g',' غ').replace(' ml',' مل').replace(',','،'):w;
+let cart={};try{const c=JSON.parse(localStorage.getItem('mera-list')||'{}');for(const k in c)if(by[k]&&c[k]>0)cart[k]=Math.min(99,c[k]|0)}catch{}
+let cat='new',at='cover',vt=null,from=null;      // at: cover | menu | id блюда
+
+// Золотые нити — одна длинная линия через все страницы. Края страниц у всех одинаковые,
+// поэтому при пролистывании линия продолжается через стык, а середина у каждой страницы своя.
+const N=9,VAR=[[0,0,0],[.9,.5,1.1],[-.8,.7,2.3],[.7,-.8,.4],[-.9,-.5,3.4]];
+function wave(e,H,mid,amp,v){const W=innerWidth,g='g'+e.id;let o='';
+ for(let i=0;i<N;i++){const t=i/(N-1)*2-1;let d='';for(let k=0;k<=72;k++){const u=k/72,c=u*Math.PI*2,w=Math.sin(u*Math.PI)**2,a=amp(u);
+   d+=(k?'L':'M')+(W*u).toFixed(1)+' '+(mid(u)+a*(.26*Math.sin(c+.5)+t*(.26+.4*Math.cos(c+.2))+w*(v[0]*.3*Math.sin(c+v[2])+t*v[1]*.42*Math.cos(c*1.5+v[2])))).toFixed(1)}
+  o+=`<path pathLength="1" d="${d}" stroke="url(#${g})" stroke-width="${i%3?.7:1.15}" opacity="${i%3?.62:.95}" style="--i:${i}"/>`}
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ e.innerHTML=`<defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop stop-color="#c9953f"/><stop offset=".26" stop-color="#ffe9b0"/><stop offset=".5" stop-color="#d39e48"/><stop offset=".74" stop-color="#fff0c4"/><stop offset="1" stop-color="#c9953f"/></linearGradient></defs>`+o}
+const TM=110,TA=38;
+function titleWave(){wave($('tth'),150,()=>TM,()=>TA,VAR[CATS.indexOf(cat)])}
+function coverWave(){const H=innerHeight,y=$('ttl').offsetTop+TM,big=innerWidth>=900,m=big?y:H*.425,A=big?70:52,k=u=>{const x=Math.min(1,Math.max(0,(u-.62)/.38));return x*x*(3-2*x)};
+ wave($('cth'),H,u=>m+(y-m)*k(u),u=>A+(TA-A)*k(u),VAR[0])}
+function drawTitle(){$('tt').textContent=L.cats[CATS.indexOf(cat)];titleWave()}
+function drawMenu(){
+ drawTitle();
+ $('cats').innerHTML=CATS.map((k,n)=>`<button data-c="${k}" style="--i:${n}" aria-pressed="${k===cat}">${L.cats[n]}</button>`).join('');
+ const l=items(cat);
+ $('menu').innerHTML=l.map((d,i)=>`<button class="d ${i&&i===l.length-1&&(l.length-1)%2?'wide':''}" data-d="${d.id}"><span class="ph"><img src="img/${d.id}.jpg" alt="" style="object-position:${d.pos}"></span><span><h3>${nm(d)}</h3><div class="n">${rub(d.price)}</div></span></button>`).join('');
+}
+function markCat(){document.querySelectorAll('#cats button').forEach(b=>{const on=b.dataset.c===cat;b.setAttribute('aria-pressed',on);if(on){const n=$('cats'),q=b.getBoundingClientRect(),z=n.getBoundingClientRect();n.scrollBy({left:q.left+q.width/2-z.left-z.width/2,behavior:calm.matches?'auto':'smooth'})}})}
+function drawDish(id){const d=by[id],i=$('di');i.src=`img/${id}.jpg`;i.alt=nm(d);i.style.objectPosition=d.pos;
+ $('dt').innerHTML=`<h2 id="dn">${nm(d)}</h2><p class="p">${L.d[d.i][1]}</p><dl><dt>${L.out}</dt><dd>${unit(d.w)}</dd><dt>${L.all}</dt><dd>${d.al?d.al.split(" ").map(a=>L.al[AL.indexOf(a)]).join(lang==="ar"?"، ":lang==="zh"?"、":", "):L.none}</dd></dl>`;
+ $('dp').innerHTML=rub(d.price);$('dish').scrollTop=0;label()}
+function label(){const n=cart[at];$('al').textContent=n?fill('more',n):L.add}
+const thumb=id=>document.querySelector(`#menu [data-d="${id}"] .ph`);
+function draw(){$('cover').hidden=$('lc').hidden=at!=='cover';const o=!!by[at];$('dish').hidden=!o;$('page').inert=at!=='menu';if(o)drawDish(at);document.body.style.overflow=at==='menu'?'':'hidden';drawBar()}
+
+// Единая точка перехода: куда идём, какой класс анимации, какое фото «перелетает»
+async function go(to,toCat){
+ const was=at,wasCat=cat,opening=by[to]&&!by[was],closing=by[was]&&to==='menu',fromCover=was==='cover'&&to==='menu';
+ if(to===was&&(!toCat||toCat===cat))return;
+ let cls='',d=1;
+ if(by[to]&&by[was]){cls='step';const l=items(cat),a=l.findIndex(x=>x.id===was),b=l.findIndex(x=>x.id===to);d=from||(b>a?1:-1)}
+ else if(fromCover||to==='cover'){cls='open';d=fromCover?1:-1}else if(to==='menu'&&was==='menu'){cls='cat';d=(CATS.indexOf(toCat)>CATS.indexOf(wasCat)?1:-1)*(L.rtl?-1:1)}
+ from=null;R.style.setProperty('--d',d);R.style.setProperty('--sy',cls==='cat'?-scrollY+'px':'0px');
+ const apply=()=>{if(toCat&&toCat!==cat){cat=toCat;$('menu').dataset.k===cat||drawList();markCat();if(at==='menu')scrollTo(0,0)}if(fromCover){R.classList.add('first');drawList();scrollTo(0,0);setTimeout(()=>R.classList.remove('first'),3000)}at=to;draw()};
+ const drawList=()=>{const s=$('cats').scrollLeft;drawMenu();$('cats').scrollLeft=s;$('menu').dataset.k=cat};
+ if(!document.startViewTransition||calm.matches||document.hidden){apply();return}
+ if(vt)vt.skipTransition();
+ if(!fromCover)R.classList.remove('first');
+ // линия должна сойтись на стыке, поэтому сначала мягко возвращаемся наверх
+ if(cls==='cat'&&scrollY>2){const y0=scrollY,t0=performance.now(),my=go.n=(go.n||0)+1;await new Promise(ok=>{const f=n=>{const t=Math.min(1,Math.max(0,(n-t0)/280));scrollTo(0,y0*(1-t)**3);t<1&&go.n===my?requestAnimationFrame(f):ok()};requestAnimationFrame(f)});if(go.n!==my)return;scrollTo(0,0);R.style.setProperty('--sy','0px')}else go.n=(go.n||0)+1;
+ if(by[to]){const im=new Image;im.src=`img/${to}.jpg`;await Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,500))])}
+ const setName=(el,n)=>{if(el)el.style.viewTransitionName=n};
+ const clear=()=>document.querySelectorAll('.ph').forEach(e=>e.style.viewTransitionName='');
+ clear();R.classList.remove('cat','step','open','lst');if(cls)R.classList.add(cls);if(Object.keys(cart).length&&(cls==='cat'||!cls))R.classList.add('lst');
+ if(opening)setName(was==='cover'?null:thumb(to),'ph');else if(by[was])setName($('dph'),'ph');
+ const t=vt=document.startViewTransition(()=>{clear();apply();
+  if(by[to])setName($('dph'),'ph');
+  else if(closing){const e=thumb(was);if(e){const r=e.getBoundingClientRect();if(r.top<100||r.bottom>innerHeight)e.scrollIntoView({block:'center'});setName(e,'ph')}}});
+ t.finished.finally(()=>{if(vt===t){vt=null;clear();R.classList.remove('cat','step','open','lst')}});t.ready.catch(()=>{});
+}
+// Адрес после # хранит экран, поэтому кнопка «Назад» на телефоне закрывает блюдо
+let depth=0;
+const nav=h=>{depth++;location.hash=h};
+function route(){const h=location.hash.slice(1);if(by[h]){if(!items(cat).some(d=>d.id===h))return go(h,by[h].cat);go(h)}else if(isCat(h))go('menu',h);else if(at!=='cover')go('cover')}
+function step(n){const l=items(cat),i=l.findIndex(d=>d.id===at),x=l[(i+n+l.length)%l.length].id;from=n;try{history.replaceState(null,'','#'+x)}catch{}go(x)}
+function shut(){if(depth>0){depth--;history.back()}else{try{history.replaceState(null,'','#'+cat)}catch{}go('menu')}}
+
+function drawBar(){const k=Object.keys(cart),n=k.reduce((a,i)=>a+cart[i],0),s=k.reduce((a,i)=>a+cart[i]*by[i].price,0);
+ $('bar').classList.toggle('off',!n||at!=='menu');$('cnt').textContent=fill('bar',n);$('tot').innerHTML=$('sum').innerHTML=rub(s);
+ $('rows').innerHTML=k.map(i=>`<li><span><b>${nm(by[i])}</b>${lang.startsWith('sr')?'':`<small lang="sr-Latn" dir="ltr">${nm(by[i],LANGS.sr)}</small>`}</span><span class="q"><button data-q="${i}" data-n="-1" aria-label="${L.minus}">−</button><i>${cart[i]}</i><button data-q="${i}" data-n="1" aria-label="${L.plus}">+</button></span><span class="n">${rub(by[i].price*cart[i])}</span></li>`).join('');
+ if(!n&&$('dlg').open)$('dlg').close();try{localStorage.setItem('mera-list',JSON.stringify(cart))}catch{}}
+function put(id,n){cart[id]=Math.min(99,(cart[id]||0)+n);if(cart[id]<1)delete cart[id];drawBar();label()}
+
+// нажатие: кнопка сжимается сразу и держится хотя бы 110 мс, чтобы быстрый тап тоже чувствовался
+function buzz(){try{navigator.vibrate&&navigator.vibrate(8)}catch{}}
+let pr=null,pt=0,px=0,py=0;const unpress=()=>{const b=pr;pr=null;if(b)setTimeout(()=>{if(b!==pr)b.classList.remove('pr')},Math.max(0,110-(performance.now()-pt)))};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||e.button)return;unpress();pr=b;pt=performance.now();px=e.clientX;py=e.clientY;b.classList.add('pr')});
+document.addEventListener('pointermove',e=>{if(pr&&Math.hypot(e.clientX-px,e.clientY-py)>12)unpress()},{passive:true});
+for(const t of ['pointerup','pointercancel'])document.addEventListener(t,unpress);
+$('cover').onclick=()=>nav('new');
+$('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b&&b.dataset.c!==cat){try{history.replaceState(null,'','#'+b.dataset.c)}catch{}go('menu',b.dataset.c)}};
+$('menu').onclick=e=>{const b=e.target.closest('[data-d]');if(b)nav(b.dataset.d)};
+$('shut').onclick=shut;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('add').onclick=()=>{put(at,1);buzz();if(!calm.matches)$('al').animate([{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})};
+addEventListener('keydown',e=>{if(!by[at])return;if(e.key==='Escape')shut();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let sx=0,sy=0;$('dph').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('dph').addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.4)step(x<0?1:-1)});
+let mx=0,my=0;$('main').addEventListener('touchstart',e=>{mx=e.touches[0].clientX;my=e.touches[0].clientY},{passive:true});
+$('main').addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-mx,y=e.changedTouches[0].clientY-my;if(Math.abs(x)<60||Math.abs(x)<Math.abs(y)*1.8)return;const c=CATS[CATS.indexOf(cat)+(x<0?1:-1)*(L.rtl?-1:1)];if(c){try{history.replaceState(null,'','#'+c)}catch{}go('menu',c)}});
+$('bar').onclick=()=>$('dlg').showModal();$('lx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('rows').onclick=e=>{const b=e.target.closest('[data-q]');if(b){const q=b.dataset.q,n=b.dataset.n;put(q,+n);buzz();const e=$('rows').querySelector(`[data-q="${q}"][data-n="${n}"]`);if(e){e.focus({preventScroll:true});e.classList.add('pr');setTimeout(()=>e.classList.remove('pr'),90)}}};$('clear').onclick=()=>{cart={};drawBar();label()};
+// смена языка
+function setLang(k){lang=k;L=LANGS[k];R.lang=HTML[k]||k;R.dir=L.rtl?'rtl':'ltr';
+ if((k==='zh'||k==='ar')&&!$('f-'+k)){const f=document.createElement('link');f.id='f-'+k;f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family='+(k==='zh'?'Noto+Serif+SC:wght@300;400&family=Noto+Sans+SC:wght@300;400;500':'Noto+Naskh+Arabic:wght@400&family=Noto+Sans+Arabic:wght@300;400;500')+'&display=swap';document.head.append(f)}
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=L[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-label',L[e.dataset.l]));
+ document.querySelectorAll('.brand').forEach(e=>e.textContent=k==='sr-Cyrl'?'Мера':'Mera');
+ // пока гость не выбрал язык, плашка обращается к нему на языке телефона
+ $('lc').lastElementChild.textContent=chosen?L.name:LANGS[phone].pick;$('ll').textContent=(chosen?L:LANGS[phone]).pick;$('lm').lastElementChild.textContent=L.name;$('lm').setAttribute('aria-label',L.pick+': '+L.name);
+ const o=Object.keys(LANGS);if(!phone.startsWith('sr')){o.splice(o.indexOf(phone),1);o.splice(1,0,phone)}
+ $('langs').innerHTML=o.map(x=>`<button data-k="${x}" lang="${HTML[x]||x}" aria-pressed="${x===k}">${LANGS[x].name}</button>`).join('');
+ drawMenu();$('menu').dataset.k=cat;draw();markCat()}
+$('lc').onclick=$('lm').onclick=()=>$('ldlg').showModal();$('lq').onclick=()=>$('ldlg').close();
+$('ldlg').onclick=e=>{if(e.target===$('ldlg'))return $('ldlg').close();const b=e.target.closest('[data-k]');if(!b)return;chosen=true;try{localStorage.setItem('mera-lang',b.dataset.k)}catch{}
+ const f=()=>{$('ldlg').close();setLang(b.dataset.k)};if(document.startViewTransition&&!calm.matches){if(vt)vt.skipTransition();vt=document.startViewTransition(f);vt.ready.catch(()=>{})}else f()};
+addEventListener('hashchange',route);
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;titleWave();coverWave()}});
+// старт: по ссылке с # открываем сразу нужный экран, иначе обложку
+const h0=location.hash.slice(1);if(isCat(h0)){cat=h0;at='menu'}else if(by[h0]){cat=by[h0].cat;at=h0}
+let k0='sr';try{const v=localStorage.getItem('mera-lang')||new URLSearchParams(location.search).get('lang');if(v&&Object.hasOwn(LANGS,v)){k0=v;chosen=true}}catch{}
+setLang(k0);coverWave();if(document.fonts)document.fonts.ready.then(()=>{if(at==='cover')coverWave()});
+}</script></body></html>
