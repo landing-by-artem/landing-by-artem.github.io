@@ -105,12 +105,15 @@ dialog>div{padding:26px 20px 24px;display:grid;gap:16px}dialog h2{font-size:42px
 .x{position:absolute;top:16px;inset-inline-end:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#2c221a}
 ul{list-style:none;margin:0;padding:0}
 /* листок для официанта: крупно по-сербски, мелко на языке гостя */
-#dlg p{font-size:17px;color:var(--fg);padding-inline-end:56px;min-height:44px;display:flex;align-items:center}
-.tk{--c:#241b14;margin-top:4px;padding:20px 18px 30px;background:var(--c);border-radius:18px 18px 0 0;box-shadow:inset 0 1px 0 #e2b76566;text-align:left;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+#dlg>div{padding:0 12px 24px;gap:0}#dlg p{grid-area:1/1;position:sticky;top:0;z-index:2;background:#17110d;font-size:17px;color:var(--fg);padding:16px 8px 14px;padding-inline-end:60px;min-height:76px;display:flex;align-items:center;box-shadow:inset 0 1px 0 #e2b76566}
+#lx{grid-area:1/1;position:sticky;top:16px;z-index:3;justify-self:end;align-self:start;margin:16px 4px 0 0;inset-inline-end:auto}#dlg #clear{margin:18px 0 0 8px}
+.tk{--c:#241b14;padding:20px 14px 30px;background:var(--c);border-radius:18px 18px 0 0;box-shadow:inset 0 1px 0 #e2b76566;text-align:left;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
 .tk h2{padding:0 0 12px;font-size:36px}.tk h2 small,.sum small{display:block;font:400 14px/1.3 Commissioner,"Noto Sans SC","Noto Sans Arabic",sans-serif;color:var(--dim);margin-top:4px}
-li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:6px 8px;align-items:start;border-top:1px dashed #e2b76547;padding:14px 0 12px}
-li .k{font:500 28px/1 var(--sf);font-variant-numeric:lining-nums;color:var(--g)}li b{font:500 24px/1.1 var(--sf);display:block}li>:nth-child(-n+2){grid-row:1/3}li .n{text-align:end;font-size:20px;line-height:1.3;white-space:nowrap}
-.q{grid-column:3;display:flex;gap:6px;justify-content:flex-end}.q button{width:48px;height:44px;border-radius:22px;background:#33271d;text-align:center;font-size:23px;line-height:1;color:var(--g)}
+li{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:4px 9px;align-items:center;border-top:1px dashed #e2b76547;padding:13px 0}
+li>:nth-child(-n+3){grid-row:1/3}li img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 1px #e2b76580}
+li b{font:500 clamp(19px,5.5vw,24px)/1.08 var(--sf);display:block}li .k{font:500 30px/1 var(--sf);font-variant-numeric:lining-nums;color:var(--g);white-space:nowrap}
+li .n{text-align:end;font-size:20px;line-height:1.3;white-space:nowrap}
+.q{grid-column:4;display:flex;gap:4px;justify-content:flex-end}.q button{width:44px;height:44px;border-radius:50%;background:#33271d;text-align:center;font-size:23px;line-height:1;color:var(--g)}
 .sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e2b76573;padding-top:14px;font-size:18px}.sum .n{font-size:36px;color:var(--g)}
 #clear{min-height:48px;padding:0 24px;border-radius:24px;background:#2c221a;justify-self:start}
 /* переходы */
@@ -274,7 +277,7 @@ function drawBar(){const k=Object.keys(cart),n=k.reduce((a,i)=>a+cart[i],0),s=k.
  const sr=lang.startsWith('sr'),W=sr?L:LANGS.sr,wl=sr?lang:'sr-Latn',tr=x=>sr?'':`<small lang="${R.lang}" dir="auto">${x}</small>`;
  $('mini').innerHTML=k.slice(-3).map(i=>`<img src="img/${i}.jpg" alt="" style="object-position:${by[i].pos}">`).join('');
  $('lh').innerHTML=(lang==='sr-Cyrl'?'Поруџбина':'Porudžbina')+tr(L.list);$('sl').innerHTML=W.sum+tr(L.sum);$('sum').innerHTML=rub(s,wl);
- $('rows').innerHTML=k.map(i=>`<li><span class="k">${cart[i]}×</span><span><b>${nm(by[i],W)}</b>${tr(nm(by[i]))}</span><span class="n">${rub(by[i].price*cart[i],wl)}</span><span class="q"><button data-q="${i}" data-n="-1" aria-label="${L.minus}">−</button><button data-q="${i}" data-n="1" aria-label="${L.plus}">+</button></span></li>`).join('');
+ $('rows').innerHTML=k.map(i=>`<li><img src="img/${i}.jpg" alt="" style="object-position:${by[i].pos}"><span><b>${nm(by[i],W)}</b>${tr(nm(by[i]))}</span><span class="k">×${cart[i]}</span><span class="n">${rub(by[i].price*cart[i],wl)}</span><span class="q"><button data-q="${i}" data-n="-1" aria-label="${L.minus}">−</button><button data-q="${i}" data-n="1" aria-label="${L.plus}">+</button></span></li>`).join('');
  if(!n&&$('dlg').open)$('dlg').close();try{localStorage.setItem('mera-list',JSON.stringify(cart))}catch{}}
 function put(id,n){cart[id]=Math.min(99,(cart[id]||0)+n);if(cart[id]<1)delete cart[id];drawBar();label()}
 
