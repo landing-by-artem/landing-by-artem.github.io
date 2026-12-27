@@ -89,20 +89,29 @@ dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 
 #shut{top:14px;inset-inline-end:14px}#prev{left:14px;bottom:14px}#next{right:14px;bottom:14px}
 .act{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:26px 20px max(16px,env(safe-area-inset-bottom,0px));background:linear-gradient(#0e0c0b00,#0e0c0b 34%)}
 .act button{width:100%;min-height:58px;border-radius:29px;background:var(--gb);color:#1c1206;font-weight:500;padding:0 26px;display:flex;justify-content:space-between;align-items:center;box-shadow:inset 0 1px 0 #fff8,var(--sh)}#al{display:block}.act .n{font-size:25px;font-weight:500}
+#add#add{position:relative;isolation:isolate;background:var(--dk);transition:scale .65s var(--sp),filter .35s,color .45s}#add#add.pr{transition:scale .13s ease-out,filter .1s,color .45s}
+#add::after,#add::before{content:"";position:absolute;border-radius:inherit;transition:opacity .45s,inset .45s var(--o),border-color .45s}
+#add::after{inset:0;z-index:-1;background:var(--gb)}#add::before{inset:4px;border:1px solid #1c1206;pointer-events:none}
+#add.in{color:var(--fg)}#add.in .n{color:var(--g)}#add.in::after{opacity:0}#add.in::before{inset:0;border-color:var(--g)}
 /* список гостя */
-#bar{position:fixed;z-index:6;left:20px;right:20px;bottom:max(16px,env(safe-area-inset-bottom,0px));min-height:58px;border-radius:29px;padding:0 26px;background:var(--dk);box-shadow:var(--hl),var(--sh);font-weight:500;display:flex;justify-content:space-between;align-items:center}
+#bar{position:fixed;z-index:6;left:20px;right:20px;bottom:max(16px,env(safe-area-inset-bottom,0px));min-height:58px;border-radius:29px;padding-inline:11px 24px;gap:10px;background:var(--dk);box-shadow:var(--hl),var(--sh);font-weight:500;display:flex;justify-content:space-between;align-items:center}
 #bar#bar{transition:transform .7s var(--o),visibility .7s,scale .65s var(--sp),filter .35s}#bar#bar.pr{transition:scale .13s ease-out,filter .1s}
-#bar .n{font-size:25px;font-weight:500;color:var(--g)}#bar.off{transform:translateY(110px);visibility:hidden}
+#bar .n{font-size:24px;font-weight:500;color:var(--g);white-space:nowrap}#cnt{flex:1;text-align:start}
+#mini{display:flex}#mini img{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2px var(--dk)}#mini img+img{margin-inline-start:-14px}@media(max-width:379px){#mini img:nth-child(3){display:none}}#bar.off{transform:translateY(110px);visibility:hidden}
 dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:90svh;background:#17110d;color:var(--fg);border-radius:30px 30px 0 0;box-shadow:inset 0 1px 0 #e2b76566}
 dialog[open]{animation:sheet .7s var(--o)}dialog::backdrop{background:#000a;animation:fade .5s}
 @keyframes sheet{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
 dialog>div{padding:26px 20px 24px;display:grid;gap:16px}dialog h2{font-size:42px;color:var(--g);padding-inline-end:52px}dialog p{color:var(--dim)}
 .x{position:absolute;top:16px;inset-inline-end:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#2c221a}
 ul{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:minmax(0,1fr) auto 96px;gap:4px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
-li b{font:400 21px/1.1 var(--sf)}li .n{font-size:21px;text-align:end;white-space:nowrap}
-.q{display:flex;align-items:center;background:#2c221a;border-radius:22px}.q button{width:44px;height:44px;border-radius:50%;text-align:center;font-size:23px;line-height:1;color:var(--g)}.q button.pr{background:#e2b76533}.q i{font-style:normal;min-width:16px;text-align:center}
-.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e2b76573;padding-top:14px}.sum .n{font-size:36px;color:var(--g)}
+/* листок для официанта: крупно по-сербски, мелко на языке гостя */
+#dlg p{font-size:17px;color:var(--fg);padding-inline-end:56px;min-height:44px;display:flex;align-items:center}
+.tk{--c:#241b14;margin-top:4px;padding:20px 18px 30px;background:var(--c);border-radius:18px 18px 0 0;box-shadow:inset 0 1px 0 #e2b76566;text-align:left;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.tk h2{padding:0 0 12px;font-size:36px}.tk h2 small,.sum small{display:block;font:400 14px/1.3 Commissioner,"Noto Sans SC","Noto Sans Arabic",sans-serif;color:var(--dim);margin-top:4px}
+li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:6px 8px;align-items:start;border-top:1px dashed #e2b76547;padding:14px 0 12px}
+li .k{font:500 28px/1 var(--sf);font-variant-numeric:lining-nums;color:var(--g)}li b{font:500 24px/1.1 var(--sf);display:block}li>:nth-child(-n+2){grid-row:1/3}li .n{text-align:end;font-size:20px;line-height:1.3;white-space:nowrap}
+.q{grid-column:3;display:flex;gap:6px;justify-content:flex-end}.q button{width:48px;height:44px;border-radius:22px;background:#33271d;text-align:center;font-size:23px;line-height:1;color:var(--g)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e2b76573;padding-top:14px;font-size:18px}.sum .n{font-size:36px;color:var(--g)}
 #clear{min-height:48px;padding:0 24px;border-radius:24px;background:#2c221a;justify-self:start}
 /* переходы */
 ::view-transition{background:var(--bg)}
@@ -163,8 +172,8 @@ li b{font:400 21px/1.1 var(--sf)}li .n{font-size:21px;text-align:end;white-space
  <div class="tx" id="dt"></div>
  <div class="act"><button id="add"><span id="al"></span><span class="n" id="dp"></span></button></div>
 </section>
-<button id="bar" class="off"><span id="cnt"></span><span class="n" id="tot"></span></button>
-<dialog id="dlg" aria-labelledby="lh"><div><h2 id="lh" data-t="list"></h2><button class="x" id="lx" data-l="close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button><p data-t="show"></p><ul id="rows"></ul><div class="sum"><span data-t="sum"></span><span class="n" id="sum"></span></div><button id="clear" data-t="clear"></button></div></dialog>
+<button id="bar" class="off"><span id="mini" aria-hidden="true"></span><span id="cnt"></span><span class="n" id="tot"></span></button>
+<dialog id="dlg" aria-labelledby="lh"><div><p data-t="show"></p><button class="x" id="lx" data-l="close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="tk" dir="ltr" lang="sr-Latn"><h2 id="lh"></h2><ul id="rows"></ul><div class="sum"><span id="sl"></span><span class="n" id="sum"></span></div></div><button id="clear" data-t="clear"></button></div></dialog>
 <dialog id="ldlg" aria-labelledby="ll"><div><h2 id="ll" data-t="pick"></h2><button class="x" id="lq" data-l="close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div id="langs"></div></div></dialog>
 <script src="i18n.js"></script>
 <script>{
@@ -192,7 +201,7 @@ const MENU=[
 const LOC={sr:'sr-Latn-RS','sr-Cyrl':'sr-Cyrl-RS',ar:'ar-u-nu-latn',fr:'de',ru:'ru-RU'},HTML={sr:'sr-Latn',zh:'zh-Hans'};
 let lang='sr',L=LANGS.sr,chosen=false;
 const phone=(()=>{for(const x of navigator.languages||[navigator.language||'']){const k=x.toLowerCase();if(/^(hr|bs|sh|cnr)/.test(k))return'sr';const f=Object.keys(LANGS).find(l=>l===k.slice(0,2));if(f)return f}return'en'})();
-const $=i=>document.getElementById(i),R=document.documentElement,by=Object.fromEntries(MENU.map(d=>[d.id,d])),rub=n=>`<bdi dir="ltr">${n.toLocaleString(LOC[lang]||lang,{useGrouping:'always'})} RSD</bdi>`;
+const $=i=>document.getElementById(i),R=document.documentElement,by=Object.fromEntries(MENU.map(d=>[d.id,d])),rub=(n,l=lang)=>`<bdi dir="ltr">${n.toLocaleString(LOC[l]||l,{useGrouping:'always'})} RSD</bdi>`;
 const NEW=['tuna','beef','choc','berry'],isCat=k=>CATS.includes(k),items=c=>c==='new'?NEW.map(i=>by[i]):MENU.filter(d=>d.cat===c),calm=matchMedia('(prefers-reduced-motion:reduce)');
 MENU.forEach((d,i)=>d.i=i);
 const nm=(d,l=L)=>l.d[d.i][0],fill=(k,n)=>L[k].replace('{n}',n),unit=w=>/^(ru|sr-C)/.test(lang)?w.replace(' g',' г').replace(' ml',' мл'):lang==='ar'?w.replace(' g',' غ').replace(' ml',' مل').replace(',','،'):w;
@@ -223,7 +232,7 @@ function markCat(){document.querySelectorAll('#cats button').forEach(b=>{const o
 function drawDish(id){const d=by[id],i=$('di');i.src=`img/${id}.jpg`;i.alt=nm(d);i.style.objectPosition=d.pos;
  $('dt').innerHTML=`<h2 id="dn">${nm(d)}</h2><p class="p">${L.d[d.i][1]}</p><dl><dt>${L.out}</dt><dd>${unit(d.w)}</dd><dt>${L.all}</dt><dd>${d.al?d.al.split(" ").map(a=>L.al[AL.indexOf(a)]).join(lang==="ar"?"، ":lang==="zh"?"、":", "):L.none}</dd></dl>`;
  $('dp').innerHTML=rub(d.price);$('dish').scrollTop=0;label()}
-function label(){const n=cart[at];$('al').textContent=n?fill('more',n):L.add}
+function label(){const n=cart[at];$('add').classList.toggle('in',!!n);$('al').textContent=n?fill('more',n):L.add}
 const thumb=id=>document.querySelector(`#menu [data-d="${id}"] .ph`);
 function draw(){$('cover').hidden=$('lc').hidden=at!=='cover';const o=!!by[at];$('dish').hidden=!o;$('page').inert=at!=='menu';if(o)drawDish(at);document.body.style.overflow=at==='menu'?'':'hidden';drawBar()}
 
@@ -260,8 +269,12 @@ function step(n){const l=items(cat),i=l.findIndex(d=>d.id===at),x=l[(i+n+l.lengt
 function shut(){if(depth>0){depth--;history.back()}else{try{history.replaceState(null,'','#'+cat)}catch{}go('menu')}}
 
 function drawBar(){const k=Object.keys(cart),n=k.reduce((a,i)=>a+cart[i],0),s=k.reduce((a,i)=>a+cart[i]*by[i].price,0);
- $('bar').classList.toggle('off',!n||at!=='menu');$('cnt').textContent=fill('bar',n);$('tot').innerHTML=$('sum').innerHTML=rub(s);
- $('rows').innerHTML=k.map(i=>`<li><span><b>${nm(by[i])}</b>${lang.startsWith('sr')?'':`<small lang="sr-Latn" dir="ltr">${nm(by[i],LANGS.sr)}</small>`}</span><span class="q"><button data-q="${i}" data-n="-1" aria-label="${L.minus}">−</button><i>${cart[i]}</i><button data-q="${i}" data-n="1" aria-label="${L.plus}">+</button></span><span class="n">${rub(by[i].price*cart[i])}</span></li>`).join('');
+ $('bar').classList.toggle('off',!n||at!=='menu');$('cnt').textContent=fill('bar',n);$('tot').innerHTML=rub(s);
+ // для официанта всё по-сербски, перевод рядом только если гость выбрал другой язык
+ const sr=lang.startsWith('sr'),W=sr?L:LANGS.sr,wl=sr?lang:'sr-Latn',tr=x=>sr?'':`<small lang="${R.lang}" dir="auto">${x}</small>`;
+ $('mini').innerHTML=k.slice(-3).map(i=>`<img src="img/${i}.jpg" alt="" style="object-position:${by[i].pos}">`).join('');
+ $('lh').innerHTML=(lang==='sr-Cyrl'?'Поруџбина':'Porudžbina')+tr(L.list);$('sl').innerHTML=W.sum+tr(L.sum);$('sum').innerHTML=rub(s,wl);
+ $('rows').innerHTML=k.map(i=>`<li><span class="k">${cart[i]}×</span><span><b>${nm(by[i],W)}</b>${tr(nm(by[i]))}</span><span class="n">${rub(by[i].price*cart[i],wl)}</span><span class="q"><button data-q="${i}" data-n="-1" aria-label="${L.minus}">−</button><button data-q="${i}" data-n="1" aria-label="${L.plus}">+</button></span></li>`).join('');
  if(!n&&$('dlg').open)$('dlg').close();try{localStorage.setItem('mera-list',JSON.stringify(cart))}catch{}}
 function put(id,n){cart[id]=Math.min(99,(cart[id]||0)+n);if(cart[id]<1)delete cart[id];drawBar();label()}
 
